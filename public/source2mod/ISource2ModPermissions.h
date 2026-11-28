@@ -51,7 +51,7 @@
 *
 * Players are looked up by SteamID64, so a SteamID can be granted things
 * before its player connects. Which SteamID a connected player is checked
-* under depends on SteamAuthMode in core.json:
+* under depends on Game/Permissions/SteamAuthMode in core.json:
 *
 * * "auto"     -- the SteamID the client claimed, right away, when the server
 *                 does not validate Steam tickets (-insecure, sv_lan 1, no
@@ -148,7 +148,7 @@ public:
     /**
      * @brief The SteamID64 the player in this slot is checked under: 0 for
      * an empty slot, a bot, or a player Steam has not validated yet while
-     * SteamAuthMode wants it to.
+     * Game/Permissions/SteamAuthMode wants it to.
      */
     virtual uint64 GetPlayerSteamID(CPlayerSlot slot) = 0;
 
@@ -217,8 +217,9 @@ public:
      * @brief Replaces what a player sees when they are refused a command.
      *
      * The core answers "You do not have access to this command." (the
-     * AccessDeniedMessage of core.json) through ReplyToCommand() -- to chat
-     * when they typed it in chat, to their console otherwise. A plugin that
+     * Game/Permissions/AccessDeniedMessage of core.json) through
+     * ReplyToCommand() -- to chat when they typed it in chat, to their console
+     * otherwise. A plugin that
      * wants its own wording (a translation, a prefix) sets a handler; the
      * one set last is used, and when its plugin unloads the one before it
      * takes over again.

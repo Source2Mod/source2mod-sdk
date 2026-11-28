@@ -569,7 +569,8 @@ public:
     }
 
     /// Steam validated the player in this slot: from now on they are checked
-    /// under `steamId` whatever SteamAuthMode says. Not called for bots.
+    /// under `steamId` whatever Game/Permissions/SteamAuthMode says. Not called
+    /// for bots.
     virtual void OnClientAuthorized(CPlayerSlot slot, uint64 steamId)
     {
     }

@@ -103,7 +103,7 @@ public:
      */
     virtual int AddLanguage(const char* code, const char* name) = 0;
 
-    /// The server's language (ServerLang in core.json).
+    /// The server's language (Game/Translations/ServerLang in core.json).
     virtual int GetServerLanguage() = 0;
 
     /**

@@ -44,8 +44,8 @@
 * before the Steam API has activated (after level startup), when Steam refuses
 * a request, and when Steam loses a GET, HEAD, PUT or DELETE without an answer
 * (a POST or PATCH is never sent twice). A plugin does not have to care whether
-* it is early. With core.json's HttpFallback off it is Steam only, and requests
-* made before the API activates are queued until it does.
+* it is early. With core.json's Net/HTTP/Fallback off it is Steam only, and
+* requests made before the API activates are queued until it does.
 *
 * Responses come back on the main thread.
   */
@@ -157,7 +157,7 @@ public:
 
     * @brief Whether a request goes out right away.
     *
-    * Always true unless HttpFallback is off and Steam's HTTP client is not
+    * Always true unless Net/HTTP/Fallback is off and Steam's HTTP client is not
     * there yet. Requests made while this is false are queued, not dropped, so
     * checking is only worth it to avoid building a body you cannot send.
       */
@@ -166,7 +166,7 @@ public:
     /**
 
     * @brief Number of requests waiting for Steam's HTTP client (only ever
-    *        non-zero with HttpFallback off).
+    *        non-zero with Net/HTTP/Fallback off).
       */
     virtual int PendingCount() const = 0;
 

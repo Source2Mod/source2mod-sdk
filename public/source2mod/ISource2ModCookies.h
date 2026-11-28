@@ -45,7 +45,7 @@
 * kept and saved once the player's values arrived.
 *
 * The database is an SQLite file, addons/source2mod/data/clientprefs.sq3
-* unless core.json's "ClientPrefsDatabase" names another. The
+* unless core.json's Data/ClientPrefs/Database names another. The
 * tables are SourceMod's (sm_cookies, sm_cookie_cache) and players are keyed
 * by "STEAM_1:Y:Z", so a SourceMod clientprefs database can be carried over.
 *

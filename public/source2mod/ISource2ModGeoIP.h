@@ -39,10 +39,10 @@
 * @brief Country, city and the rest of where an IP address is.
 *
 * Lookups go to a MaxMind GeoLite2 database (.mmdb) through libmaxminddb.
-* The database is not shipped: download GeoLite2-City.mmdb (or the smaller
-* GeoLite2-Country.mmdb, which has no city, region, time zone or location)
-* from MaxMind and put it where core.json's "GeoIPDatabase" says --
-* addons/source2mod/geoip/GeoLite2-City.mmdb by default. Without it every
+* A release ships GeoLite2-City.mmdb and the smaller GeoLite2-Country.mmdb
+* (no city, region, time zone or location) in addons/source2mod/shared/.
+* The core reads the one core.json's Game/GeoIP/Database names --
+* addons/source2mod/shared/GeoLite2-City.mmdb by default. Without it every
 * lookup returns false and the core says so once in its log.
 *
 * An address may carry a port ("1.2.3.4:27005"); it is cut off.

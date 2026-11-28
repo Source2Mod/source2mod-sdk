@@ -2,9 +2,10 @@
  * Source2Mod SourcePawn API: GeoIP (ISource2ModGeoIP).
  *
  * Where an IP address (a port is allowed) or a player is, from a MaxMind
- * GeoLite2 database: addons/source2mod/geoip/GeoLite2-City.mmdb by default
- * (core.json "GeoIPDatabase"), not shipped. Without it every lookup returns
- * false; Source2ModFeatures.HasCapability("geoip") says whether it is there.
+ * GeoLite2 database: addons/source2mod/shared/GeoLite2-City.mmdb by default
+ * (core.json Game/GeoIP/Database), shipped with the release. Without it
+ * every lookup returns false; Source2ModFeatures.HasCapability("geoip") says
+ * whether it is there.
  *
  * SourceMod's geoip.inc natives are there as well (GeoipCode2, GeoipCountry,
  * GeoipCity, ...), except GeoipCode3.
