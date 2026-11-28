@@ -109,6 +109,10 @@ methodmap Source2ModCommands
 	/**
 	 * A console command, also reachable from chat ("!name", "/name").
 	 *
+	 * "kick" also answers to sm_kick and s2m_kick on the console where those
+	 * are free; "sm_kick" (or s2m_, source2mod_, sourcemod_) is that name on
+	 * the console and !kick in chat -- for a name the engine already has.
+	 *
 	 * @param permission    Required permission, "" for none
 	 * @return              The id UnregisterConCommand takes
 	 */

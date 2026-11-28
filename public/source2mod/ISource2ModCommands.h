@@ -233,6 +233,14 @@ public:
      * @brief Registers a console command, reachable from chat as "!name" and
      * "/name" too. Several handlers may share a name; each runs.
      *
+     * Prefixes, as SourceMod admins type them: a name without one ("kick")
+     * also answers to sm_kick and s2m_kick on the console, where those names
+     * are free. A name with one (sm_, s2m_, source2mod_, sourcemod_) is that
+     * full name on the console and also the bare one in chat: "sm_kick" is
+     * !kick in chat, while the console's kick stays whatever it is -- the way
+     * to name a command the engine already has. kick and sm_kick of one
+     * plugin are one command: registering both runs it once.
+     *
      * Whose it is, the core reads off the handler (see Source2ModCallback); what
      * a plugin still holds at unload the core drops for it.
      *
