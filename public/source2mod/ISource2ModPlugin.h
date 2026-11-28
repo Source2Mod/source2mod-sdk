@@ -592,11 +592,25 @@ public:
 Plugin exposure
 ========================= */
 
+// The last of one or two macro arguments: `var` of SOURCE2MOD_EXPOSE(var) and
+// of the older SOURCE2MOD_EXPOSE(name, var). Expanded through
+// SOURCE2MOD_PP_EXPAND_ so MSVC's traditional preprocessor splits
+// __VA_ARGS__ into two arguments, as GCC and Clang do.
+#define SOURCE2MOD_PP_EXPAND_(x) x
+#define SOURCE2MOD_PP_SECOND_(first, second, ...) second
+#define SOURCE2MOD_PP_LAST_(...) SOURCE2MOD_PP_EXPAND_(SOURCE2MOD_PP_SECOND_(__VA_ARGS__, __VA_ARGS__))
+
 /**
 
-* @brief Exposes plugin interface to engine.
+* @brief Exposes the plugin object `var` to the core.
+*
+* Every plugin is found under the one interface name SOURCE2MOD_PLAPI_NAME
+* (the core asks each library for exactly that), so there is nothing to name.
+* SOURCE2MOD_EXPOSURE_FUNC(name, var) from before still compiles; the name is
+* ignored, as it always was.
   */
-#define SOURCE2MOD_EXPOSURE_FUNC(name, var)	EXPOSE_SINGLE_INTERFACE_GLOBALVAR(ISource2ModPlugin, ISource2ModPlugin, SOURCE2MOD_PLAPI_NAME, var);
+#define SOURCE2MOD_EXPOSURE_FUNC(...) \
+    EXPOSE_SINGLE_INTERFACE_GLOBALVAR(ISource2ModPlugin, ISource2ModPlugin, SOURCE2MOD_PLAPI_NAME, SOURCE2MOD_PP_LAST_(__VA_ARGS__));
 
 /* =========================
 Globals
@@ -659,16 +673,25 @@ Globals
 
 /**
 
-* @brief Defines global plugin variables.
+* @brief Defines global plugin variables and exposes the plugin object.
+*
+* Once, in one .cpp of the plugin:
+*
+*     SOURCE2MOD_EXPOSE(g_Plugin);
 *
 * Creates:
 * * everything SOURCE2MOD_DEFINE_GLOBALVARS() does
 * * KHook::__exported__khook, the detour engine (see SOURCE2MOD_KHOOK_INTERFACE)
+* * the interface the core loads `var` by (SOURCE2MOD_EXPOSURE_FUNC)
+*
+* SOURCE2MOD_EXPOSE(name, var), what plugins wrote before, still compiles and
+* does the same: the name was never used (it is Metamod's PLUGIN_EXPOSE shape;
+* Metamod ignores it on Source 2 too).
     */
-#define SOURCE2MOD_EXPOSE(name, var) \
+#define SOURCE2MOD_EXPOSE(...) \
     SOURCE2MOD_DEFINE_GLOBALVARS() \
     namespace KHook { KHook::IKHook* __exported__khook = nullptr; } \
-    SOURCE2MOD_EXPOSURE_FUNC(name, var)
+    SOURCE2MOD_EXPOSURE_FUNC(__VA_ARGS__)
 
 /**
 
