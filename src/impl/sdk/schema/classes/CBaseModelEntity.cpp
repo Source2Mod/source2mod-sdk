@@ -46,17 +46,6 @@
 #include "source2mod/sdk/schema/classes/CSkeletonInstance.h"
 SOURCE2MOD_GLOBALVARS();
 
-CUtlSymbolLarge CBaseModelEntity::GetModelName()
-{
-    CBodyComponent* bodyComponent = m_CBodyComponent();
-    if (bodyComponent && bodyComponent->m_pSceneNode() && bodyComponent->m_pSceneNode()->GetSkeletonInstance())
-    {
-        return bodyComponent->m_pSceneNode()->GetSkeletonInstance()->m_modelState().m_ModelName();
-    }
-
-    return CUtlSymbolLarge();
-}
-
 // As the engine's EyePosition (it returns by value, which a gamedata call
 // cannot take on both ABIs): a player looking through another entity
 // (camera services' m_hViewEntity) has that one's eyes; anything else its
@@ -102,26 +91,35 @@ static CModelState* ModelStateOf(CBaseModelEntity* pEntity)
     return skeleton ? &skeleton->m_modelState() : nullptr;
 }
 
-void* CBaseModelEntity::GetModel()
+CModel* CBaseModelEntity::GetModel()
 {
     CModelState* modelState = ModelStateOf(this);
     if (!modelState)
         return nullptr;
 
     // m_hModel's CStrongHandle points at the resource binding, whose first member is the CModel
-    void** binding = reinterpret_cast<void**>(modelState->m_hModel().Get());
+    CModel** binding = reinterpret_cast<CModel**>(modelState->m_hModel().Get());
     return binding ? *binding : nullptr;
 }
 
-int CBaseModelEntity::GetBodygroupByName(const char* pszGroupName)
+CUtlSymbolLarge CBaseModelEntity::GetModelName()
 {
-    void* model = GetModel();
-    if (!model || !pszGroupName)
+    CModelState* modelState = ModelStateOf(this);
+    if (!modelState)
+        return CUtlSymbolLarge();
+
+    return modelState->m_ModelName();
+}
+
+int CBaseModelEntity::GetBodyGroupByName(const char* pszGroupName)
+{
+    CModel* pModel = GetModel();
+    if (!pModel || !pszGroupName)
         return -1;
 
     // The group's index in the model; the value is the entity's choice for it. SetBodyGroup only
     // queues a request that the game applies later in the tick, so this reads the value before it.
-    const int iGroup = SOURCE2MOD_CALL_FUNCTION(int(void*, const char*), "CModel::FindBodygroupByName", HookChain::Run, model, pszGroupName);
+    const int iGroup = pModel->FindBodyGroupByName(pszGroupName);
 
     CUtlVector<int32_t>& choices = ModelStateOf(this)->m_nBodyGroupChoices();
     return (iGroup >= 0 && iGroup < choices.Count()) ? choices[iGroup] : -1;

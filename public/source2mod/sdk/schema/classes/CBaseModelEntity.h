@@ -49,6 +49,7 @@
 #include "EntityRenderAttribute_t.h"
 #include "source2mod/ISource2ModPlugin.h"
 #include "source2mod/sdk/game/server/entityio.h"
+#include "source2mod/sdk/game/shared/model.h"
 #include "source2mod/sdk/schemasystem_helper.h"
 
 #include <const.h>
@@ -118,18 +119,18 @@ public:
     SCHEMA_FIELD_POINTER(uint32_t, m_bvDisabledHitGroups);
 
 public:
-    /// <summary>Get model name.</summary>
-    CUtlSymbolLarge GetModelName();
     /// <summary>Get eye position.</summary>
     Vector GetEyePosition();
     /// <summary>Set entity model.</summary>
     void SetModel(const char* pszModel, HookChain eChain = HookChain::Run);
     /// <summary>The model the entity has now (its CModel), nullptr without a skeleton or a model.</summary>
-    void* GetModel();
+    CModel* GetModel();
+    /// <summary>Get model name.</summary>
+    CUtlSymbolLarge GetModelName();
     /// <summary>Switch a bodygroup on the model.</summary>
     void SetBodyGroup(const char* pszName, int iValue);
     /// <summary>The bodygroup's current value (m_nBodyGroupChoices), -1 when the model has no such group.</summary>
-    int GetBodygroupByName(const char* pszGroupName);
+    int GetBodyGroupByName(const char* pszGroupName);
 
 public:
     static CBaseModelEntity* New(const char* pszClassName)

@@ -607,18 +607,18 @@ MANUAL_METHODS: dict[str, list[str]] = {
         "bool HasFlags(uint32_t uMask);",
     ],
     "CBaseModelEntity": [
-        "/// <summary>Get model name.</summary>",
-        "CUtlSymbolLarge GetModelName();",
         "/// <summary>Get eye position.</summary>",
         "Vector GetEyePosition();",
         "/// <summary>Set entity model.</summary>",
         "void SetModel(const char* pszModel, HookChain eChain = HookChain::Run);",
         "/// <summary>The model the entity has now (its CModel), nullptr without a skeleton or a model.</summary>",
-        "void* GetModel();",
+        "CModel* GetModel();",
+        "/// <summary>Get model name.</summary>",
+        "CUtlSymbolLarge GetModelName();",
         "/// <summary>Switch a bodygroup on the model.</summary>",
         "void SetBodyGroup(const char* pszName, int iValue);",
         "/// <summary>The bodygroup's current value (m_nBodyGroupChoices), -1 when the model has no such group.</summary>",
-        "int GetBodygroupByName(const char* pszGroupName);",
+        "int GetBodyGroupByName(const char* pszGroupName);",
     ],
     "CBasePlayerController": [
         "/// <summary>Set pawn for controller.</summary>",
@@ -1225,6 +1225,10 @@ def write_class(
 
     if inherits and class_name != "CBaseEntity":
         own_includes.add("CBaseEntity.h")
+
+    # GetModel returns the model, which is not a schema class
+    if class_name == "CBaseModelEntity":
+        own_includes.add("source2mod/sdk/game/shared/model.h")
 
     # New(classname, bSpawn, ...) builds the spawn key values inline
     if class_name == "CBaseEntity":

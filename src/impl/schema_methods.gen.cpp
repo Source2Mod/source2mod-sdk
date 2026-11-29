@@ -19,6 +19,7 @@
 #include "source2mod/sdk/schema/classes/CEntitySubclassVDataBase.h"
 #include "source2mod/sdk/schema/classes/CGameSceneNode.h"
 #include "source2mod/sdk/schema/classes/CBaseModelEntity.h"
+#include "source2mod/sdk/schema/classes/CPlayer_CameraServices.h"
 #include "source2mod/sdk/schema/classes/CModelState.h"
 #include "source2mod/sdk/schema/classes/CSkeletonInstance.h"
 #include "source2mod/sdk/schema/classes/CBasePlayerController.h"
@@ -216,7 +217,7 @@ namespace
 
     int Thunk32(CBaseModelEntity* self, const char* pszGroupName)
     {
-        return self->GetBodygroupByName(pszGroupName);
+        return self->GetBodyGroupByName(pszGroupName);
     }
 
     Vector Thunk33(CBaseModelEntity* self)
@@ -224,7 +225,7 @@ namespace
         return self->GetEyePosition();
     }
 
-    void* Thunk34(CBaseModelEntity* self)
+    CModel* Thunk34(CBaseModelEntity* self)
     {
         return self->GetModel();
     }
@@ -890,7 +891,7 @@ extern const Source2ModSchemaMethodEntry g_Source2ModSchemaMethodTable[] = {
     { "CBaseEntity::SetCollisionGroup(uint8)", reinterpret_cast<void*>(&Thunk29) },
     { "CBaseEntity::SetMoveType(MoveType_t)", reinterpret_cast<void*>(&Thunk30) },
     { "CBaseEntity::Teleport(const Vector*,const QAngle*,const Vector*,HookChain)", reinterpret_cast<void*>(&Thunk31) },
-    { "CBaseModelEntity::GetBodygroupByName(const char*)", reinterpret_cast<void*>(&Thunk32) },
+    { "CBaseModelEntity::GetBodyGroupByName(const char*)", reinterpret_cast<void*>(&Thunk32) },
     { "CBaseModelEntity::GetEyePosition()", reinterpret_cast<void*>(&Thunk33) },
     { "CBaseModelEntity::GetModel()", reinterpret_cast<void*>(&Thunk34) },
     { "CBaseModelEntity::GetModelName()", reinterpret_cast<void*>(&Thunk35) },
