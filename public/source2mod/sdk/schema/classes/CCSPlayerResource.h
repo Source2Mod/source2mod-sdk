@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CCSPlayerResource>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSPlayerResource* FromIndex(int nIndex)
+    static CCSPlayerResource* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerResource>(nIndex);
+        return CBaseEntity::FromIndex<CCSPlayerResource>(iIndex);
     }
 
     static CCSPlayerResource* FromIndex(CEntityIndex index)

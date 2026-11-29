@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CInfoSpawnGroupLoadUnload>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoSpawnGroupLoadUnload* FromIndex(int nIndex)
+    static CInfoSpawnGroupLoadUnload* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoSpawnGroupLoadUnload>(nIndex);
+        return CBaseEntity::FromIndex<CInfoSpawnGroupLoadUnload>(iIndex);
     }
 
     static CInfoSpawnGroupLoadUnload* FromIndex(CEntityIndex index)

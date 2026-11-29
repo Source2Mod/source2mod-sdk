@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CEnableMotionFixup>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnableMotionFixup* FromIndex(int nIndex)
+    static CEnableMotionFixup* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnableMotionFixup>(nIndex);
+        return CBaseEntity::FromIndex<CEnableMotionFixup>(iIndex);
     }
 
     static CEnableMotionFixup* FromIndex(CEntityIndex index)

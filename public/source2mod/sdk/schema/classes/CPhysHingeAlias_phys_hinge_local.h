@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPhysHingeAlias_phys_hinge_local>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysHingeAlias_phys_hinge_local* FromIndex(int nIndex)
+    static CPhysHingeAlias_phys_hinge_local* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysHingeAlias_phys_hinge_local>(nIndex);
+        return CBaseEntity::FromIndex<CPhysHingeAlias_phys_hinge_local>(iIndex);
     }
 
     static CPhysHingeAlias_phys_hinge_local* FromIndex(CEntityIndex index)

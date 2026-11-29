@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CTestPulseIO>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTestPulseIO* FromIndex(int nIndex)
+    static CTestPulseIO* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTestPulseIO>(nIndex);
+        return CBaseEntity::FromIndex<CTestPulseIO>(iIndex);
     }
 
     static CTestPulseIO* FromIndex(CEntityIndex index)

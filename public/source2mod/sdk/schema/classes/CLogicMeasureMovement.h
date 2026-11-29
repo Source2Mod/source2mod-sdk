@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CLogicMeasureMovement>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicMeasureMovement* FromIndex(int nIndex)
+    static CLogicMeasureMovement* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicMeasureMovement>(nIndex);
+        return CBaseEntity::FromIndex<CLogicMeasureMovement>(iIndex);
     }
 
     static CLogicMeasureMovement* FromIndex(CEntityIndex index)

@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CFuncMonitor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncMonitor* FromIndex(int nIndex)
+    static CFuncMonitor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMonitor>(nIndex);
+        return CBaseEntity::FromIndex<CFuncMonitor>(iIndex);
     }
 
     static CFuncMonitor* FromIndex(CEntityIndex index)

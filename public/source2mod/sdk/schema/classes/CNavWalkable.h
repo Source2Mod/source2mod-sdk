@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CNavWalkable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CNavWalkable* FromIndex(int nIndex)
+    static CNavWalkable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CNavWalkable>(nIndex);
+        return CBaseEntity::FromIndex<CNavWalkable>(iIndex);
     }
 
     static CNavWalkable* FromIndex(CEntityIndex index)

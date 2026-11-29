@@ -90,9 +90,9 @@ public:
         return CBaseEntity::New<CBombTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBombTarget* FromIndex(int nIndex)
+    static CBombTarget* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBombTarget>(nIndex);
+        return CBaseEntity::FromIndex<CBombTarget>(iIndex);
     }
 
     static CBombTarget* FromIndex(CEntityIndex index)

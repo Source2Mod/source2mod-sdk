@@ -58,16 +58,16 @@ CCSPlayerController *CCSPlayerController::FromPawn(CCSPlayerPawn* pPawn)
     return static_cast<CCSPlayerController*>(pPawn->m_hController().Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromSlot(int nSlot)
+CCSPlayerController *CCSPlayerController::FromSlot(int iSlot)
 {
     // Not bounded by maxClients: some servers report 0 there with players in
     // game (a Windows DS started through metamod-launcher). The class check
     // below is what keeps a slot past the players from handing out another
     // entity as a controller.
-    if (nSlot < 0 || nSlot >= ABSOLUTE_PLAYER_LIMIT || !GetEntitySystem())
+    if (iSlot < 0 || iSlot >= ABSOLUTE_PLAYER_LIMIT || !GetEntitySystem())
         return nullptr;
 
-    CBaseEntity* entity = FromIndex(nSlot + 1);
+    CBaseEntity* entity = FromIndex(iSlot + 1);
     const char* classname = entity ? entity->GetClassname() : nullptr;
     if (!classname || V_strcmp(classname, "cs_player_controller") != 0)
         return nullptr;
@@ -83,7 +83,7 @@ CCSPlayerController *CCSPlayerController::FromSlot(CPlayerSlot slot)
     return FromSlot(slot.Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromUserId(int nUserId)
+CCSPlayerController *CCSPlayerController::FromUserId(int iUserId)
 {
     for (int i = 0; i < GetGlobalVars()->maxClients; ++i)
     {
@@ -91,7 +91,7 @@ CCSPlayerController *CCSPlayerController::FromUserId(int nUserId)
         if (!controller)
             continue;
 
-        if (nUserId == GetEngineServer()->GetPlayerUserId(i).Get()) return controller;
+        if (iUserId == GetEngineServer()->GetPlayerUserId(i).Get()) return controller;
     }
     return nullptr;
 }
@@ -101,7 +101,7 @@ CCSPlayerController *CCSPlayerController::FromUserId(CPlayerUserId userId)
     return FromUserId(userId.Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromSteamId(uint64 nSteamId)
+CCSPlayerController *CCSPlayerController::FromSteamId(uint64 uSteamId)
 {
     for (int i = 0; i < GetGlobalVars()->maxClients; ++i)
     {
@@ -109,7 +109,7 @@ CCSPlayerController *CCSPlayerController::FromSteamId(uint64 nSteamId)
         if (!controller)
             continue;
 
-        if (nSteamId == controller->m_steamID()) return controller;
+        if (uSteamId == controller->m_steamID()) return controller;
     }
     return nullptr;
 }
@@ -119,12 +119,12 @@ CCSPlayerController *CCSPlayerController::FromSteamId(CSteamID steamId)
     return FromSteamId(steamId.ConvertToUint64());
 }
 
-void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int nDuration, bool bMenu)
+void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int iDuration, bool bMenu)
 {
-    g_pSource2ModClients->PrintToCenterHtml(GetPlayerSlot(), pszMessage, nDuration, bMenu);
+    g_pSource2ModClients->PrintToCenterHtml(GetPlayerSlot(), pszMessage, iDuration, bMenu);
 }
 
-void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain)
+void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int iDamage, DamageTypes_t eDamageType, HookChain eChain)
 {
     if (!m_bPawnIsAlive || m_iConnected() != PlayerConnectedState::Connected || !pAttacker || pAttacker->m_iConnected() != PlayerConnectedState::Connected)
         return;
@@ -135,7 +135,7 @@ void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int nDamage
     CCSPlayerPawn* pAttackerPawn = pAttacker->GetPlayerPawn();
     if (!pAttackerPawn) return;
 
-    auto flDamage = static_cast<float>(nDamage);
+    auto flDamage = static_cast<float>(iDamage);
 
     CTakeDamageInfo info(pVictimPawn, pAttackerPawn, nullptr, flDamage, eDamageType);
     // 64-bit flags: the old int casts dropped everything above bit 31.
@@ -165,14 +165,14 @@ void CCSPlayerController::Respawn(HookChain eChain)
     SOURCE2MOD_CALL_FUNCTION(void(CCSPlayerController*), "CCSPlayerController::Respawn", eChain, this);
 }
 
-void CCSPlayerController::SwitchTeam(int nTeam, HookChain eChain)
+void CCSPlayerController::SwitchTeam(int iTeam, HookChain eChain)
 {
-    SOURCE2MOD_CALL_FUNCTION(void(CCSPlayerController*, int), "CCSPlayerController::SwitchTeam", eChain, this, nTeam);
+    SOURCE2MOD_CALL_FUNCTION(void(CCSPlayerController*, int), "CCSPlayerController::SwitchTeam", eChain, this, iTeam);
 }
 
-void CCSPlayerController::ChangeTeam(int nTeam, HookChain eChain)
+void CCSPlayerController::ChangeTeam(int iTeam, HookChain eChain)
 {
-    SOURCE2MOD_CALL_FUNCTION(void(CCSPlayerController*, int), "CCSPlayerController::ChangeTeam", eChain, this, nTeam);
+    SOURCE2MOD_CALL_FUNCTION(void(CCSPlayerController*, int), "CCSPlayerController::ChangeTeam", eChain, this, iTeam);
 }
 
 CCSPlayerPawn* CCSPlayerController::GetPlayerPawn()
@@ -214,53 +214,53 @@ int CCSPlayerController::GetMaxHealth()
     return pPawn ? pPawn->m_iMaxHealth() : 0;
 }
 
-void CCSPlayerController::SetHealth(int nHealth)
+void CCSPlayerController::SetHealth(int iHealth)
 {
     CCSPlayerPawn* pPawn = LivingPlayerPawn(this);
-    if (!pPawn || nHealth < 1)
+    if (!pPawn || iHealth < 1)
         return;
-    pPawn->m_iHealth(nHealth);
-    m_iPawnHealth(static_cast<uint32_t>(nHealth));
-    if (nHealth > pPawn->m_iMaxHealth())
-        pPawn->m_iMaxHealth(nHealth);
+    pPawn->m_iHealth(iHealth);
+    m_iPawnHealth(static_cast<uint32_t>(iHealth));
+    if (iHealth > pPawn->m_iMaxHealth())
+        pPawn->m_iMaxHealth(iHealth);
 }
 
-void CCSPlayerController::AddHealth(int nDelta)
+void CCSPlayerController::AddHealth(int iDelta)
 {
     CCSPlayerPawn* pPawn = LivingPlayerPawn(this);
     if (!pPawn)
         return;
-    const int nHealth = pPawn->m_iHealth() + nDelta;
+    const int nHealth = pPawn->m_iHealth() + iDelta;
     if (nHealth < 1)
         return;
     pPawn->m_iHealth(nHealth);
     m_iPawnHealth(static_cast<uint32_t>(nHealth));
 }
 
-void CCSPlayerController::SetMaxHealth(int nMaxHealth)
+void CCSPlayerController::SetMaxHealth(int iMaxHealth)
 {
     CCSPlayerPawn* pPawn = LivingPlayerPawn(this);
-    if (pPawn && nMaxHealth >= 1)
-        pPawn->m_iMaxHealth(nMaxHealth);
+    if (pPawn && iMaxHealth >= 1)
+        pPawn->m_iMaxHealth(iMaxHealth);
 }
 
-void CCSPlayerController::SetArmor(int nArmor, bool bHelmet)
+void CCSPlayerController::SetArmor(int iArmor, bool bHelmet)
 {
     CCSPlayerPawn* pPawn = LivingPlayerPawn(this);
-    if (!pPawn || nArmor < 0)
+    if (!pPawn || iArmor < 0)
         return;
-    pPawn->m_ArmorValue(nArmor);
-    m_iPawnArmor(nArmor);
+    pPawn->m_ArmorValue(iArmor);
+    m_iPawnArmor(iArmor);
     if (bHelmet && pPawn->m_pItemServices())
         static_cast<CCSPlayer_ItemServices*>(pPawn->m_pItemServices())->m_bHasHelmet(true);
 }
 
-void CCSPlayerController::AddArmor(int nDelta)
+void CCSPlayerController::AddArmor(int iDelta)
 {
     CCSPlayerPawn* pPawn = LivingPlayerPawn(this);
     if (!pPawn)
         return;
-    int nArmor = pPawn->m_ArmorValue() + nDelta;
+    int nArmor = pPawn->m_ArmorValue() + iDelta;
     if (nArmor < 0)
         nArmor = 0;
     pPawn->m_ArmorValue(nArmor);

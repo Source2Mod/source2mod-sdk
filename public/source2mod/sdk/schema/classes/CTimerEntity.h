@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CTimerEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTimerEntity* FromIndex(int nIndex)
+    static CTimerEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTimerEntity>(nIndex);
+        return CBaseEntity::FromIndex<CTimerEntity>(iIndex);
     }
 
     static CTimerEntity* FromIndex(CEntityIndex index)

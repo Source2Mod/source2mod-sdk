@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CSoundEventAABBEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundEventAABBEntity* FromIndex(int nIndex)
+    static CSoundEventAABBEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventAABBEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundEventAABBEntity>(iIndex);
     }
 
     static CSoundEventAABBEntity* FromIndex(CEntityIndex index)

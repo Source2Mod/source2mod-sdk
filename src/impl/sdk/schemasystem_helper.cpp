@@ -194,9 +194,9 @@ static void BuildClassEntry(SchemaClassEntry& entry)
     entry.networkResolved = pDatabase != nullptr;
 }
 
-int16_t schema::FindChainOffset(const char* pszClassName, uint32_t nClassNameHash)
+int16_t schema::FindChainOffset(const char* pszClassName, uint32_t uClassNameHash)
 {
-    return schema::GetOffset(pszClassName, nClassNameHash, "__m_pChainEntity", g_ChainKey).offset;
+    return schema::GetOffset(pszClassName, uClassNameHash, "__m_pChainEntity", g_ChainKey).offset;
 }
 
 int16_t schema::FindChainOffset(const char* pszClassName)
@@ -204,11 +204,11 @@ int16_t schema::FindChainOffset(const char* pszClassName)
     return FindChainOffset(pszClassName, hash_32_fnv1a_const(pszClassName));
 }
 
-SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const char* pszMemberName, uint32_t nMemberKey)
+SchemaKey schema::GetOffset(const char* pszClassName, uint32_t uClassKey, const char* pszMemberName, uint32_t uMemberKey)
 {
     std::lock_guard<std::mutex> lock(g_SchemaMutex);
 
-    auto it = g_SchemaClasses.find(nClassKey);
+    auto it = g_SchemaClasses.find(uClassKey);
 
     if (it == g_SchemaClasses.end())
     {
@@ -216,7 +216,7 @@ SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const 
         if (!GetSchemaSystem())
             return {};
 
-        it = g_SchemaClasses.emplace(nClassKey, SchemaClassEntry()).first;
+        it = g_SchemaClasses.emplace(uClassKey, SchemaClassEntry()).first;
         it->second.pClassInfo = FindServerClass(pszClassName);
 
         if (it->second.pClassInfo)
@@ -229,12 +229,12 @@ SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const 
         BuildClassEntry(it->second);
     }
 
-    const auto field = it->second.fields.find(nMemberKey);
+    const auto field = it->second.fields.find(uMemberKey);
 
     if (field == it->second.fields.end())
     {
         // A class without a chain entity is normal; a missing class was reported above.
-        if (nMemberKey != g_ChainKey && it->second.pClassInfo)
+        if (uMemberKey != g_ChainKey && it->second.pClassInfo)
             SchemaWarn("schema::GetOffset(): '%s' was not found in '%s' -- the field does nothing until the plugin is rebuilt against a current schema", pszMemberName, pszClassName);
 
         // Not offset 0: a write there would land on the object's vtable. The
@@ -247,12 +247,12 @@ SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const 
     return field->second;
 }
 
-void* schema::MissingFieldStorage(size_t nSize)
+void* schema::MissingFieldStorage(size_t uSize)
 {
     // Big enough for any schema field a plugin declares; zeroed so a read
     // gives the type's "nothing", and a write lands here and nowhere else.
     alignas(64) static unsigned char s_storage[4096] = {};
-    (void)nSize;
+    (void)uSize;
     return s_storage;
 }
 
@@ -367,12 +367,12 @@ static int FindNetworkStateChangedIndex(void** ppVtable)
 // The slot is found at runtime from the object's own vtable, so no index has to
 // be kept per class. A plain object that is not embedded in a NetworkVar has no
 // such slot: false, nothing called.
-bool schema::NetworkVarStateChanged(uintptr_t object, uint32_t nOffset)
+bool schema::NetworkVarStateChanged(uintptr_t uObject, uint32_t uOffset)
 {
     static std::unordered_map<void**, int> s_indices;
     static std::mutex s_mutex;
 
-    void** pVtable = *reinterpret_cast<void***>(object);
+    void** pVtable = *reinterpret_cast<void***>(uObject);
 
     int index;
     {
@@ -386,26 +386,26 @@ bool schema::NetworkVarStateChanged(uintptr_t object, uint32_t nOffset)
     if (index < 0)
         return false;
 
-    NetworkStateChangedData data(nOffset);
-    CALL_VIRTUAL(void, index, (void*)object, &data);
+    NetworkStateChangedData data(uOffset);
+    CALL_VIRTUAL(void, index, (void*)uObject, &data);
     return true;
 }
 
 // For plugins built before schema::GetClassNsc(): their field setters call it
 // for every non-entity class.
-void NetworkVarStateChanged(uintptr_t nNetworkVar, uint32_t nOffset, uint32 /*nNetworkStateChangedOffset*/)
+void NetworkVarStateChanged(uintptr_t uNetworkVar, uint32_t uOffset, uint32 /*nNetworkStateChangedOffset*/)
 {
-    schema::NetworkVarStateChanged(nNetworkVar, nOffset);
+    schema::NetworkVarStateChanged(uNetworkVar, uOffset);
 }
 
-schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t nClassNameHash)
+schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t uClassNameHash)
 {
     static std::unordered_map<uint32_t, ClassNsc> s_classes;
     static std::mutex s_mutex;
 
     {
         std::lock_guard<std::mutex> lock(s_mutex);
-        auto it = s_classes.find(nClassNameHash);
+        auto it = s_classes.find(uClassNameHash);
         if (it != s_classes.end())
             return it->second;
     }
@@ -418,7 +418,7 @@ schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t nClassNa
 
     if (pClassInfo)
     {
-        nsc |= static_cast<uint16_t>(FindChainOffset(pszClassName, nClassNameHash));
+        nsc |= static_cast<uint16_t>(FindChainOffset(pszClassName, uClassNameHash));
 
         for (SchemaClassInfoData_t* pClass = pClassInfo; pClass;
              pClass = pClass->m_nNumBaseClasses ? pClass->m_pBaseClasses[0].m_pClass : nullptr)
@@ -435,20 +435,20 @@ schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t nClassNa
     }
 
     std::lock_guard<std::mutex> lock(s_mutex);
-    s_classes.emplace(nClassNameHash, nsc);
+    s_classes.emplace(uClassNameHash, nsc);
     return nsc;
 }
 
-void EntityNetworkStateChanged(uintptr_t nEntity, uint nOffset)
+void EntityNetworkStateChanged(uintptr_t uEntity, uint uOffset)
 {
-    NetworkStateChangedData data(nOffset);
-    reinterpret_cast<CEntityInstance*>(nEntity)->NetworkStateChanged(data);
+    NetworkStateChangedData data(uOffset);
+    reinterpret_cast<CEntityInstance*>(uEntity)->NetworkStateChanged(data);
 }
 
 // s2sdk's chainer passes it on to its entity with its own path index, and
 // drops it while the entity is still being constructed.
-void ChainNetworkStateChanged(uintptr_t nNetworkVarChainer, uint nLocalOffset)
+void ChainNetworkStateChanged(uintptr_t uNetworkVarChainer, uint uOffset)
 {
-    NetworkStateChangedData data(nLocalOffset);
-    reinterpret_cast<CNetworkVarChainer*>(nNetworkVarChainer)->NetworkStateChanged(data);
+    NetworkStateChangedData data(uOffset);
+    reinterpret_cast<CNetworkVarChainer*>(uNetworkVarChainer)->NetworkStateChanged(data);
 }

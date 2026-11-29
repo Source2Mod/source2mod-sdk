@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CTriggerBombReset>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerBombReset* FromIndex(int nIndex)
+    static CTriggerBombReset* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBombReset>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerBombReset>(iIndex);
     }
 
     static CTriggerBombReset* FromIndex(CEntityIndex index)

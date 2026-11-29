@@ -100,9 +100,9 @@ public:
         return CBaseEntity::New<CBaseAnimGraph>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseAnimGraph* FromIndex(int nIndex)
+    static CBaseAnimGraph* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseAnimGraph>(nIndex);
+        return CBaseEntity::FromIndex<CBaseAnimGraph>(iIndex);
     }
 
     static CBaseAnimGraph* FromIndex(CEntityIndex index)

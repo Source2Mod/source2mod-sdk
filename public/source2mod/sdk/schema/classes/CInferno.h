@@ -105,9 +105,9 @@ public:
         return CBaseEntity::New<CInferno>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInferno* FromIndex(int nIndex)
+    static CInferno* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInferno>(nIndex);
+        return CBaseEntity::FromIndex<CInferno>(iIndex);
     }
 
     static CInferno* FromIndex(CEntityIndex index)

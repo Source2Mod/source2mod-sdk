@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CCSPointScriptEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSPointScriptEntity* FromIndex(int nIndex)
+    static CCSPointScriptEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSPointScriptEntity>(nIndex);
+        return CBaseEntity::FromIndex<CCSPointScriptEntity>(iIndex);
     }
 
     static CCSPointScriptEntity* FromIndex(CEntityIndex index)

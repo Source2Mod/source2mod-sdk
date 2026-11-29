@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CMathCounter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMathCounter* FromIndex(int nIndex)
+    static CMathCounter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMathCounter>(nIndex);
+        return CBaseEntity::FromIndex<CMathCounter>(iIndex);
     }
 
     static CMathCounter* FromIndex(CEntityIndex index)

@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CPointVelocitySensor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointVelocitySensor* FromIndex(int nIndex)
+    static CPointVelocitySensor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointVelocitySensor>(nIndex);
+        return CBaseEntity::FromIndex<CPointVelocitySensor>(iIndex);
     }
 
     static CPointVelocitySensor* FromIndex(CEntityIndex index)

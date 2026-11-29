@@ -94,9 +94,9 @@ public:
         return CBaseEntity::New<CColorCorrection>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CColorCorrection* FromIndex(int nIndex)
+    static CColorCorrection* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CColorCorrection>(nIndex);
+        return CBaseEntity::FromIndex<CColorCorrection>(iIndex);
     }
 
     static CColorCorrection* FromIndex(CEntityIndex index)

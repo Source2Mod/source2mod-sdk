@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CAmbientGeneric>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CAmbientGeneric* FromIndex(int nIndex)
+    static CAmbientGeneric* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CAmbientGeneric>(nIndex);
+        return CBaseEntity::FromIndex<CAmbientGeneric>(iIndex);
     }
 
     static CAmbientGeneric* FromIndex(CEntityIndex index)

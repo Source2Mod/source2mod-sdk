@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CBaseFilter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseFilter* FromIndex(int nIndex)
+    static CBaseFilter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseFilter>(nIndex);
+        return CBaseEntity::FromIndex<CBaseFilter>(iIndex);
     }
 
     static CBaseFilter* FromIndex(CEntityIndex index)

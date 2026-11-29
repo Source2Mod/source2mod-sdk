@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CPropDoorRotatingBreakable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPropDoorRotatingBreakable* FromIndex(int nIndex)
+    static CPropDoorRotatingBreakable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPropDoorRotatingBreakable>(nIndex);
+        return CBaseEntity::FromIndex<CPropDoorRotatingBreakable>(iIndex);
     }
 
     static CPropDoorRotatingBreakable* FromIndex(CEntityIndex index)

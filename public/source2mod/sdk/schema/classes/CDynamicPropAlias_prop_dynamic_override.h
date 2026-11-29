@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDynamicPropAlias_prop_dynamic_override>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicPropAlias_prop_dynamic_override* FromIndex(int nIndex)
+    static CDynamicPropAlias_prop_dynamic_override* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_prop_dynamic_override>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_prop_dynamic_override>(iIndex);
     }
 
     static CDynamicPropAlias_prop_dynamic_override* FromIndex(CEntityIndex index)

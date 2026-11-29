@@ -81,11 +81,11 @@ public:
     virtual int Count() const = 0;
 
     /// @brief The element at an index, or null when out of range or not an array.
-    virtual const ISource2ModJSONValue* At(int nIndex) const = 0;
+    virtual const ISource2ModJSONValue* At(int iIndex) const = 0;
 
     /// @brief The key of the member at an index, for walking an object.
     ///        Null when out of range or not an object.
-    virtual const char* KeyAt(int nIndex) const = 0;
+    virtual const char* KeyAt(int iIndex) const = 0;
 
     /**
 
@@ -95,8 +95,8 @@ public:
       */
     virtual const char* AsString(const char* pszDefault = "") const = 0;
 
-    virtual int64_t AsInt64(int64_t nDefault = 0) const = 0;
-    virtual int AsInt(int nDefault = 0) const = 0;
+    virtual int64_t AsInt64(int64_t iDefault = 0) const = 0;
+    virtual int AsInt(int iDefault = 0) const = 0;
     virtual double AsDouble(double flDefault = 0.0) const = 0;
     virtual float AsFloat(float flDefault = 0.0f) const = 0;
     virtual bool AsBool(bool bDefault = false) const = 0;
@@ -104,8 +104,8 @@ public:
     /// @brief Shorthand for Get(key) then the matching As*, with the default
     ///        when the key is missing or the wrong type.
     virtual const char* GetString(const char* pszKey, const char* pszDefault = "") const = 0;
-    virtual int64_t GetInt64(const char* pszKey, int64_t nDefault = 0) const = 0;
-    virtual int GetInt(const char* pszKey, int nDefault = 0) const = 0;
+    virtual int64_t GetInt64(const char* pszKey, int64_t iDefault = 0) const = 0;
+    virtual int GetInt(const char* pszKey, int iDefault = 0) const = 0;
     virtual double GetDouble(const char* pszKey, double flDefault = 0.0) const = 0;
     virtual float GetFloat(const char* pszKey, float flDefault = 0.0f) const = 0;
     virtual bool GetBool(const char* pszKey, bool bDefault = false) const = 0;
@@ -114,10 +114,10 @@ public:
 
     * @brief This node serialised back to text.
     *
-    * @param nIndent Spaces per level, or -1 for the compact form.
+    * @param iIndent Spaces per level, or -1 for the compact form.
     * @return Text owned by the document; valid until it is released.
       */
-    virtual const char* Dump(int nIndent = -1) const = 0;
+    virtual const char* Dump(int iIndent = -1) const = 0;
 };
 
 /**
@@ -159,10 +159,10 @@ public:
     * and its root reads as null, so walking it is safe without checking.
     *
     * @param pszText JSON text.
-    * @param nLength Length, or -1 to read up to the terminator.
+    * @param iLength Length, or -1 to read up to the terminator.
     * @return A document; call Release() on it when done.
       */
-    virtual ISource2ModJSONDocument* Parse(const char* pszText, int nLength = -1) = 0;
+    virtual ISource2ModJSONDocument* Parse(const char* pszText, int iLength = -1) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_JSON_H

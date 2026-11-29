@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CMultiLightProxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMultiLightProxy* FromIndex(int nIndex)
+    static CMultiLightProxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMultiLightProxy>(nIndex);
+        return CBaseEntity::FromIndex<CMultiLightProxy>(iIndex);
     }
 
     static CMultiLightProxy* FromIndex(CEntityIndex index)

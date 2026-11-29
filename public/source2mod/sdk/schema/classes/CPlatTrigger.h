@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CPlatTrigger>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPlatTrigger* FromIndex(int nIndex)
+    static CPlatTrigger* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPlatTrigger>(nIndex);
+        return CBaseEntity::FromIndex<CPlatTrigger>(iIndex);
     }
 
     static CPlatTrigger* FromIndex(CEntityIndex index)

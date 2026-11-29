@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDynamicPropAlias_dynamic_prop>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicPropAlias_dynamic_prop* FromIndex(int nIndex)
+    static CDynamicPropAlias_dynamic_prop* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_dynamic_prop>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_dynamic_prop>(iIndex);
     }
 
     static CDynamicPropAlias_dynamic_prop* FromIndex(CEntityIndex index)

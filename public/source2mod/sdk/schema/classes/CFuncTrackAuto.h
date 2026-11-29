@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncTrackAuto>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncTrackAuto* FromIndex(int nIndex)
+    static CFuncTrackAuto* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrackAuto>(nIndex);
+        return CBaseEntity::FromIndex<CFuncTrackAuto>(iIndex);
     }
 
     static CFuncTrackAuto* FromIndex(CEntityIndex index)

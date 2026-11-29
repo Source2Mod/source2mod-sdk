@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CPostProcessingVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPostProcessingVolume* FromIndex(int nIndex)
+    static CPostProcessingVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPostProcessingVolume>(nIndex);
+        return CBaseEntity::FromIndex<CPostProcessingVolume>(iIndex);
     }
 
     static CPostProcessingVolume* FromIndex(CEntityIndex index)

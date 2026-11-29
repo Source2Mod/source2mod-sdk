@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoInstructorHintBombTargetB>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoInstructorHintBombTargetB* FromIndex(int nIndex)
+    static CInfoInstructorHintBombTargetB* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoInstructorHintBombTargetB>(nIndex);
+        return CBaseEntity::FromIndex<CInfoInstructorHintBombTargetB>(iIndex);
     }
 
     static CInfoInstructorHintBombTargetB* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CLogicGameEvent>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicGameEvent* FromIndex(int nIndex)
+    static CLogicGameEvent* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicGameEvent>(nIndex);
+        return CBaseEntity::FromIndex<CLogicGameEvent>(iIndex);
     }
 
     static CLogicGameEvent* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable* FromIndex(int nIndex)
+    static CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(iIndex);
     }
 
     static CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable* FromIndex(CEntityIndex index)

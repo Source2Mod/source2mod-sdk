@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CPathKeyFrame>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathKeyFrame* FromIndex(int nIndex)
+    static CPathKeyFrame* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathKeyFrame>(nIndex);
+        return CBaseEntity::FromIndex<CPathKeyFrame>(iIndex);
     }
 
     static CPathKeyFrame* FromIndex(CEntityIndex index)

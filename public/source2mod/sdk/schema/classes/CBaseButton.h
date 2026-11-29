@@ -108,9 +108,9 @@ public:
         return CBaseEntity::New<CBaseButton>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseButton* FromIndex(int nIndex)
+    static CBaseButton* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseButton>(nIndex);
+        return CBaseEntity::FromIndex<CBaseButton>(iIndex);
     }
 
     static CBaseButton* FromIndex(CEntityIndex index)

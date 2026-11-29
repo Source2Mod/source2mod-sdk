@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CNullEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CNullEntity* FromIndex(int nIndex)
+    static CNullEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CNullEntity>(nIndex);
+        return CBaseEntity::FromIndex<CNullEntity>(iIndex);
     }
 
     static CNullEntity* FromIndex(CEntityIndex index)

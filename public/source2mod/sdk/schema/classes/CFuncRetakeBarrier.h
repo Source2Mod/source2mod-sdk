@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncRetakeBarrier>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncRetakeBarrier* FromIndex(int nIndex)
+    static CFuncRetakeBarrier* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncRetakeBarrier>(nIndex);
+        return CBaseEntity::FromIndex<CFuncRetakeBarrier>(iIndex);
     }
 
     static CFuncRetakeBarrier* FromIndex(CEntityIndex index)

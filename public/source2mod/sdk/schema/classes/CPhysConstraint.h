@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CPhysConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysConstraint* FromIndex(int nIndex)
+    static CPhysConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CPhysConstraint>(iIndex);
     }
 
     static CPhysConstraint* FromIndex(CEntityIndex index)

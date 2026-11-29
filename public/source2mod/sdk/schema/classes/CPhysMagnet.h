@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CPhysMagnet>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysMagnet* FromIndex(int nIndex)
+    static CPhysMagnet* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysMagnet>(nIndex);
+        return CBaseEntity::FromIndex<CPhysMagnet>(iIndex);
     }
 
     static CPhysMagnet* FromIndex(CEntityIndex index)

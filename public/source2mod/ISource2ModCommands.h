@@ -95,8 +95,8 @@ enum class Source2ModCommandSource : uint8_t
 class Source2ModCommandContext
 {
 public:
-    Source2ModCommandContext(CPlayerSlot slot, int nTarget, Source2ModCommandSource eSource = Source2ModCommandSource::Console)
-        : m_slot(slot), m_target(nTarget), m_source(eSource) {}
+    Source2ModCommandContext(CPlayerSlot slot, int iTarget, Source2ModCommandSource eSource = Source2ModCommandSource::Console)
+        : m_slot(slot), m_target(iTarget), m_source(eSource) {}
 
     /// The player who issued the command; invalid for the server console.
     CPlayerSlot GetPlayerSlot() const { return m_slot; }
@@ -128,8 +128,8 @@ public:
 
     Source2ModCommandArgs() = default;
 
-    Source2ModCommandArgs(int nArgc, const char* const* ppszArgv, const char* pszArgS, const char* pszCommand)
-        : m_argc(nArgc < kMaxArgs ? nArgc : kMaxArgs), m_argS(pszArgS ? pszArgS : ""), m_command(pszCommand ? pszCommand : "")
+    Source2ModCommandArgs(int iArgc, const char* const* ppszArgv, const char* pszArgS, const char* pszCommand)
+        : m_argc(iArgc < kMaxArgs ? iArgc : kMaxArgs), m_argS(pszArgS ? pszArgS : ""), m_command(pszCommand ? pszCommand : "")
     {
         for (int i = 0; i < m_argc; i++)
             m_argv[i] = ppszArgv[i] ? ppszArgv[i] : "";
@@ -227,7 +227,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnregisterChatListener(Source2ModChatListenerId nId) = 0;
+    virtual bool UnregisterChatListener(Source2ModChatListenerId iId) = 0;
 
     /**
      * @brief Registers a console command, reachable from chat as "!name" and
@@ -268,7 +268,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnregisterConCommand(Source2ModCommandId nId) = 0;
+    virtual bool UnregisterConCommand(Source2ModCommandId iId) = 0;
 
     /**
      * @brief Registers a listener on an existing console command.
@@ -304,7 +304,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookConCommand(Source2ModCommandHookId nId) = 0;
+    virtual bool UnhookConCommand(Source2ModCommandHookId iId) = 0;
 
     /**
      * @brief Answers a command where it was typed: to the player's chat when

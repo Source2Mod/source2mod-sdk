@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CEntityFlame>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEntityFlame* FromIndex(int nIndex)
+    static CEntityFlame* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEntityFlame>(nIndex);
+        return CBaseEntity::FromIndex<CEntityFlame>(iIndex);
     }
 
     static CEntityFlame* FromIndex(CEntityIndex index)

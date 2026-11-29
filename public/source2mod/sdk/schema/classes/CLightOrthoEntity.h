@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLightOrthoEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLightOrthoEntity* FromIndex(int nIndex)
+    static CLightOrthoEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLightOrthoEntity>(nIndex);
+        return CBaseEntity::FromIndex<CLightOrthoEntity>(iIndex);
     }
 
     static CLightOrthoEntity* FromIndex(CEntityIndex index)

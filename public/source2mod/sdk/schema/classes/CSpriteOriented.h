@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CSpriteOriented>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSpriteOriented* FromIndex(int nIndex)
+    static CSpriteOriented* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSpriteOriented>(nIndex);
+        return CBaseEntity::FromIndex<CSpriteOriented>(iIndex);
     }
 
     static CSpriteOriented* FromIndex(CEntityIndex index)

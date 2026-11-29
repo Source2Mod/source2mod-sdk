@@ -109,9 +109,9 @@ public:
         return CBaseEntity::New<CSoundOpvarSetDomeEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundOpvarSetDomeEntity* FromIndex(int nIndex)
+    static CSoundOpvarSetDomeEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetDomeEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetDomeEntity>(iIndex);
     }
 
     static CSoundOpvarSetDomeEntity* FromIndex(CEntityIndex index)

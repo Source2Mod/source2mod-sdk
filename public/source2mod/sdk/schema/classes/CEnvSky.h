@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CEnvSky>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSky* FromIndex(int nIndex)
+    static CEnvSky* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSky>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSky>(iIndex);
     }
 
     static CEnvSky* FromIndex(CEntityIndex index)

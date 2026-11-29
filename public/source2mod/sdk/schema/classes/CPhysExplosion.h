@@ -91,9 +91,9 @@ public:
         return CBaseEntity::New<CPhysExplosion>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysExplosion* FromIndex(int nIndex)
+    static CPhysExplosion* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysExplosion>(nIndex);
+        return CBaseEntity::FromIndex<CPhysExplosion>(iIndex);
     }
 
     static CPhysExplosion* FromIndex(CEntityIndex index)

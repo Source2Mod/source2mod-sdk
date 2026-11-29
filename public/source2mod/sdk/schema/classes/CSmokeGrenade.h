@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CSmokeGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSmokeGrenade* FromIndex(int nIndex)
+    static CSmokeGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSmokeGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CSmokeGrenade>(iIndex);
     }
 
     static CSmokeGrenade* FromIndex(CEntityIndex index)

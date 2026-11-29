@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CFuncNavBlocker>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncNavBlocker* FromIndex(int nIndex)
+    static CFuncNavBlocker* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncNavBlocker>(nIndex);
+        return CBaseEntity::FromIndex<CFuncNavBlocker>(iIndex);
     }
 
     static CFuncNavBlocker* FromIndex(CEntityIndex index)

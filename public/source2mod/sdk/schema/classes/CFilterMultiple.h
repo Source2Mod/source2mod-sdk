@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CFilterMultiple>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterMultiple* FromIndex(int nIndex)
+    static CFilterMultiple* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterMultiple>(nIndex);
+        return CBaseEntity::FromIndex<CFilterMultiple>(iIndex);
     }
 
     static CFilterMultiple* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponHKP2000>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponHKP2000* FromIndex(int nIndex)
+    static CWeaponHKP2000* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponHKP2000>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponHKP2000>(iIndex);
     }
 
     static CWeaponHKP2000* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CScriptTriggerPush>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CScriptTriggerPush* FromIndex(int nIndex)
+    static CScriptTriggerPush* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CScriptTriggerPush>(nIndex);
+        return CBaseEntity::FromIndex<CScriptTriggerPush>(iIndex);
     }
 
     static CScriptTriggerPush* FromIndex(CEntityIndex index)

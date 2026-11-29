@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CPointOrient>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointOrient* FromIndex(int nIndex)
+    static CPointOrient* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointOrient>(nIndex);
+        return CBaseEntity::FromIndex<CPointOrient>(iIndex);
     }
 
     static CPointOrient* FromIndex(CEntityIndex index)

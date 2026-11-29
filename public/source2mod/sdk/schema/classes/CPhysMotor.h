@@ -98,9 +98,9 @@ public:
         return CBaseEntity::New<CPhysMotor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysMotor* FromIndex(int nIndex)
+    static CPhysMotor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysMotor>(nIndex);
+        return CBaseEntity::FromIndex<CPhysMotor>(iIndex);
     }
 
     static CPhysMotor* FromIndex(CEntityIndex index)

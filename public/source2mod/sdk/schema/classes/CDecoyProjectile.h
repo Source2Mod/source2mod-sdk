@@ -72,7 +72,7 @@ public:
 
 public:
     /// <summary>Spawns a live grenade of this type. Ported from SwiftlyS2.</summary>
-    static CDecoyProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain = HookChain::Run);
+    static CDecoyProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain = HookChain::Run);
 
 public:
     static CDecoyProjectile* New(const char* pszClassName)
@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CDecoyProjectile>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDecoyProjectile* FromIndex(int nIndex)
+    static CDecoyProjectile* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDecoyProjectile>(nIndex);
+        return CBaseEntity::FromIndex<CDecoyProjectile>(iIndex);
     }
 
     static CDecoyProjectile* FromIndex(CEntityIndex index)

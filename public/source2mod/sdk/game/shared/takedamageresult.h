@@ -51,7 +51,7 @@ public:
 
 	CTakeDamageResult() = delete;
 	// The result of `damage` that nothing reduced.
-	explicit CTakeDamageResult(float damage);
+	explicit CTakeDamageResult(float flDamage);
 	// The same for pInfo's m_flDamage, with pInfo as m_pOriginatingInfo: the
 	// result to hand the game together with that info.
 	explicit CTakeDamageResult(CTakeDamageInfo* pInfo);
@@ -62,7 +62,7 @@ public:
 	CTakeDamageResult& operator=(const CTakeDamageResult&) = delete;
 
 private:
-	void Init(CTakeDamageInfo* pInfo, float damage);
+	void Init(CTakeDamageInfo* pInfo, float flDamage);
 
 	// The game's object: 96 bytes on 2026-10-23, room left for it to grow.
 	alignas(16) uint8_t m_Storage[0x100];

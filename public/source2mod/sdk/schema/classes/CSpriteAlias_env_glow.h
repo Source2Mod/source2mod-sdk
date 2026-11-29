@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CSpriteAlias_env_glow>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSpriteAlias_env_glow* FromIndex(int nIndex)
+    static CSpriteAlias_env_glow* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSpriteAlias_env_glow>(nIndex);
+        return CBaseEntity::FromIndex<CSpriteAlias_env_glow>(iIndex);
     }
 
     static CSpriteAlias_env_glow* FromIndex(CEntityIndex index)

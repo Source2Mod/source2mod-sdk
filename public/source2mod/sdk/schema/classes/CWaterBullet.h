@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWaterBullet>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWaterBullet* FromIndex(int nIndex)
+    static CWaterBullet* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWaterBullet>(nIndex);
+        return CBaseEntity::FromIndex<CWaterBullet>(iIndex);
     }
 
     static CWaterBullet* FromIndex(CEntityIndex index)

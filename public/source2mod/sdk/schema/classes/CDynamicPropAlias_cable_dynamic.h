@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDynamicPropAlias_cable_dynamic>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicPropAlias_cable_dynamic* FromIndex(int nIndex)
+    static CDynamicPropAlias_cable_dynamic* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_cable_dynamic>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_cable_dynamic>(iIndex);
     }
 
     static CDynamicPropAlias_cable_dynamic* FromIndex(CEntityIndex index)

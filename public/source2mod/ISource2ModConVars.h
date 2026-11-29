@@ -139,37 +139,37 @@ public:
 
     * @brief Gets a ConVar reference wrapper.
       */
-    virtual ConVarRefAbstract GetConvarRef(uint16 nAccessIndex) = 0;
+    virtual ConVarRefAbstract GetConvarRef(uint16 uAccessIndex) = 0;
 
     /**
 
     * @brief Gets ConVar name.
       */
-    virtual const char* GetName(uint16 nAccessIndex) = 0;
+    virtual const char* GetName(uint16 uAccessIndex) = 0;
 
     /**
 
     * @brief Gets help/description text.
       */
-    virtual const char* GetHelpText(uint16 nAccessIndex) = 0;
+    virtual const char* GetHelpText(uint16 uAccessIndex) = 0;
 
     /**
 
     * @brief Gets ConVar type.
       */
-    virtual EConVarType GetType(uint16 nAccessIndex) = 0;
+    virtual EConVarType GetType(uint16 uAccessIndex) = 0;
 
     /**
 
     * @brief Gets flags (FCVAR_*).
       */
-    virtual uint64 GetFlags(uint16 nAccessIndex) = 0;
+    virtual uint64 GetFlags(uint16 uAccessIndex) = 0;
 
     /**
 
     * @brief Sets flags (FCVAR_*).
       */
-    virtual void SetFlags(uint16 nAccessIndex, uint64 nFlags) = 0;
+    virtual void SetFlags(uint16 uAccessIndex, uint64 uFlags) = 0;
 
     /**
 
@@ -177,43 +177,43 @@ public:
     *
     * @note Type depends on ConVar type.
       */
-    virtual void* GetValueAddress(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual void* GetValueAddress(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Typed getters
     ========================= */
 
-    virtual const char* GetString(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual bool GetBool(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual int32 GetInt(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual float GetFloat(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual double GetDouble(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual const char* GetString(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual bool GetBool(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual int32 GetInt(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual float GetFloat(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual double GetDouble(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Typed setters
     ========================= */
 
-    virtual void SetString(uint16 nAccessIndex, const char* pszValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetBool(uint16 nAccessIndex, bool bValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetInt(uint16 nAccessIndex, int32 nValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetFloat(uint16 nAccessIndex, float flValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetDouble(uint16 nAccessIndex, double flValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetString(uint16 uAccessIndex, const char* pszValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetBool(uint16 uAccessIndex, bool bValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetInt(uint16 uAccessIndex, int32 iValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetFloat(uint16 uAccessIndex, float flValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetDouble(uint16 uAccessIndex, double flValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Complex types
     ========================= */
 
-    virtual Vector2D GetVector2(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Vector GetVector3(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Vector4D GetVector4(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual QAngle GetQAngle(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Color GetColor(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector2D GetVector2(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector GetVector3(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector4D GetVector4(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual QAngle GetQAngle(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Color GetColor(uint16 uAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
-    virtual void SetVector2(uint16 nAccessIndex, const Vector2D& vecValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetVector3(uint16 nAccessIndex, const Vector& vecValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetVector4(uint16 nAccessIndex, const Vector4D& vecValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetQAngle(uint16 nAccessIndex, const QAngle& angValue, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetColor(uint16 nAccessIndex, const Color& clrValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector2(uint16 uAccessIndex, const Vector2D& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector3(uint16 uAccessIndex, const Vector& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector4(uint16 uAccessIndex, const Vector4D& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetQAngle(uint16 uAccessIndex, const QAngle& angValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetColor(uint16 uAccessIndex, const Color& clrValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Generic access
@@ -223,7 +223,7 @@ public:
 
     * @brief Gets value into user-provided buffer.
       */
-    virtual void GetValue(uint16 nAccessIndex, void* pOutValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void GetValue(uint16 uAccessIndex, void* pOutValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Change callbacks
@@ -260,13 +260,13 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookConVarChange(Source2ModConVarHookId nId) = 0;
+    virtual bool UnhookConVarChange(Source2ModConVarHookId iId) = 0;
 
     /**
 
     * @brief Sets value from user-provided buffer.
       */
-    virtual void SetValue(uint16 nAccessIndex, const void* pValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetValue(uint16 uAccessIndex, const void* pValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Creation / destruction
@@ -279,7 +279,7 @@ public:
     * @param pszName ConVar name
     * @param eType Variable type
     * @param pszHelp Description text
-    * @param nFlags FCVAR flags
+    * @param uFlags FCVAR flags
     * @param bHasMin Whether min value is enforced
     * @param bHasMax Whether max value is enforced
     * @param pDefaultValue Default value pointer (const char* for EConVarType_String)
@@ -295,14 +295,14 @@ public:
     *       outlives the plugin that created it. When the plugin loads again,
     *       the same call returns the existing ConVar with its current value.
       */
-    virtual uint16 CreateConVar(const char* pszName, EConVarType eType, const char* pszHelp, uint64 nFlags, bool bHasMin,
+    virtual uint16 CreateConVar(const char* pszName, EConVarType eType, const char* pszHelp, uint64 uFlags, bool bHasMin,
                                 bool bHasMax, void* pDefaultValue, const void* pMinValue, const void* pMaxValue) = 0;
 
     /**
 
     * @brief Deletes a ConVar.
       */
-    virtual void DeleteConVar(uint16 nAccessIndex) = 0;
+    virtual void DeleteConVar(uint16 uAccessIndex) = 0;
 
     /**
 
@@ -390,7 +390,7 @@ manager is up.
  *
  * @return false when there is no such ConVar, or its data is not available.
  */
-inline bool UTIL_RemoveConVarFlags(const char* pszName, uint64 nFlags)
+inline bool UTIL_RemoveConVarFlags(const char* pszName, uint64 uFlags)
 {
     if (!pszName) return false;
 
@@ -400,16 +400,16 @@ inline bool UTIL_RemoveConVarFlags(const char* pszName, uint64 nFlags)
     ConVarRefAbstract var(ref);
     if (!var.IsConVarDataAvailable()) return false;
 
-    if (!var.IsFlagSet(nFlags)) return true;
+    if (!var.IsFlagSet(uFlags)) return true;
 
-    var.RemoveFlags(nFlags);
+    var.RemoveFlags(uFlags);
     return true;
 }
 
 /**
  * @brief Sets flags on a ConVar found by name.
  */
-inline bool UTIL_AddConVarFlags(const char* pszName, uint64 nFlags)
+inline bool UTIL_AddConVarFlags(const char* pszName, uint64 uFlags)
 {
     if (!pszName) return false;
 
@@ -419,7 +419,7 @@ inline bool UTIL_AddConVarFlags(const char* pszName, uint64 nFlags)
     ConVarRefAbstract var(ref);
     if (!var.IsConVarDataAvailable()) return false;
 
-    var.AddFlags(nFlags);
+    var.AddFlags(uFlags);
     return true;
 }
 

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFilterLOS>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterLOS* FromIndex(int nIndex)
+    static CFilterLOS* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterLOS>(nIndex);
+        return CBaseEntity::FromIndex<CFilterLOS>(iIndex);
     }
 
     static CFilterLOS* FromIndex(CEntityIndex index)

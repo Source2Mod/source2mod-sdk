@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CItemAssaultSuit>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemAssaultSuit* FromIndex(int nIndex)
+    static CItemAssaultSuit* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemAssaultSuit>(nIndex);
+        return CBaseEntity::FromIndex<CItemAssaultSuit>(iIndex);
     }
 
     static CItemAssaultSuit* FromIndex(CEntityIndex index)

@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CInfoPlayerStart>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoPlayerStart* FromIndex(int nIndex)
+    static CInfoPlayerStart* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoPlayerStart>(nIndex);
+        return CBaseEntity::FromIndex<CInfoPlayerStart>(iIndex);
     }
 
     static CInfoPlayerStart* FromIndex(CEntityIndex index)

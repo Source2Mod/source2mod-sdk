@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CEnvViewPunch>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvViewPunch* FromIndex(int nIndex)
+    static CEnvViewPunch* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvViewPunch>(nIndex);
+        return CBaseEntity::FromIndex<CEnvViewPunch>(iIndex);
     }
 
     static CEnvViewPunch* FromIndex(CEntityIndex index)

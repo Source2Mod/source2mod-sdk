@@ -98,9 +98,9 @@ public:
         return CBaseEntity::New<CPhysBox>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysBox* FromIndex(int nIndex)
+    static CPhysBox* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysBox>(nIndex);
+        return CBaseEntity::FromIndex<CPhysBox>(iIndex);
     }
 
     static CPhysBox* FromIndex(CEntityIndex index)

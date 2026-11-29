@@ -166,17 +166,17 @@ public:
     virtual int GetMapHistorySize() = 0;
 
     /// An earlier map, 0 = the one before this one. false when out of range.
-    virtual bool GetMapHistory(int nIndex, Source2ModMapHistoryEntry& entry) = 0;
+    virtual bool GetMapHistory(int iIndex, Source2ModMapHistoryEntry& entry) = 0;
 
     /**
      * @brief Reads a map list (see the file comment).
      *
      * @param pszName  The list: "default", "mapcyclefile", or a plugin's own.
      * @param maps  The maps are appended here.
-     * @param nFlags Source2ModMapListFlags.
+     * @param iFlags Source2ModMapListFlags.
      * @return false when no list could be read (`maps` is left as it was).
      */
-    virtual bool ReadMapList(const char* pszName, std::vector<std::string>& maps, int nFlags) = 0;
+    virtual bool ReadMapList(const char* pszName, std::vector<std::string>& maps, int iFlags) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_MAPS_H

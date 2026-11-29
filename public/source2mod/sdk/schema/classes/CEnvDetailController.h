@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CEnvDetailController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvDetailController* FromIndex(int nIndex)
+    static CEnvDetailController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvDetailController>(nIndex);
+        return CBaseEntity::FromIndex<CEnvDetailController>(iIndex);
     }
 
     static CEnvDetailController* FromIndex(CEntityIndex index)

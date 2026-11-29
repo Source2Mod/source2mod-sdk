@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDecoyGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDecoyGrenade* FromIndex(int nIndex)
+    static CDecoyGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDecoyGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CDecoyGrenade>(iIndex);
     }
 
     static CDecoyGrenade* FromIndex(CEntityIndex index)

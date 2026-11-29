@@ -96,17 +96,17 @@ public:
      * @param pszIp       IPv4 or IPv6, a port is allowed.
      * @param eField    What to read.
      * @param pszOut      Receives it, "" on failure.
-     * @param nMaxlen   Size of `out`.
+     * @param uMaxlen   Size of `out`.
      * @param pszLanguage For the names: "en", "de", "es", "fr", "ja", "pt-BR",
      *                 "ru", "zh-CN"; nullptr = "en". Falls back to English
      *                 when the database has no name in that language.
      * @return false when there is no database, the address is not in it, or
      *         the database has no such field for it.
      */
-    virtual bool Lookup(const char* pszIp, Source2ModGeoIPField eField, char* pszOut, size_t nMaxlen, const char* pszLanguage = nullptr) = 0;
+    virtual bool Lookup(const char* pszIp, Source2ModGeoIPField eField, char* pszOut, size_t uMaxlen, const char* pszLanguage = nullptr) = 0;
 
     /// Lookup() for the address of the player in this slot.
-    virtual bool LookupPlayer(CPlayerSlot slot, Source2ModGeoIPField eField, char* pszOut, size_t nMaxlen, const char* pszLanguage = nullptr) = 0;
+    virtual bool LookupPlayer(CPlayerSlot slot, Source2ModGeoIPField eField, char* pszOut, size_t uMaxlen, const char* pszLanguage = nullptr) = 0;
 
     /// Latitude and longitude. City database only.
     virtual bool GetLocation(const char* pszIp, double& flLatitude, double& flLongitude) = 0;
@@ -121,10 +121,10 @@ public:
      *
      * @param pszPath Keys and array indices separated by '/'.
      */
-    virtual bool LookupPath(const char* pszIp, const char* pszPath, char* pszOut, size_t nMaxlen) = 0;
+    virtual bool LookupPath(const char* pszIp, const char* pszPath, char* pszOut, size_t uMaxlen) = 0;
 
     /// The player's IP address without the port; false for an empty slot or a bot.
-    virtual bool GetPlayerIP(CPlayerSlot slot, char* pszOut, size_t nMaxlen) = 0;
+    virtual bool GetPlayerIP(CPlayerSlot slot, char* pszOut, size_t uMaxlen) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_GEOIP_H

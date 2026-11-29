@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CFuncMoverRouter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncMoverRouter* FromIndex(int nIndex)
+    static CFuncMoverRouter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoverRouter>(nIndex);
+        return CBaseEntity::FromIndex<CFuncMoverRouter>(iIndex);
     }
 
     static CFuncMoverRouter* FromIndex(CEntityIndex index)

@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CLogicDistanceAutosave>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicDistanceAutosave* FromIndex(int nIndex)
+    static CLogicDistanceAutosave* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicDistanceAutosave>(nIndex);
+        return CBaseEntity::FromIndex<CLogicDistanceAutosave>(iIndex);
     }
 
     static CLogicDistanceAutosave* FromIndex(CEntityIndex index)

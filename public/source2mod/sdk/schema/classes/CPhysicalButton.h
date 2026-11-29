@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPhysicalButton>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicalButton* FromIndex(int nIndex)
+    static CPhysicalButton* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicalButton>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicalButton>(iIndex);
     }
 
     static CPhysicalButton* FromIndex(CEntityIndex index)

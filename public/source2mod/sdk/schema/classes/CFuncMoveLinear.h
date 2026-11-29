@@ -94,9 +94,9 @@ public:
         return CBaseEntity::New<CFuncMoveLinear>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncMoveLinear* FromIndex(int nIndex)
+    static CFuncMoveLinear* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoveLinear>(nIndex);
+        return CBaseEntity::FromIndex<CFuncMoveLinear>(iIndex);
     }
 
     static CFuncMoveLinear* FromIndex(CEntityIndex index)

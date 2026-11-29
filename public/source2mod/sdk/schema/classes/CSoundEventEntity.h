@@ -91,9 +91,9 @@ public:
         return CBaseEntity::New<CSoundEventEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundEventEntity* FromIndex(int nIndex)
+    static CSoundEventEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundEventEntity>(iIndex);
     }
 
     static CSoundEventEntity* FromIndex(CEntityIndex index)

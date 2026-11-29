@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDEagle>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDEagle* FromIndex(int nIndex)
+    static CDEagle* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDEagle>(nIndex);
+        return CBaseEntity::FromIndex<CDEagle>(iIndex);
     }
 
     static CDEagle* FromIndex(CEntityIndex index)

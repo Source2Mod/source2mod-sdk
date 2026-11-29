@@ -115,9 +115,9 @@ public:
         return CBaseEntity::New<CEnvVolumetricFogController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvVolumetricFogController* FromIndex(int nIndex)
+    static CEnvVolumetricFogController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvVolumetricFogController>(nIndex);
+        return CBaseEntity::FromIndex<CEnvVolumetricFogController>(iIndex);
     }
 
     static CEnvVolumetricFogController* FromIndex(CEntityIndex index)

@@ -91,9 +91,9 @@ public:
         return CBaseEntity::New<CPointAngleSensor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointAngleSensor* FromIndex(int nIndex)
+    static CPointAngleSensor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointAngleSensor>(nIndex);
+        return CBaseEntity::FromIndex<CPointAngleSensor>(iIndex);
     }
 
     static CPointAngleSensor* FromIndex(CEntityIndex index)

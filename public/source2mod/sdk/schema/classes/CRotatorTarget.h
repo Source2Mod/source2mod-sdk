@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CRotatorTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRotatorTarget* FromIndex(int nIndex)
+    static CRotatorTarget* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRotatorTarget>(nIndex);
+        return CBaseEntity::FromIndex<CRotatorTarget>(iIndex);
     }
 
     static CRotatorTarget* FromIndex(CEntityIndex index)

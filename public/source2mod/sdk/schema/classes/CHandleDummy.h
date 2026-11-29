@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CHandleDummy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHandleDummy* FromIndex(int nIndex)
+    static CHandleDummy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHandleDummy>(nIndex);
+        return CBaseEntity::FromIndex<CHandleDummy>(iIndex);
     }
 
     static CHandleDummy* FromIndex(CEntityIndex index)

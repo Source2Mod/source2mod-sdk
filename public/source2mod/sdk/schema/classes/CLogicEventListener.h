@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CLogicEventListener>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicEventListener* FromIndex(int nIndex)
+    static CLogicEventListener* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicEventListener>(nIndex);
+        return CBaseEntity::FromIndex<CLogicEventListener>(iIndex);
     }
 
     static CLogicEventListener* FromIndex(CEntityIndex index)

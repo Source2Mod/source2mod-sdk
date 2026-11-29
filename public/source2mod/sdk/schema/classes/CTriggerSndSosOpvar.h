@@ -94,9 +94,9 @@ public:
         return CBaseEntity::New<CTriggerSndSosOpvar>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerSndSosOpvar* FromIndex(int nIndex)
+    static CTriggerSndSosOpvar* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSndSosOpvar>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerSndSosOpvar>(iIndex);
     }
 
     static CTriggerSndSosOpvar* FromIndex(CEntityIndex index)

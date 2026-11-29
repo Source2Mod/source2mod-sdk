@@ -97,9 +97,9 @@ public:
         return CBaseEntity::New<CTriggerLerpObject>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerLerpObject* FromIndex(int nIndex)
+    static CTriggerLerpObject* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerLerpObject>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerLerpObject>(iIndex);
     }
 
     static CTriggerLerpObject* FromIndex(CEntityIndex index)

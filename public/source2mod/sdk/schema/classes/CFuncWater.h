@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CFuncWater>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncWater* FromIndex(int nIndex)
+    static CFuncWater* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWater>(nIndex);
+        return CBaseEntity::FromIndex<CFuncWater>(iIndex);
     }
 
     static CFuncWater* FromIndex(CEntityIndex index)

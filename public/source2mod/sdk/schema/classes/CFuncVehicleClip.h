@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncVehicleClip>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncVehicleClip* FromIndex(int nIndex)
+    static CFuncVehicleClip* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncVehicleClip>(nIndex);
+        return CBaseEntity::FromIndex<CFuncVehicleClip>(iIndex);
     }
 
     static CFuncVehicleClip* FromIndex(CEntityIndex index)

@@ -204,9 +204,9 @@ public:
         return CBaseEntity::New<CCSPlayerPawn>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSPlayerPawn* FromIndex(int nIndex)
+    static CCSPlayerPawn* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerPawn>(nIndex);
+        return CBaseEntity::FromIndex<CCSPlayerPawn>(iIndex);
     }
 
     static CCSPlayerPawn* FromIndex(CEntityIndex index)

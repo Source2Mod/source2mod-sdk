@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPhysicsWire>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsWire* FromIndex(int nIndex)
+    static CPhysicsWire* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsWire>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsWire>(iIndex);
     }
 
     static CPhysicsWire* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CTriggerHostageReset>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerHostageReset* FromIndex(int nIndex)
+    static CTriggerHostageReset* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerHostageReset>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerHostageReset>(iIndex);
     }
 
     static CTriggerHostageReset* FromIndex(CEntityIndex index)

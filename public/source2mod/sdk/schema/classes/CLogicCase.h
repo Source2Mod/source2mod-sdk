@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CLogicCase>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicCase* FromIndex(int nIndex)
+    static CLogicCase* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCase>(nIndex);
+        return CBaseEntity::FromIndex<CLogicCase>(iIndex);
     }
 
     static CLogicCase* FromIndex(CEntityIndex index)

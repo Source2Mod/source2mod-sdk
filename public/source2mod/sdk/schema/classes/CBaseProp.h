@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CBaseProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseProp* FromIndex(int nIndex)
+    static CBaseProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseProp>(nIndex);
+        return CBaseEntity::FromIndex<CBaseProp>(iIndex);
     }
 
     static CBaseProp* FromIndex(CEntityIndex index)

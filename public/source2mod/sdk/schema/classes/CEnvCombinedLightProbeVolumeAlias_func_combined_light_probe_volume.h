@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(int nIndex)
+    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(nIndex);
+        return CBaseEntity::FromIndex<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(iIndex);
     }
 
     static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(CEntityIndex index)

@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CTriggerDetectBulletFire>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerDetectBulletFire* FromIndex(int nIndex)
+    static CTriggerDetectBulletFire* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerDetectBulletFire>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerDetectBulletFire>(iIndex);
     }
 
     static CTriggerDetectBulletFire* FromIndex(CEntityIndex index)

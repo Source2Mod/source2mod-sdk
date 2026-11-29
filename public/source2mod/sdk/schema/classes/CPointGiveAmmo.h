@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CPointGiveAmmo>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointGiveAmmo* FromIndex(int nIndex)
+    static CPointGiveAmmo* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointGiveAmmo>(nIndex);
+        return CBaseEntity::FromIndex<CPointGiveAmmo>(iIndex);
     }
 
     static CPointGiveAmmo* FromIndex(CEntityIndex index)

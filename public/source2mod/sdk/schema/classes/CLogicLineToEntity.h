@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CLogicLineToEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicLineToEntity* FromIndex(int nIndex)
+    static CLogicLineToEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicLineToEntity>(nIndex);
+        return CBaseEntity::FromIndex<CLogicLineToEntity>(iIndex);
     }
 
     static CLogicLineToEntity* FromIndex(CEntityIndex index)

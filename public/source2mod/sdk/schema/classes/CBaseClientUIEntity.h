@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CBaseClientUIEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseClientUIEntity* FromIndex(int nIndex)
+    static CBaseClientUIEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseClientUIEntity>(nIndex);
+        return CBaseEntity::FromIndex<CBaseClientUIEntity>(iIndex);
     }
 
     static CBaseClientUIEntity* FromIndex(CEntityIndex index)

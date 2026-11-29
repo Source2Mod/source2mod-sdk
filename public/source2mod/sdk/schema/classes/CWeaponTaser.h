@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CWeaponTaser>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponTaser* FromIndex(int nIndex)
+    static CWeaponTaser* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponTaser>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponTaser>(iIndex);
     }
 
     static CWeaponTaser* FromIndex(CEntityIndex index)

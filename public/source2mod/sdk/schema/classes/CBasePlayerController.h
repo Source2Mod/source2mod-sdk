@@ -163,9 +163,9 @@ public:
         return CBaseEntity::New<CBasePlayerController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBasePlayerController* FromIndex(int nIndex)
+    static CBasePlayerController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlayerController>(nIndex);
+        return CBaseEntity::FromIndex<CBasePlayerController>(iIndex);
     }
 
     static CBasePlayerController* FromIndex(CEntityIndex index)

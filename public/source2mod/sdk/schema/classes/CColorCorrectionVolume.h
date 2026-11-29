@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CColorCorrectionVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CColorCorrectionVolume* FromIndex(int nIndex)
+    static CColorCorrectionVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CColorCorrectionVolume>(nIndex);
+        return CBaseEntity::FromIndex<CColorCorrectionVolume>(iIndex);
     }
 
     static CColorCorrectionVolume* FromIndex(CEntityIndex index)

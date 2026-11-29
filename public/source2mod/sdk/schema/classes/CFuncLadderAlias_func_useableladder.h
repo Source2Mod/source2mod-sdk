@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncLadderAlias_func_useableladder>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncLadderAlias_func_useableladder* FromIndex(int nIndex)
+    static CFuncLadderAlias_func_useableladder* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncLadderAlias_func_useableladder>(nIndex);
+        return CBaseEntity::FromIndex<CFuncLadderAlias_func_useableladder>(iIndex);
     }
 
     static CFuncLadderAlias_func_useableladder* FromIndex(CEntityIndex index)

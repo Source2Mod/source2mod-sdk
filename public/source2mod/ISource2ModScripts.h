@@ -220,7 +220,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookScriptMessage(Source2ModScriptMessageHookId nId) = 0;
+    virtual bool UnhookScriptMessage(Source2ModScriptMessageHookId iId) = 0;
 };
 
 /**

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CAK47>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CAK47* FromIndex(int nIndex)
+    static CAK47* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CAK47>(nIndex);
+        return CBaseEntity::FromIndex<CAK47>(iIndex);
     }
 
     static CAK47* FromIndex(CEntityIndex index)

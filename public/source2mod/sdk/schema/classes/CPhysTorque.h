@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CPhysTorque>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysTorque* FromIndex(int nIndex)
+    static CPhysTorque* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysTorque>(nIndex);
+        return CBaseEntity::FromIndex<CPhysTorque>(iIndex);
     }
 
     static CPhysTorque* FromIndex(CEntityIndex index)

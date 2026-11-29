@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CRotButton>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRotButton* FromIndex(int nIndex)
+    static CRotButton* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRotButton>(nIndex);
+        return CBaseEntity::FromIndex<CRotButton>(iIndex);
     }
 
     static CRotButton* FromIndex(CEntityIndex index)

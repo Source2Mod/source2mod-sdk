@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CInfoDynamicShadowHintBox>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoDynamicShadowHintBox* FromIndex(int nIndex)
+    static CInfoDynamicShadowHintBox* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoDynamicShadowHintBox>(nIndex);
+        return CBaseEntity::FromIndex<CInfoDynamicShadowHintBox>(iIndex);
     }
 
     static CInfoDynamicShadowHintBox* FromIndex(CEntityIndex index)

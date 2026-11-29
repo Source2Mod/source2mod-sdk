@@ -139,7 +139,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookGameEvent(Source2ModEventHookId nId) = 0;
+    virtual bool UnhookGameEvent(Source2ModEventHookId iId) = 0;
 
     /// ISource2ModClients::FireEventToClient: fires @p event to this client's
     /// legacy listener only. Does not take ownership: the caller still frees it.
@@ -160,7 +160,7 @@ public:
      *
      * @return nullptr for an id the game does not have
      */
-    virtual const char* GetEventName(int nEventId) = 0;
+    virtual const char* GetEventName(int iEventId) = 0;
 
     /**
      * @brief The id of an event: its descriptor's index in the event table,

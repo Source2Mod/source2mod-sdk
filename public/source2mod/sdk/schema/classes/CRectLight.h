@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CRectLight>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRectLight* FromIndex(int nIndex)
+    static CRectLight* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRectLight>(nIndex);
+        return CBaseEntity::FromIndex<CRectLight>(iIndex);
     }
 
     static CRectLight* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFuncWall>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncWall* FromIndex(int nIndex)
+    static CFuncWall* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWall>(nIndex);
+        return CBaseEntity::FromIndex<CFuncWall>(iIndex);
     }
 
     static CFuncWall* FromIndex(CEntityIndex index)

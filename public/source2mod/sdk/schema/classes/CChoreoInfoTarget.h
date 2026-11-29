@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CChoreoInfoTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CChoreoInfoTarget* FromIndex(int nIndex)
+    static CChoreoInfoTarget* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CChoreoInfoTarget>(nIndex);
+        return CBaseEntity::FromIndex<CChoreoInfoTarget>(iIndex);
     }
 
     static CChoreoInfoTarget* FromIndex(CEntityIndex index)

@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CRagdollMagnet>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollMagnet* FromIndex(int nIndex)
+    static CRagdollMagnet* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollMagnet>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollMagnet>(iIndex);
     }
 
     static CRagdollMagnet* FromIndex(CEntityIndex index)

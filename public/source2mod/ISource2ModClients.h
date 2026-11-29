@@ -146,7 +146,7 @@ public:
      * @param bMenu false: left out while the player has a menu open, so the
      *             text cannot paint over it; a menu draws itself with true.
      */
-    virtual void PrintToCenterHtml(CPlayerSlot slot, const char* pszMessage, int nDuration = 5, bool bMenu = false) = 0;
+    virtual void PrintToCenterHtml(CPlayerSlot slot, const char* pszMessage, int iDuration = 5, bool bMenu = false) = 0;
 
     /// Runs a command on the client's own console, as if typed there.
     virtual void ExecuteClientCommand(CPlayerSlot slot, const char* pszCommand) = 0;

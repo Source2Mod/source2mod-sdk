@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CSkyboxReference>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSkyboxReference* FromIndex(int nIndex)
+    static CSkyboxReference* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSkyboxReference>(nIndex);
+        return CBaseEntity::FromIndex<CSkyboxReference>(iIndex);
     }
 
     static CSkyboxReference* FromIndex(CEntityIndex index)

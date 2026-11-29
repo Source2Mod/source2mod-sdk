@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CTonemapController2Alias_env_tonemap_controller2>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTonemapController2Alias_env_tonemap_controller2* FromIndex(int nIndex)
+    static CTonemapController2Alias_env_tonemap_controller2* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapController2Alias_env_tonemap_controller2>(nIndex);
+        return CBaseEntity::FromIndex<CTonemapController2Alias_env_tonemap_controller2>(iIndex);
     }
 
     static CTonemapController2Alias_env_tonemap_controller2* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CSoundEventPathCornerEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundEventPathCornerEntity* FromIndex(int nIndex)
+    static CSoundEventPathCornerEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventPathCornerEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundEventPathCornerEntity>(iIndex);
     }
 
     static CSoundEventPathCornerEntity* FromIndex(CEntityIndex index)

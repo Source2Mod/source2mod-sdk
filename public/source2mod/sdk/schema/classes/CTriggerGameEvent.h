@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CTriggerGameEvent>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerGameEvent* FromIndex(int nIndex)
+    static CTriggerGameEvent* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerGameEvent>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerGameEvent>(iIndex);
     }
 
     static CTriggerGameEvent* FromIndex(CEntityIndex index)

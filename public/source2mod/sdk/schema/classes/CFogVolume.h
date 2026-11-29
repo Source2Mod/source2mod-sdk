@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CFogVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFogVolume* FromIndex(int nIndex)
+    static CFogVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFogVolume>(nIndex);
+        return CBaseEntity::FromIndex<CFogVolume>(iIndex);
     }
 
     static CFogVolume* FromIndex(CEntityIndex index)

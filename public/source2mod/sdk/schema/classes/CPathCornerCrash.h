@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPathCornerCrash>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathCornerCrash* FromIndex(int nIndex)
+    static CPathCornerCrash* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathCornerCrash>(nIndex);
+        return CBaseEntity::FromIndex<CPathCornerCrash>(iIndex);
     }
 
     static CPathCornerCrash* FromIndex(CEntityIndex index)

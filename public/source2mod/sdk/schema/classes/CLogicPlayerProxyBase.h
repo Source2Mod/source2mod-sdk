@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CLogicPlayerProxyBase>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicPlayerProxyBase* FromIndex(int nIndex)
+    static CLogicPlayerProxyBase* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicPlayerProxyBase>(nIndex);
+        return CBaseEntity::FromIndex<CLogicPlayerProxyBase>(iIndex);
     }
 
     static CLogicPlayerProxyBase* FromIndex(CEntityIndex index)

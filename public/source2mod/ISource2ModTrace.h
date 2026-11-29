@@ -254,7 +254,7 @@ public:
     * @brief Returns the contents bitmask at a world position.
       */
     virtual uint64 PointContents(const Vector* const pTestPos,
-                                 uint64 nContentsMask) = 0;
+                                 uint64 uContentsMask) = 0;
 
     /**
 

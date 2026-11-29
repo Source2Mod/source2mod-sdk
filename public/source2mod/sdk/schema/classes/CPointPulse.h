@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CPointPulse>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointPulse* FromIndex(int nIndex)
+    static CPointPulse* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointPulse>(nIndex);
+        return CBaseEntity::FromIndex<CPointPulse>(iIndex);
     }
 
     static CPointPulse* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCommentaryViewPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCommentaryViewPosition* FromIndex(int nIndex)
+    static CCommentaryViewPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCommentaryViewPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCommentaryViewPosition>(iIndex);
     }
 
     static CCommentaryViewPosition* FromIndex(CEntityIndex index)

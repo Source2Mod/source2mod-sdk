@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CPhysicsEntitySolver>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsEntitySolver* FromIndex(int nIndex)
+    static CPhysicsEntitySolver* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsEntitySolver>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsEntitySolver>(iIndex);
     }
 
     static CPhysicsEntitySolver* FromIndex(CEntityIndex index)

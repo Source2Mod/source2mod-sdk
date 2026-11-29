@@ -107,9 +107,9 @@ public:
         return CBaseEntity::New<CFuncShatterglass>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncShatterglass* FromIndex(int nIndex)
+    static CFuncShatterglass* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncShatterglass>(nIndex);
+        return CBaseEntity::FromIndex<CFuncShatterglass>(iIndex);
     }
 
     static CFuncShatterglass* FromIndex(CEntityIndex index)

@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CPointEntityFinder>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointEntityFinder* FromIndex(int nIndex)
+    static CPointEntityFinder* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointEntityFinder>(nIndex);
+        return CBaseEntity::FromIndex<CPointEntityFinder>(iIndex);
     }
 
     static CPointEntityFinder* FromIndex(CEntityIndex index)

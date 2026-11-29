@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CPhysLength>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysLength* FromIndex(int nIndex)
+    static CPhysLength* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysLength>(nIndex);
+        return CBaseEntity::FromIndex<CPhysLength>(iIndex);
     }
 
     static CPhysLength* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CRopeKeyframeAlias_move_rope>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRopeKeyframeAlias_move_rope* FromIndex(int nIndex)
+    static CRopeKeyframeAlias_move_rope* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRopeKeyframeAlias_move_rope>(nIndex);
+        return CBaseEntity::FromIndex<CRopeKeyframeAlias_move_rope>(iIndex);
     }
 
     static CRopeKeyframeAlias_move_rope* FromIndex(CEntityIndex index)

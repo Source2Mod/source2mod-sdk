@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CLogicAchievement>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicAchievement* FromIndex(int nIndex)
+    static CLogicAchievement* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAchievement>(nIndex);
+        return CBaseEntity::FromIndex<CLogicAchievement>(iIndex);
     }
 
     static CLogicAchievement* FromIndex(CEntityIndex index)

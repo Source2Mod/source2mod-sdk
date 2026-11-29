@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CFuncInteractionLayerClip>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncInteractionLayerClip* FromIndex(int nIndex)
+    static CFuncInteractionLayerClip* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncInteractionLayerClip>(nIndex);
+        return CBaseEntity::FromIndex<CFuncInteractionLayerClip>(iIndex);
     }
 
     static CFuncInteractionLayerClip* FromIndex(CEntityIndex index)

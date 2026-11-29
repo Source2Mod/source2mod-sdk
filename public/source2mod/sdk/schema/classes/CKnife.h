@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CKnife>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CKnife* FromIndex(int nIndex)
+    static CKnife* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CKnife>(nIndex);
+        return CBaseEntity::FromIndex<CKnife>(iIndex);
     }
 
     static CKnife* FromIndex(CEntityIndex index)

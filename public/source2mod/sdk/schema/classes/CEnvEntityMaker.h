@@ -93,9 +93,9 @@ public:
         return CBaseEntity::New<CEnvEntityMaker>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvEntityMaker* FromIndex(int nIndex)
+    static CEnvEntityMaker* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvEntityMaker>(nIndex);
+        return CBaseEntity::FromIndex<CEnvEntityMaker>(iIndex);
     }
 
     static CEnvEntityMaker* FromIndex(CEntityIndex index)

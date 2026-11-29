@@ -99,9 +99,9 @@ public:
         return CBaseEntity::New<CEnvLightProbeVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvLightProbeVolume* FromIndex(int nIndex)
+    static CEnvLightProbeVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvLightProbeVolume>(nIndex);
+        return CBaseEntity::FromIndex<CEnvLightProbeVolume>(iIndex);
     }
 
     static CEnvLightProbeVolume* FromIndex(CEntityIndex index)

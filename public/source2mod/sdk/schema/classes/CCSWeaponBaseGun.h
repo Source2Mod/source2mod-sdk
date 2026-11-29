@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CCSWeaponBaseGun>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSWeaponBaseGun* FromIndex(int nIndex)
+    static CCSWeaponBaseGun* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSWeaponBaseGun>(nIndex);
+        return CBaseEntity::FromIndex<CCSWeaponBaseGun>(iIndex);
     }
 
     static CCSWeaponBaseGun* FromIndex(CEntityIndex index)

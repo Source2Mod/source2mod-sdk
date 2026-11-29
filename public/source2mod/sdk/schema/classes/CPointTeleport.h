@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CPointTeleport>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointTeleport* FromIndex(int nIndex)
+    static CPointTeleport* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointTeleport>(nIndex);
+        return CBaseEntity::FromIndex<CPointTeleport>(iIndex);
     }
 
     static CPointTeleport* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponSCAR20>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponSCAR20* FromIndex(int nIndex)
+    static CWeaponSCAR20* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponSCAR20>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponSCAR20>(iIndex);
     }
 
     static CWeaponSCAR20* FromIndex(CEntityIndex index)

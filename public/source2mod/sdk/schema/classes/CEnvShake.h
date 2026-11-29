@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CEnvShake>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvShake* FromIndex(int nIndex)
+    static CEnvShake* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvShake>(nIndex);
+        return CBaseEntity::FromIndex<CEnvShake>(iIndex);
     }
 
     static CEnvShake* FromIndex(CEntityIndex index)

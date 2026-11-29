@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CPlayerVisibility>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPlayerVisibility* FromIndex(int nIndex)
+    static CPlayerVisibility* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerVisibility>(nIndex);
+        return CBaseEntity::FromIndex<CPlayerVisibility>(iIndex);
     }
 
     static CPlayerVisibility* FromIndex(CEntityIndex index)

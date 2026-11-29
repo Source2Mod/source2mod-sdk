@@ -58,8 +58,8 @@
  */
 struct HUDPanelHasClass_t
 {
-    HUDPanelHasClass_t(uint16 nPanelIdIndex, uint16 nClassNameIndex, bool bHasClass) :
-        m_nPanelIdIndex(nPanelIdIndex), m_nClassNameIndex(nClassNameIndex),
+    HUDPanelHasClass_t(uint16 uPanelIdIndex, uint16 uClassNameIndex, bool bHasClass) :
+        m_nPanelIdIndex(uPanelIdIndex), m_nClassNameIndex(uClassNameIndex),
         m_eClassStatus(static_cast<EHudPanelClassStatus_t>(bHasClass))
     {
     }

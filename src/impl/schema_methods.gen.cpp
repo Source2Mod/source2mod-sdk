@@ -74,14 +74,14 @@ namespace
         return self->AddEntityIOEvent(pszInput, pActivator, pCaller, pszValue, flDelay, eChain);
     }
 
-    void Thunk4(CBaseEntity* self, uint32_t nMask)
+    void Thunk4(CBaseEntity* self, uint32_t uMask)
     {
-        return self->AddFlags(nMask);
+        return self->AddFlags(uMask);
     }
 
-    void Thunk5(CBaseEntity* self, uint32_t nMask)
+    void Thunk5(CBaseEntity* self, uint32_t uMask)
     {
-        return self->ClearFlags(nMask);
+        return self->ClearFlags(uMask);
     }
 
     void Thunk6(CBaseEntity* self)
@@ -94,9 +94,9 @@ namespace
         return CBaseEntity::CreateEntityByName(pszClassName);
     }
 
-    void Thunk8(CBaseEntity* self, const char* pszParticleName, ParticleAttachment_t nAttachType, uint8 nAttachmentPoint, bool bResetAllParticlesOnEntity, IRecipientFilter* pFilter, HookChain eChain)
+    void Thunk8(CBaseEntity* self, const char* pszParticleName, ParticleAttachment_t eAttachType, uint8 uAttachmentPoint, bool bResetAllParticlesOnEntity, IRecipientFilter* pFilter, HookChain eChain)
     {
-        return self->DispatchParticleEffect(pszParticleName, nAttachType, nAttachmentPoint, bResetAllParticlesOnEntity, pFilter, eChain);
+        return self->DispatchParticleEffect(pszParticleName, eAttachType, uAttachmentPoint, bResetAllParticlesOnEntity, pFilter, eChain);
     }
 
     void Thunk9(CBaseEntity* self, CEntityKeyValues* pEntityKeyValues, HookChain eChain)
@@ -149,9 +149,9 @@ namespace
         return self->GetVData();
     }
 
-    bool Thunk19(CBaseEntity* self, uint32_t nMask)
+    bool Thunk19(CBaseEntity* self, uint32_t uMask)
     {
-        return self->HasFlags(nMask);
+        return self->HasFlags(uMask);
     }
 
     bool Thunk20(CBaseEntity* self)
@@ -199,9 +199,9 @@ namespace
         return self->SetBaseVelocity(vecVelocity);
     }
 
-    void Thunk29(CBaseEntity* self, uint8 nCollisionGroup)
+    void Thunk29(CBaseEntity* self, uint8 uCollisionGroup)
     {
-        return self->SetCollisionGroup(nCollisionGroup);
+        return self->SetCollisionGroup(uCollisionGroup);
     }
 
     void Thunk30(CBaseEntity* self, MoveType_t eMoveType)
@@ -234,9 +234,9 @@ namespace
         return self->GetModelName();
     }
 
-    void Thunk36(CBaseModelEntity* self, const char* pszName, int nValue)
+    void Thunk36(CBaseModelEntity* self, const char* pszName, int iValue)
     {
-        return self->SetBodyGroup(pszName, nValue);
+        return self->SetBodyGroup(pszName, iValue);
     }
 
     void Thunk37(CBaseModelEntity* self, const char* pszModel, HookChain eChain)
@@ -459,9 +459,9 @@ namespace
         return self->GoToIntermission(bAbortedMatch, eChain);
     }
 
-    void Thunk81(CCSGameRules* self, float flDelay, int32_t eRoundEndReason, uint32 nTeamId, HookChain eChain)
+    void Thunk81(CCSGameRules* self, float flDelay, int32_t iRoundEndReason, uint32 uTeamId, HookChain eChain)
     {
-        return self->TerminateRound(flDelay, eRoundEndReason, nTeamId, eChain);
+        return self->TerminateRound(flDelay, iRoundEndReason, uTeamId, eChain);
     }
 
     float Thunk82(const CCSNavArea* self)
@@ -559,19 +559,19 @@ namespace
         return self->Width();
     }
 
-    void Thunk101(CCSPlayerController* self, int nDelta)
+    void Thunk101(CCSPlayerController* self, int iDelta)
     {
-        return self->AddArmor(nDelta);
+        return self->AddArmor(iDelta);
     }
 
-    void Thunk102(CCSPlayerController* self, int nDelta)
+    void Thunk102(CCSPlayerController* self, int iDelta)
     {
-        return self->AddHealth(nDelta);
+        return self->AddHealth(iDelta);
     }
 
-    void Thunk103(CCSPlayerController* self, int nTeam, HookChain eChain)
+    void Thunk103(CCSPlayerController* self, int iTeam, HookChain eChain)
     {
-        return self->ChangeTeam(nTeam, eChain);
+        return self->ChangeTeam(iTeam, eChain);
     }
 
     CCSPlayerController * Thunk104(CCSPlayerPawn* pPawn)
@@ -584,9 +584,9 @@ namespace
         return CCSPlayerController::FromSlot(slot);
     }
 
-    CCSPlayerController * Thunk106(int nSlot)
+    CCSPlayerController * Thunk106(int iSlot)
     {
-        return CCSPlayerController::FromSlot(nSlot);
+        return CCSPlayerController::FromSlot(iSlot);
     }
 
     CCSPlayerController * Thunk107(CSteamID steamId)
@@ -594,9 +594,9 @@ namespace
         return CCSPlayerController::FromSteamId(steamId);
     }
 
-    CCSPlayerController * Thunk108(uint64 nSteamId)
+    CCSPlayerController * Thunk108(uint64 uSteamId)
     {
-        return CCSPlayerController::FromSteamId(nSteamId);
+        return CCSPlayerController::FromSteamId(uSteamId);
     }
 
     CCSPlayerController * Thunk109(CPlayerUserId userId)
@@ -604,9 +604,9 @@ namespace
         return CCSPlayerController::FromUserId(userId);
     }
 
-    CCSPlayerController * Thunk110(int nUserId)
+    CCSPlayerController * Thunk110(int iUserId)
     {
-        return CCSPlayerController::FromUserId(nUserId);
+        return CCSPlayerController::FromUserId(iUserId);
     }
 
     int Thunk111(CCSPlayerController* self)
@@ -634,9 +634,9 @@ namespace
         return self->GetPlayerPawnState();
     }
 
-    void Thunk116(CCSPlayerController* self, const char* pszMessage, int nDuration, bool bMenu)
+    void Thunk116(CCSPlayerController* self, const char* pszMessage, int iDuration, bool bMenu)
     {
-        return self->PrintToCenterHtml(pszMessage, nDuration, bMenu);
+        return self->PrintToCenterHtml(pszMessage, iDuration, bMenu);
     }
 
     void Thunk117(CCSPlayerController* self, HookChain eChain)
@@ -644,29 +644,29 @@ namespace
         return self->Respawn(eChain);
     }
 
-    void Thunk118(CCSPlayerController* self, int nArmor, bool bHelmet)
+    void Thunk118(CCSPlayerController* self, int iArmor, bool bHelmet)
     {
-        return self->SetArmor(nArmor, bHelmet);
+        return self->SetArmor(iArmor, bHelmet);
     }
 
-    void Thunk119(CCSPlayerController* self, int nHealth)
+    void Thunk119(CCSPlayerController* self, int iHealth)
     {
-        return self->SetHealth(nHealth);
+        return self->SetHealth(iHealth);
     }
 
-    void Thunk120(CCSPlayerController* self, int nMaxHealth)
+    void Thunk120(CCSPlayerController* self, int iMaxHealth)
     {
-        return self->SetMaxHealth(nMaxHealth);
+        return self->SetMaxHealth(iMaxHealth);
     }
 
-    void Thunk121(CCSPlayerController* self, int nTeam, HookChain eChain)
+    void Thunk121(CCSPlayerController* self, int iTeam, HookChain eChain)
     {
-        return self->SwitchTeam(nTeam, eChain);
+        return self->SwitchTeam(iTeam, eChain);
     }
 
-    void Thunk122(CCSPlayerController* self, CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain)
+    void Thunk122(CCSPlayerController* self, CCSPlayerController* pAttacker, int iDamage, DamageTypes_t eDamageType, HookChain eChain)
     {
-        return self->TakeDamage(pAttacker, nDamage, eDamageType, eChain);
+        return self->TakeDamage(pAttacker, iDamage, eDamageType, eChain);
     }
 
     CCSPlayer_MovementServices* Thunk123(CCSPlayerLegacyJump* self)
@@ -694,19 +694,19 @@ namespace
         return self->GetOriginalController();
     }
 
-    CCSWeaponBaseVData* Thunk128(const char* pszKey, int nWeaponType)
+    CCSWeaponBaseVData* Thunk128(const char* pszKey, int iWeaponType)
     {
-        return CCSWeaponBaseVData::FromKey(pszKey, nWeaponType);
+        return CCSWeaponBaseVData::FromKey(pszKey, iWeaponType);
     }
 
-    CDecoyProjectile* Thunk129(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+    CDecoyProjectile* Thunk129(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
     {
-        return CDecoyProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+        return CDecoyProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
     }
 
-    CFlashbangProjectile* Thunk130(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+    CFlashbangProjectile* Thunk130(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
     {
-        return CFlashbangProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+        return CFlashbangProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
     }
 
     CSkeletonInstance* Thunk131(CGameSceneNode* self)
@@ -714,14 +714,14 @@ namespace
         return self->GetSkeletonInstance();
     }
 
-    CHEGrenadeProjectile* Thunk132(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+    CHEGrenadeProjectile* Thunk132(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
     {
-        return CHEGrenadeProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+        return CHEGrenadeProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
     }
 
-    CMolotovProjectile* Thunk133(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+    CMolotovProjectile* Thunk133(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
     {
-        return CMolotovProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+        return CMolotovProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
     }
 
     CCSPlayerController* Thunk134(CPlayerControllerComponent* self)
@@ -769,9 +769,9 @@ namespace
         return self->DropWeapon(pWeapon, pVecTarget, pVelocity, eChain);
     }
 
-    void Thunk143(CPlayer_WeaponServices* self, CBasePlayerWeapon* pWeapon, int unk1, HookChain eChain)
+    void Thunk143(CPlayer_WeaponServices* self, CBasePlayerWeapon* pWeapon, int iUnk1, HookChain eChain)
     {
-        return self->SelectItem(pWeapon, unk1, eChain);
+        return self->SelectItem(pWeapon, iUnk1, eChain);
     }
 
     void Thunk144(CPointWorldText* self, const char* pszMessage)
@@ -779,9 +779,9 @@ namespace
         return self->SetMessage(pszMessage);
     }
 
-    CSmokeGrenadeProjectile* Thunk145(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, int nTeam, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+    CSmokeGrenadeProjectile* Thunk145(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, int iTeam, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
     {
-        return CSmokeGrenadeProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, nTeam, pOwner, nItemDefIndex, eChain);
+        return CSmokeGrenadeProjectile::EmitGrenade(vecPosition, angAngle, vecVelocity, iTeam, pOwner, uItemDefIndex, eChain);
     }
 
     HitGroup_t Thunk146(const CTakeDamageInfo* self)
@@ -789,19 +789,19 @@ namespace
         return self->GetHitGroup();
     }
 
-    void Thunk147(uintptr_t nNetworkVarChainer, uint nLocalOffset)
+    void Thunk147(uintptr_t uNetworkVarChainer, uint uOffset)
     {
-        return ChainNetworkStateChanged(nNetworkVarChainer, nLocalOffset);
+        return ChainNetworkStateChanged(uNetworkVarChainer, uOffset);
     }
 
-    void Thunk148(uintptr_t nEntity, uint nOffset)
+    void Thunk148(uintptr_t uEntity, uint uOffset)
     {
-        return EntityNetworkStateChanged(nEntity, nOffset);
+        return EntityNetworkStateChanged(uEntity, uOffset);
     }
 
-    void Thunk149(uintptr_t nNetworkVar, uint32_t nOffset, uint32 p2)
+    void Thunk149(uintptr_t uNetworkVar, uint32_t uOffset, uint32 p2)
     {
-        return NetworkVarStateChanged(nNetworkVar, nOffset, p2);
+        return NetworkVarStateChanged(uNetworkVar, uOffset, p2);
     }
 
     int16_t Thunk150(const char* pszClassName)
@@ -809,14 +809,14 @@ namespace
         return schema::FindChainOffset(pszClassName);
     }
 
-    int16_t Thunk151(const char* pszClassName, uint32_t nClassNameHash)
+    int16_t Thunk151(const char* pszClassName, uint32_t uClassNameHash)
     {
-        return schema::FindChainOffset(pszClassName, nClassNameHash);
+        return schema::FindChainOffset(pszClassName, uClassNameHash);
     }
 
-    schema::ClassNsc Thunk152(const char* pszClassName, uint32_t nClassNameHash)
+    schema::ClassNsc Thunk152(const char* pszClassName, uint32_t uClassNameHash)
     {
-        return schema::GetClassNsc(pszClassName, nClassNameHash);
+        return schema::GetClassNsc(pszClassName, uClassNameHash);
     }
 
     SchemaGenClassOpsFn_t Thunk153(const char* pszClassName)
@@ -829,9 +829,9 @@ namespace
         return schema::GetClassSize(pszClassName);
     }
 
-    SchemaKey Thunk155(const char* pszClassName, uint32_t nClassKey, const char* pszMemberName, uint32_t nMemberKey)
+    SchemaKey Thunk155(const char* pszClassName, uint32_t uClassKey, const char* pszMemberName, uint32_t uMemberKey)
     {
-        return schema::GetOffset(pszClassName, nClassKey, pszMemberName, nMemberKey);
+        return schema::GetOffset(pszClassName, uClassKey, pszMemberName, uMemberKey);
     }
 
     int32_t Thunk156(const char* pszClassName, const char* pszPropName)
@@ -839,14 +839,14 @@ namespace
         return schema::GetServerOffset(pszClassName, pszPropName);
     }
 
-    void* Thunk157(size_t nSize)
+    void* Thunk157(size_t uSize)
     {
-        return schema::MissingFieldStorage(nSize);
+        return schema::MissingFieldStorage(uSize);
     }
 
-    bool Thunk158(uintptr_t object, uint32_t nOffset)
+    bool Thunk158(uintptr_t uObject, uint32_t uOffset)
     {
-        return schema::NetworkVarStateChanged(object, nOffset);
+        return schema::NetworkVarStateChanged(uObject, uOffset);
     }
 
     void Thunk159(CEntityInstance* entity, const char* pszClassName, const char* pszPropName)

@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CTriggerSoundscape>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerSoundscape* FromIndex(int nIndex)
+    static CTriggerSoundscape* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSoundscape>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerSoundscape>(iIndex);
     }
 
     static CTriggerSoundscape* FromIndex(CEntityIndex index)

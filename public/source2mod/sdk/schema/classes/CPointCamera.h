@@ -103,9 +103,9 @@ public:
         return CBaseEntity::New<CPointCamera>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointCamera* FromIndex(int nIndex)
+    static CPointCamera* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointCamera>(nIndex);
+        return CBaseEntity::FromIndex<CPointCamera>(iIndex);
     }
 
     static CPointCamera* FromIndex(CEntityIndex index)

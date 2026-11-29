@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPhysicsPropMultiplayer>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsPropMultiplayer* FromIndex(int nIndex)
+    static CPhysicsPropMultiplayer* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropMultiplayer>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropMultiplayer>(iIndex);
     }
 
     static CPhysicsPropMultiplayer* FromIndex(CEntityIndex index)

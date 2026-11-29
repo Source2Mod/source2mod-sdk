@@ -90,9 +90,9 @@ public:
         return CBaseEntity::New<CPathTrack>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathTrack* FromIndex(int nIndex)
+    static CPathTrack* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathTrack>(nIndex);
+        return CBaseEntity::FromIndex<CPathTrack>(iIndex);
     }
 
     static CPathTrack* FromIndex(CEntityIndex index)

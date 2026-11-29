@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CPhysThruster>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysThruster* FromIndex(int nIndex)
+    static CPhysThruster* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysThruster>(nIndex);
+        return CBaseEntity::FromIndex<CPhysThruster>(iIndex);
     }
 
     static CPhysThruster* FromIndex(CEntityIndex index)

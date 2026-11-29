@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CEconWearable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEconWearable* FromIndex(int nIndex)
+    static CEconWearable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEconWearable>(nIndex);
+        return CBaseEntity::FromIndex<CEconWearable>(iIndex);
     }
 
     static CEconWearable* FromIndex(CEntityIndex index)

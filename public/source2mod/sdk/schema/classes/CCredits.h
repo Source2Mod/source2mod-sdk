@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CCredits>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCredits* FromIndex(int nIndex)
+    static CCredits* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCredits>(nIndex);
+        return CBaseEntity::FromIndex<CCredits>(iIndex);
     }
 
     static CCredits* FromIndex(CEntityIndex index)

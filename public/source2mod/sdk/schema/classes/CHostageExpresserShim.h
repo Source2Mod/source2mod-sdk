@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CHostageExpresserShim>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHostageExpresserShim* FromIndex(int nIndex)
+    static CHostageExpresserShim* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHostageExpresserShim>(nIndex);
+        return CBaseEntity::FromIndex<CHostageExpresserShim>(iIndex);
     }
 
     static CHostageExpresserShim* FromIndex(CEntityIndex index)

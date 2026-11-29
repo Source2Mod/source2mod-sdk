@@ -160,9 +160,9 @@ public:
     *                    extension. "config" is configs/<plugin>/config.json.
     * @param pszDefaults The defaults as JSON text, comments allowed; the root
     *                    must be an object. Copied.
-    * @param nFlags      SOURCE2MOD_CONFIG_* flags.
+    * @param uFlags      SOURCE2MOD_CONFIG_* flags.
     */
-    virtual void Add(const char* pszName, const char* pszDefaults, uint32_t nFlags = SOURCE2MOD_CONFIG_DEFAULT) = 0;
+    virtual void Add(const char* pszName, const char* pszDefaults, uint32_t uFlags = SOURCE2MOD_CONFIG_DEFAULT) = 0;
 };
 
 /**
@@ -184,7 +184,7 @@ public:
     * @return False to refuse it, with the reason in error: a reload keeps the
     *         previous document, the first read fails AddListener().
     */
-    virtual bool OnConfigValidate(ISource2ModConfig* pConfig, const ISource2ModJSONValue* pRoot, char* pszError, size_t nMaxlen)
+    virtual bool OnConfigValidate(ISource2ModConfig* pConfig, const ISource2ModJSONValue* pRoot, char* pszError, size_t uMaxlen)
     {
         return true;
     }
@@ -241,7 +241,7 @@ public:
     * called: the plugin made the change itself.
     */
     virtual bool SetString(const char* pszPointer, const char* pszValue) = 0;
-    virtual bool SetInt64(const char* pszPointer, int64_t nValue) = 0;
+    virtual bool SetInt64(const char* pszPointer, int64_t iValue) = 0;
     virtual bool SetDouble(const char* pszPointer, double flValue) = 0;
     virtual bool SetBool(const char* pszPointer, bool bValue) = 0;
     /// Any JSON value given as text: an object, an array, null.
@@ -254,11 +254,11 @@ public:
     * The previous file is kept as <name>.json.bak. The admin's comments do not
     * survive the rewrite. Does not trigger a reload.
     */
-    virtual bool Save(char* pszError, size_t nMaxlen) = 0;
+    virtual bool Save(char* pszError, size_t uMaxlen) = 0;
 
     /// Reads the file again now; OnConfigChanged(ConfigChange::Reload) when it
     /// went live. False with the reason when it did not (the old one stays).
-    virtual bool Reload(char* pszError, size_t nMaxlen) = 0;
+    virtual bool Reload(char* pszError, size_t uMaxlen) = 0;
 };
 
 #define SOURCE2MOD_CONFIGS_INTERFACE "ISource2ModConfigs003"
@@ -281,7 +281,7 @@ public:
     *         defaults, a duplicate), a REQUIRED file does not parse or
     *         OnConfigValidate() refused the first read.
     */
-    virtual bool AddListener(ISource2ModConfigListener* pListener, char* pszError, size_t nMaxlen) = 0;
+    virtual bool AddListener(ISource2ModConfigListener* pListener, char* pszError, size_t uMaxlen) = 0;
 
     /// Optional; the unload drops it anyway. The configs stay readable.
     virtual void RemoveListener(ISource2ModConfigListener* pListener) = 0;
@@ -295,8 +295,8 @@ public:
     *
     * @return The config, or null with the reason (as AddListener()).
     */
-    virtual ISource2ModConfig* Register(const char* pszName, const char* pszDefaults, uint32_t nFlags,
-                                        ISource2ModConfigListener* pListener, char* pszError, size_t nMaxlen) = 0;
+    virtual ISource2ModConfig* Register(const char* pszName, const char* pszDefaults, uint32_t uFlags,
+                                        ISource2ModConfigListener* pListener, char* pszError, size_t uMaxlen) = 0;
 
     /// Forgets a config (the files stay). The handle is gone afterwards.
     virtual void Unregister(ISource2ModConfig* pConfig) = 0;
@@ -346,14 +346,14 @@ public:
         return Set(pszKey, bValue ? "true" : "false", pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* pszKey, int nValue, const char* pszComment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, int iValue, const char* pszComment = nullptr)
     {
-        return Set(pszKey, std::to_string(nValue), pszComment);
+        return Set(pszKey, std::to_string(iValue), pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* pszKey, int64_t nValue, const char* pszComment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, int64_t iValue, const char* pszComment = nullptr)
     {
-        return Set(pszKey, std::to_string(nValue), pszComment);
+        return Set(pszKey, std::to_string(iValue), pszComment);
     }
 
     Source2ModConfigDefaults& Add(const char* pszKey, double flValue, const char* pszComment = nullptr)
@@ -498,7 +498,7 @@ private:
         return *this;
     }
 
-    void Write(const Node& node, int nDepth)
+    void Write(const Node& node, int iDepth)
     {
         if (!node.object)
         {
@@ -512,7 +512,7 @@ private:
             return;
         }
 
-        const std::string indent(static_cast<size_t>(nDepth + 1) * 4, ' ');
+        const std::string indent(static_cast<size_t>(iDepth + 1) * 4, ' ');
         m_text += "{\n";
         for (size_t i = 0; i < node.members.size(); i++)
         {
@@ -531,10 +531,10 @@ private:
                 }
             }
             m_text += indent + Quote(member.first) + ": ";
-            Write(member.second, nDepth + 1);
+            Write(member.second, iDepth + 1);
             m_text += (i + 1 < node.members.size()) ? ",\n" : "\n";
         }
-        m_text += std::string(static_cast<size_t>(nDepth) * 4, ' ') + "}";
+        m_text += std::string(static_cast<size_t>(iDepth) * 4, ' ') + "}";
     }
 
     Node m_root;

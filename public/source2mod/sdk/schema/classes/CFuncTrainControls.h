@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncTrainControls>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncTrainControls* FromIndex(int nIndex)
+    static CFuncTrainControls* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrainControls>(nIndex);
+        return CBaseEntity::FromIndex<CFuncTrainControls>(iIndex);
     }
 
     static CFuncTrainControls* FromIndex(CEntityIndex index)

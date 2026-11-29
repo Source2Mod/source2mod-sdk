@@ -123,7 +123,7 @@ namespace vmt
     * @warning No bounds checking is performed.
     */
     template <typename T = void*>
-    inline T GetVMethod(uint32 nIndex, void* pClass)
+    inline T GetVMethod(uint32 uIndex, void* pClass)
     {
         if (!pClass)
         {
@@ -142,7 +142,7 @@ namespace vmt
             return T();
         }
 
-        return reinterpret_cast<T>(pVTable[nIndex]);
+        return reinterpret_cast<T>(pVTable[uIndex]);
     }
 
     /**
@@ -196,7 +196,7 @@ namespace vmt
     * @tparam T Return type
     * @tparam Args Argument types
     * @param uIndex Virtual table index
-    * @param pVTable The vtable to dispatch through
+    * @param ppVTable The vtable to dispatch through
     * @param pClass Pointer passed as the implicit this
     * @param args Arguments passed to the function
     *
@@ -204,9 +204,9 @@ namespace vmt
     *         is null.
     */
     template <typename T = void, typename... Args>
-    inline T CallVirtualOverrideVTable(uint32 uIndex, void** pVTable, void* pClass, Args... args)
+    inline T CallVirtualOverrideVTable(uint32 uIndex, void** ppVTable, void* pClass, Args... args)
     {
-        if (!pVTable)
+        if (!ppVTable)
         {
 #ifdef SOURCE2MOD_CORE
             FP_WARN("Tried calling a virtual function through a null vtable.");
@@ -215,9 +215,9 @@ namespace vmt
         }
 
 #ifdef _WIN32
-        auto pFunc = reinterpret_cast<T(__thiscall*)(void*, Args...)>(pVTable[uIndex]);
+        auto pFunc = reinterpret_cast<T(__thiscall*)(void*, Args...)>(ppVTable[uIndex]);
 #else
-        auto pFunc = reinterpret_cast<T(__cdecl*)(void*, Args...)>(pVTable[uIndex]);
+        auto pFunc = reinterpret_cast<T(__cdecl*)(void*, Args...)>(ppVTable[uIndex]);
 #endif
         if (!pFunc)
         {

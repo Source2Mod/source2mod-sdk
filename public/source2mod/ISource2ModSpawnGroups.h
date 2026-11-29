@@ -164,7 +164,7 @@ public:
      *
      * @return false when there is no such group.
      */
-    virtual bool Unload(Source2ModSpawnGroup nGroup) = 0;
+    virtual bool Unload(Source2ModSpawnGroup uGroup) = 0;
 
     /// A loaded or loading group by the name it was loaded under through
     /// Source2Mod (SpawnGroupLoadInfo::name), else by its world name -- the
@@ -172,13 +172,13 @@ public:
     virtual Source2ModSpawnGroup FindByName(const char* pszName) = 0;
 
     /// Whether the group is fully loaded, entities spawned.
-    virtual bool IsLoaded(Source2ModSpawnGroup nGroup) = 0;
+    virtual bool IsLoaded(Source2ModSpawnGroup uGroup) = 0;
 
     /// Whether the group is still on its way.
-    virtual bool IsLoading(Source2ModSpawnGroup nGroup) = 0;
+    virtual bool IsLoading(Source2ModSpawnGroup uGroup) = 0;
 
     /// Makes the group the active one, like SPAWNGROUP_LOAD_SET_ACTIVE.
-    virtual bool MakeActive(Source2ModSpawnGroup nGroup) = 0;
+    virtual bool MakeActive(Source2ModSpawnGroup uGroup) = 0;
 
     /// The group an entity belongs to; 0 for none.
     virtual Source2ModSpawnGroup GetEntitySpawnGroup(CEntityInstance* pEntity) = 0;

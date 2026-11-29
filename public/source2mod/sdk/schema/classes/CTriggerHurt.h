@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CTriggerHurt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerHurt* FromIndex(int nIndex)
+    static CTriggerHurt* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerHurt>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerHurt>(iIndex);
     }
 
     static CTriggerHurt* FromIndex(CEntityIndex index)

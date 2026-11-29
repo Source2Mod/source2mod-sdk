@@ -110,9 +110,9 @@ public:
         return CBaseEntity::New<CBaseDoor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseDoor* FromIndex(int nIndex)
+    static CBaseDoor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseDoor>(nIndex);
+        return CBaseEntity::FromIndex<CBaseDoor>(iIndex);
     }
 
     static CBaseDoor* FromIndex(CEntityIndex index)

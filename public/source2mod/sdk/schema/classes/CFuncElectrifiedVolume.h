@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CFuncElectrifiedVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncElectrifiedVolume* FromIndex(int nIndex)
+    static CFuncElectrifiedVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncElectrifiedVolume>(nIndex);
+        return CBaseEntity::FromIndex<CFuncElectrifiedVolume>(iIndex);
     }
 
     static CFuncElectrifiedVolume* FromIndex(CEntityIndex index)

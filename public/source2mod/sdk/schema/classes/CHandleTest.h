@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CHandleTest>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHandleTest* FromIndex(int nIndex)
+    static CHandleTest* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHandleTest>(nIndex);
+        return CBaseEntity::FromIndex<CHandleTest>(iIndex);
     }
 
     static CHandleTest* FromIndex(CEntityIndex index)

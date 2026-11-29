@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWorld>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWorld* FromIndex(int nIndex)
+    static CWorld* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWorld>(nIndex);
+        return CBaseEntity::FromIndex<CWorld>(iIndex);
     }
 
     static CWorld* FromIndex(CEntityIndex index)

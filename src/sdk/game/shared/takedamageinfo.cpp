@@ -52,11 +52,11 @@ namespace
 {
     // The game's object is built into the class's own storage: say so, once,
     // if the running game's class has outgrown it.
-    void CheckStorage(const char* pszClassName, size_t nStorage)
+    void CheckStorage(const char* pszClassName, size_t uStorage)
     {
         const int32_t nSize = schema::GetClassSize(pszClassName);
-        if (nSize > static_cast<int32_t>(nStorage))
-            SOURCE2MOD_SDK_WARNING("%s is %d bytes in the running game, the SDK reserves %zu: update the SDK\n", pszClassName, nSize, nStorage);
+        if (nSize > static_cast<int32_t>(uStorage))
+            SOURCE2MOD_SDK_WARNING("%s is %d bytes in the running game, the SDK reserves %zu: update the SDK\n", pszClassName, nSize, uStorage);
     }
 
     bool HasClassOps(const char* pszClassName)
@@ -64,10 +64,10 @@ namespace
         return schema::GetClassOps(pszClassName) != nullptr;
     }
 
-    void ConstructTakeDamageInfo(CTakeDamageInfo* pThis, CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t bitsDamageType)
+    void ConstructTakeDamageInfo(CTakeDamageInfo* pThis, CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t eDamageType)
     {
         SOURCE2MOD_CALL_FUNCTION(void(CTakeDamageInfo*, CBaseEntity*, CBaseEntity*, CBaseEntity*, const Vector*, const Vector*, float, int, int, void*), "CTakeDamageInfo::Constructor", HookChain::Run,
-                                 pThis, pInflictor, pAttacker, pAbility, &vec3_origin, &vec3_origin, flDamage, (int)bitsDamageType, 0, nullptr);
+                                 pThis, pInflictor, pAttacker, pAbility, &vec3_origin, &vec3_origin, flDamage, (int)eDamageType, 0, nullptr);
     }
 }
 

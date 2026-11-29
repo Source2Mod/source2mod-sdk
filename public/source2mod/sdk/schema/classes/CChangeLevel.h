@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CChangeLevel>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CChangeLevel* FromIndex(int nIndex)
+    static CChangeLevel* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CChangeLevel>(nIndex);
+        return CBaseEntity::FromIndex<CChangeLevel>(iIndex);
     }
 
     static CChangeLevel* FromIndex(CEntityIndex index)

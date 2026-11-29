@@ -97,9 +97,9 @@ public:
         return CBaseEntity::New<CBaseToggle>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseToggle* FromIndex(int nIndex)
+    static CBaseToggle* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseToggle>(nIndex);
+        return CBaseEntity::FromIndex<CBaseToggle>(iIndex);
     }
 
     static CBaseToggle* FromIndex(CEntityIndex index)

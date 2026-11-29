@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPushable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPushable* FromIndex(int nIndex)
+    static CPushable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPushable>(nIndex);
+        return CBaseEntity::FromIndex<CPushable>(iIndex);
     }
 
     static CPushable* FromIndex(CEntityIndex index)

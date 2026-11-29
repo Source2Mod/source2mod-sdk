@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CCommentaryAuto>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCommentaryAuto* FromIndex(int nIndex)
+    static CCommentaryAuto* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCommentaryAuto>(nIndex);
+        return CBaseEntity::FromIndex<CCommentaryAuto>(iIndex);
     }
 
     static CCommentaryAuto* FromIndex(CEntityIndex index)

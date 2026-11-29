@@ -111,9 +111,9 @@ public:
         return CBaseEntity::New<CPointCommentaryNode>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointCommentaryNode* FromIndex(int nIndex)
+    static CPointCommentaryNode* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointCommentaryNode>(nIndex);
+        return CBaseEntity::FromIndex<CPointCommentaryNode>(iIndex);
     }
 
     static CPointCommentaryNode* FromIndex(CEntityIndex index)

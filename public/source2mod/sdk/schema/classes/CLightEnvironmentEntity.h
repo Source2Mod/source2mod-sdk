@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLightEnvironmentEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLightEnvironmentEntity* FromIndex(int nIndex)
+    static CLightEnvironmentEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLightEnvironmentEntity>(nIndex);
+        return CBaseEntity::FromIndex<CLightEnvironmentEntity>(iIndex);
     }
 
     static CLightEnvironmentEntity* FromIndex(CEntityIndex index)

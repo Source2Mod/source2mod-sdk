@@ -66,9 +66,9 @@ namespace
 
         int GetCount() override { return static_cast<int>(g_Source2ModSchemaMethodCount); }
 
-        const char* GetKey(int nIndex) override
+        const char* GetKey(int iIndex) override
         {
-            return nIndex >= 0 && static_cast<size_t>(nIndex) < g_Source2ModSchemaMethodCount ? g_Source2ModSchemaMethodTable[nIndex].key : nullptr;
+            return iIndex >= 0 && static_cast<size_t>(iIndex) < g_Source2ModSchemaMethodCount ? g_Source2ModSchemaMethodTable[iIndex].key : nullptr;
         }
 
     private:

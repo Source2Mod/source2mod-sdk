@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CPhysBallSocket>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysBallSocket* FromIndex(int nIndex)
+    static CPhysBallSocket* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysBallSocket>(nIndex);
+        return CBaseEntity::FromIndex<CPhysBallSocket>(iIndex);
     }
 
     static CPhysBallSocket* FromIndex(CEntityIndex index)

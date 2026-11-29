@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoSpawnGroupLandmark>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoSpawnGroupLandmark* FromIndex(int nIndex)
+    static CInfoSpawnGroupLandmark* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoSpawnGroupLandmark>(nIndex);
+        return CBaseEntity::FromIndex<CInfoSpawnGroupLandmark>(iIndex);
     }
 
     static CInfoSpawnGroupLandmark* FromIndex(CEntityIndex index)

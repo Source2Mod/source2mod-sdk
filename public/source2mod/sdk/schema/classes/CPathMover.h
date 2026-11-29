@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CPathMover>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathMover* FromIndex(int nIndex)
+    static CPathMover* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathMover>(nIndex);
+        return CBaseEntity::FromIndex<CPathMover>(iIndex);
     }
 
     static CPathMover* FromIndex(CEntityIndex index)

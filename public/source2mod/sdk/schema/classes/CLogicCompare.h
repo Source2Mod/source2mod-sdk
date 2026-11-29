@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CLogicCompare>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicCompare* FromIndex(int nIndex)
+    static CLogicCompare* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCompare>(nIndex);
+        return CBaseEntity::FromIndex<CLogicCompare>(iIndex);
     }
 
     static CLogicCompare* FromIndex(CEntityIndex index)

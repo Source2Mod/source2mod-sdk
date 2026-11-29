@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CEnvMuzzleFlash>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvMuzzleFlash* FromIndex(int nIndex)
+    static CEnvMuzzleFlash* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvMuzzleFlash>(nIndex);
+        return CBaseEntity::FromIndex<CEnvMuzzleFlash>(iIndex);
     }
 
     static CEnvMuzzleFlash* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CTriggerGravity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerGravity* FromIndex(int nIndex)
+    static CTriggerGravity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerGravity>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerGravity>(iIndex);
     }
 
     static CTriggerGravity* FromIndex(CEntityIndex index)

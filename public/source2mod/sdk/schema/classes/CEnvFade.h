@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CEnvFade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvFade* FromIndex(int nIndex)
+    static CEnvFade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvFade>(nIndex);
+        return CBaseEntity::FromIndex<CEnvFade>(iIndex);
     }
 
     static CEnvFade* FromIndex(CEntityIndex index)

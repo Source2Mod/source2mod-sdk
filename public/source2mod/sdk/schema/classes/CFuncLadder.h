@@ -93,9 +93,9 @@ public:
         return CBaseEntity::New<CFuncLadder>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncLadder* FromIndex(int nIndex)
+    static CFuncLadder* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncLadder>(nIndex);
+        return CBaseEntity::FromIndex<CFuncLadder>(iIndex);
     }
 
     static CFuncLadder* FromIndex(CEntityIndex index)

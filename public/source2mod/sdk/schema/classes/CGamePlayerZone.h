@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CGamePlayerZone>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGamePlayerZone* FromIndex(int nIndex)
+    static CGamePlayerZone* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGamePlayerZone>(nIndex);
+        return CBaseEntity::FromIndex<CGamePlayerZone>(iIndex);
     }
 
     static CGamePlayerZone* FromIndex(CEntityIndex index)

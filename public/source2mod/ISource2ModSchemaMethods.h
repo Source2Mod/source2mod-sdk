@@ -79,7 +79,7 @@ public:
     virtual void* Find(const char* pszKey) = 0;
 
     virtual int GetCount() = 0;
-    virtual const char* GetKey(int nIndex) = 0;
+    virtual const char* GetKey(int iIndex) = 0;
 };
 
 /// Plugin side: Find() through g_pSource2ModSchemaMethods (src/forward).

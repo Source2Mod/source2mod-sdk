@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CDynamicNavConnectionsVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicNavConnectionsVolume* FromIndex(int nIndex)
+    static CDynamicNavConnectionsVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicNavConnectionsVolume>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicNavConnectionsVolume>(iIndex);
     }
 
     static CDynamicNavConnectionsVolume* FromIndex(CEntityIndex index)

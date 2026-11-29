@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CRagdollConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollConstraint* FromIndex(int nIndex)
+    static CRagdollConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollConstraint>(iIndex);
     }
 
     static CRagdollConstraint* FromIndex(CEntityIndex index)

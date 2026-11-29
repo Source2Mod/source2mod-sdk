@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CBasePlayerWeapon>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBasePlayerWeapon* FromIndex(int nIndex)
+    static CBasePlayerWeapon* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlayerWeapon>(nIndex);
+        return CBaseEntity::FromIndex<CBasePlayerWeapon>(iIndex);
     }
 
     static CBasePlayerWeapon* FromIndex(CEntityIndex index)

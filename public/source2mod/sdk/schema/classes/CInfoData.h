@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoData>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoData* FromIndex(int nIndex)
+    static CInfoData* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoData>(nIndex);
+        return CBaseEntity::FromIndex<CInfoData>(iIndex);
     }
 
     static CInfoData* FromIndex(CEntityIndex index)

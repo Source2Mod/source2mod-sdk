@@ -95,9 +95,9 @@ public:
         return CBaseEntity::New<CTriggerPhysics>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerPhysics* FromIndex(int nIndex)
+    static CTriggerPhysics* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerPhysics>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerPhysics>(iIndex);
     }
 
     static CTriggerPhysics* FromIndex(CEntityIndex index)

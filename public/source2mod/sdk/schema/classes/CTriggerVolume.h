@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CTriggerVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerVolume* FromIndex(int nIndex)
+    static CTriggerVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerVolume>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerVolume>(iIndex);
     }
 
     static CTriggerVolume* FromIndex(CEntityIndex index)

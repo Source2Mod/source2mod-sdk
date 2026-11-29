@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CServerRagdollTrigger>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CServerRagdollTrigger* FromIndex(int nIndex)
+    static CServerRagdollTrigger* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CServerRagdollTrigger>(nIndex);
+        return CBaseEntity::FromIndex<CServerRagdollTrigger>(iIndex);
     }
 
     static CServerRagdollTrigger* FromIndex(CEntityIndex index)

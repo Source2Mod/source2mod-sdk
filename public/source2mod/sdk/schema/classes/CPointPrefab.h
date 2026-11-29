@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CPointPrefab>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointPrefab* FromIndex(int nIndex)
+    static CPointPrefab* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointPrefab>(nIndex);
+        return CBaseEntity::FromIndex<CPointPrefab>(iIndex);
     }
 
     static CPointPrefab* FromIndex(CEntityIndex index)

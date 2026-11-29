@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CEnvBeverage>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvBeverage* FromIndex(int nIndex)
+    static CEnvBeverage* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvBeverage>(nIndex);
+        return CBaseEntity::FromIndex<CEnvBeverage>(iIndex);
     }
 
     static CEnvBeverage* FromIndex(CEntityIndex index)

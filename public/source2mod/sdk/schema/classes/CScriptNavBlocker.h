@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CScriptNavBlocker>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CScriptNavBlocker* FromIndex(int nIndex)
+    static CScriptNavBlocker* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CScriptNavBlocker>(nIndex);
+        return CBaseEntity::FromIndex<CScriptNavBlocker>(iIndex);
     }
 
     static CScriptNavBlocker* FromIndex(CEntityIndex index)

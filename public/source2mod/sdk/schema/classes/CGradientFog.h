@@ -95,9 +95,9 @@ public:
         return CBaseEntity::New<CGradientFog>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGradientFog* FromIndex(int nIndex)
+    static CGradientFog* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGradientFog>(nIndex);
+        return CBaseEntity::FromIndex<CGradientFog>(iIndex);
     }
 
     static CGradientFog* FromIndex(CEntityIndex index)

@@ -138,7 +138,7 @@ public:
     /**
      * @brief Whether the entity is currently in the set.
      */
-    virtual bool IsTransmitting(int nEntityIndex) const = 0;
+    virtual bool IsTransmitting(int iEntityIndex) const = 0;
 
     /**
      * @brief Takes an entity out of the set, and lets the client keep track
@@ -148,13 +148,13 @@ public:
      * makes the client forget the entity, and retransmitting it afterwards
      * crashes the client on "missing client entity".
      */
-    virtual void BlockTransmit(int nEntityIndex) = 0;
+    virtual void BlockTransmit(int iEntityIndex) = 0;
     virtual void BlockTransmit(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Puts an entity (back) into the set.
      */
-    virtual void AllowTransmit(int nEntityIndex) = 0;
+    virtual void AllowTransmit(int iEntityIndex) = 0;
     virtual void AllowTransmit(CEntityInstance* pEntity) = 0;
 
     /* =========================
@@ -252,17 +252,17 @@ public:
      * @param bVisible false hides it on @p channel; true withdraws that
      *                channel's objection, and for an entity hidden by
      *                default also marks the viewer as allowed
-     * @param nChannel Channel 0..TRANSMIT_MAX_CHANNELS-1, or
+     * @param iChannel Channel 0..TRANSMIT_MAX_CHANNELS-1, or
      *                TRANSMIT_CHANNEL_ALL for every channel at once
      *
      * @return false when the entity is not hooked.
      */
-    virtual bool SetVisible(CEntityInstance* pEntity, CPlayerSlot viewer, bool bVisible, int nChannel = 0) = 0;
+    virtual bool SetVisible(CEntityInstance* pEntity, CPlayerSlot viewer, bool bVisible, int iChannel = 0) = 0;
 
     /**
      * @brief SetVisible() for every player slot at once.
      */
-    virtual bool SetVisibleToAll(CEntityInstance* pEntity, bool bVisible, int nChannel = 0) = 0;
+    virtual bool SetVisibleToAll(CEntityInstance* pEntity, bool bVisible, int iChannel = 0) = 0;
 
     /**
      * @brief Whether a viewer would receive the entity, the channels, the
@@ -274,7 +274,7 @@ public:
     /**
      * @brief Whether one channel hides the entity from the viewer.
      */
-    virtual bool IsHiddenOnChannel(CEntityInstance* pEntity, CPlayerSlot viewer, int nChannel) = 0;
+    virtual bool IsHiddenOnChannel(CEntityInstance* pEntity, CPlayerSlot viewer, int iChannel) = 0;
 
     /**
      * @brief Hides a hooked entity from everybody, whatever the channels say.
@@ -329,7 +329,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookCheckTransmit(Source2ModTransmitHookId nId) = 0;
+    virtual bool UnhookCheckTransmit(Source2ModTransmitHookId iId) = 0;
 };
 
 /* =========================

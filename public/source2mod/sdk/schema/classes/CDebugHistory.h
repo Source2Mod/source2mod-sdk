@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CDebugHistory>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDebugHistory* FromIndex(int nIndex)
+    static CDebugHistory* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDebugHistory>(nIndex);
+        return CBaseEntity::FromIndex<CDebugHistory>(iIndex);
     }
 
     static CDebugHistory* FromIndex(CEntityIndex index)

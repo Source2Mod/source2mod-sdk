@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFilterMassGreater>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterMassGreater* FromIndex(int nIndex)
+    static CFilterMassGreater* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterMassGreater>(nIndex);
+        return CBaseEntity::FromIndex<CFilterMassGreater>(iIndex);
     }
 
     static CFilterMassGreater* FromIndex(CEntityIndex index)

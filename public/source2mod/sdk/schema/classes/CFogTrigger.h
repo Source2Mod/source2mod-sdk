@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CFogTrigger>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFogTrigger* FromIndex(int nIndex)
+    static CFogTrigger* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFogTrigger>(nIndex);
+        return CBaseEntity::FromIndex<CFogTrigger>(iIndex);
     }
 
     static CFogTrigger* FromIndex(CEntityIndex index)

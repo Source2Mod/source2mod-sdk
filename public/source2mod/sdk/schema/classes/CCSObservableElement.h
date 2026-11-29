@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CCSObservableElement>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSObservableElement* FromIndex(int nIndex)
+    static CCSObservableElement* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSObservableElement>(nIndex);
+        return CBaseEntity::FromIndex<CCSObservableElement>(iIndex);
     }
 
     static CCSObservableElement* FromIndex(CEntityIndex index)

@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CInfoFan>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoFan* FromIndex(int nIndex)
+    static CInfoFan* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoFan>(nIndex);
+        return CBaseEntity::FromIndex<CInfoFan>(iIndex);
     }
 
     static CInfoFan* FromIndex(CEntityIndex index)

@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CInfoVisibilityBox>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoVisibilityBox* FromIndex(int nIndex)
+    static CInfoVisibilityBox* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoVisibilityBox>(nIndex);
+        return CBaseEntity::FromIndex<CInfoVisibilityBox>(iIndex);
     }
 
     static CInfoVisibilityBox* FromIndex(CEntityIndex index)

@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CFuncTimescale>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncTimescale* FromIndex(int nIndex)
+    static CFuncTimescale* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTimescale>(nIndex);
+        return CBaseEntity::FromIndex<CFuncTimescale>(iIndex);
     }
 
     static CFuncTimescale* FromIndex(CEntityIndex index)

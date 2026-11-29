@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CTonemapController2>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTonemapController2* FromIndex(int nIndex)
+    static CTonemapController2* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapController2>(nIndex);
+        return CBaseEntity::FromIndex<CTonemapController2>(iIndex);
     }
 
     static CTonemapController2* FromIndex(CEntityIndex index)

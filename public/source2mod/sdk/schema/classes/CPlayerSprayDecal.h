@@ -93,9 +93,9 @@ public:
         return CBaseEntity::New<CPlayerSprayDecal>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPlayerSprayDecal* FromIndex(int nIndex)
+    static CPlayerSprayDecal* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerSprayDecal>(nIndex);
+        return CBaseEntity::FromIndex<CPlayerSprayDecal>(iIndex);
     }
 
     static CPlayerSprayDecal* FromIndex(CEntityIndex index)

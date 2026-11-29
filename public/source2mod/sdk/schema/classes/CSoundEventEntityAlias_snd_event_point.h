@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CSoundEventEntityAlias_snd_event_point>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundEventEntityAlias_snd_event_point* FromIndex(int nIndex)
+    static CSoundEventEntityAlias_snd_event_point* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventEntityAlias_snd_event_point>(nIndex);
+        return CBaseEntity::FromIndex<CSoundEventEntityAlias_snd_event_point>(iIndex);
     }
 
     static CSoundEventEntityAlias_snd_event_point* FromIndex(CEntityIndex index)

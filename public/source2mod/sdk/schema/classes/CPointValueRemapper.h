@@ -127,9 +127,9 @@ public:
         return CBaseEntity::New<CPointValueRemapper>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointValueRemapper* FromIndex(int nIndex)
+    static CPointValueRemapper* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointValueRemapper>(nIndex);
+        return CBaseEntity::FromIndex<CPointValueRemapper>(iIndex);
     }
 
     static CPointValueRemapper* FromIndex(CEntityIndex index)

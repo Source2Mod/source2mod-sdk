@@ -93,9 +93,9 @@ public:
         return CBaseEntity::New<CBaseCombatCharacter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseCombatCharacter* FromIndex(int nIndex)
+    static CBaseCombatCharacter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseCombatCharacter>(nIndex);
+        return CBaseEntity::FromIndex<CBaseCombatCharacter>(iIndex);
     }
 
     static CBaseCombatCharacter* FromIndex(CEntityIndex index)

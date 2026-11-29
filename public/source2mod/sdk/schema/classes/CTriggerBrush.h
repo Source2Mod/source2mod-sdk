@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CTriggerBrush>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerBrush* FromIndex(int nIndex)
+    static CTriggerBrush* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBrush>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerBrush>(iIndex);
     }
 
     static CTriggerBrush* FromIndex(CEntityIndex index)

@@ -94,9 +94,9 @@ public:
         return CBaseEntity::New<CMapInfo>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMapInfo* FromIndex(int nIndex)
+    static CMapInfo* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMapInfo>(nIndex);
+        return CBaseEntity::FromIndex<CMapInfo>(iIndex);
     }
 
     static CMapInfo* FromIndex(CEntityIndex index)

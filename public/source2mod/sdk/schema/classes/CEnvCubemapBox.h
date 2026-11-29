@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEnvCubemapBox>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvCubemapBox* FromIndex(int nIndex)
+    static CEnvCubemapBox* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCubemapBox>(nIndex);
+        return CBaseEntity::FromIndex<CEnvCubemapBox>(iIndex);
     }
 
     static CEnvCubemapBox* FromIndex(CEntityIndex index)

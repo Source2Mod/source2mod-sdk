@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CMarkupVolumeTagged>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMarkupVolumeTagged* FromIndex(int nIndex)
+    static CMarkupVolumeTagged* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeTagged>(nIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeTagged>(iIndex);
     }
 
     static CMarkupVolumeTagged* FromIndex(CEntityIndex index)

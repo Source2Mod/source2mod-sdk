@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CPhysSlideConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysSlideConstraint* FromIndex(int nIndex)
+    static CPhysSlideConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysSlideConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CPhysSlideConstraint>(iIndex);
     }
 
     static CPhysSlideConstraint* FromIndex(CEntityIndex index)

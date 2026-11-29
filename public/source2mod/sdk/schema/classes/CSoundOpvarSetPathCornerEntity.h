@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CSoundOpvarSetPathCornerEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundOpvarSetPathCornerEntity* FromIndex(int nIndex)
+    static CSoundOpvarSetPathCornerEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetPathCornerEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetPathCornerEntity>(iIndex);
     }
 
     static CSoundOpvarSetPathCornerEntity* FromIndex(CEntityIndex index)

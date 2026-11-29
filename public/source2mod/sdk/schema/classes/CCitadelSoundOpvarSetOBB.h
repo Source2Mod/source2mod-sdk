@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CCitadelSoundOpvarSetOBB>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCitadelSoundOpvarSetOBB* FromIndex(int nIndex)
+    static CCitadelSoundOpvarSetOBB* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCitadelSoundOpvarSetOBB>(nIndex);
+        return CBaseEntity::FromIndex<CCitadelSoundOpvarSetOBB>(iIndex);
     }
 
     static CCitadelSoundOpvarSetOBB* FromIndex(CEntityIndex index)

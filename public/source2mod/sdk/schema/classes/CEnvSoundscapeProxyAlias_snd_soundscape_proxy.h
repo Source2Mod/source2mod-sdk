@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSoundscapeProxyAlias_snd_soundscape_proxy* FromIndex(int nIndex)
+    static CEnvSoundscapeProxyAlias_snd_soundscape_proxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(iIndex);
     }
 
     static CEnvSoundscapeProxyAlias_snd_soundscape_proxy* FromIndex(CEntityIndex index)

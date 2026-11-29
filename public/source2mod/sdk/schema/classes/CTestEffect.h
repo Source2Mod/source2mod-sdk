@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CTestEffect>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTestEffect* FromIndex(int nIndex)
+    static CTestEffect* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTestEffect>(nIndex);
+        return CBaseEntity::FromIndex<CTestEffect>(iIndex);
     }
 
     static CTestEffect* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoPlayerTerrorist>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoPlayerTerrorist* FromIndex(int nIndex)
+    static CInfoPlayerTerrorist* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoPlayerTerrorist>(nIndex);
+        return CBaseEntity::FromIndex<CInfoPlayerTerrorist>(iIndex);
     }
 
     static CInfoPlayerTerrorist* FromIndex(CEntityIndex index)

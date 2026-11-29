@@ -100,7 +100,7 @@ void CBaseEntity::AddEntityIOEvent(const char* pszInput, CEntityInstance* pActiv
     return s_fn(this, pszInput, pActivator, pCaller, pszValue, flDelay, eChain);
 }
 
-void CBaseEntity::AddFlags(uint32_t nMask)
+void CBaseEntity::AddFlags(uint32_t uMask)
 {
     using Fn = void (*)(CBaseEntity*, uint32_t);
     static Fn s_fn = nullptr;
@@ -109,10 +109,10 @@ void CBaseEntity::AddFlags(uint32_t nMask)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseEntity::AddFlags(uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nMask);
+    return s_fn(this, uMask);
 }
 
-void CBaseEntity::ClearFlags(uint32_t nMask)
+void CBaseEntity::ClearFlags(uint32_t uMask)
 {
     using Fn = void (*)(CBaseEntity*, uint32_t);
     static Fn s_fn = nullptr;
@@ -121,7 +121,7 @@ void CBaseEntity::ClearFlags(uint32_t nMask)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseEntity::ClearFlags(uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nMask);
+    return s_fn(this, uMask);
 }
 
 void CBaseEntity::CollisionRulesChanged()
@@ -148,7 +148,7 @@ CBaseEntity* CBaseEntity::CreateEntityByName(const char* pszClassName)
     return s_fn(pszClassName);
 }
 
-void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t nAttachType, uint8 nAttachmentPoint, bool bResetAllParticlesOnEntity, IRecipientFilter* pFilter, HookChain eChain)
+void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t eAttachType, uint8 uAttachmentPoint, bool bResetAllParticlesOnEntity, IRecipientFilter* pFilter, HookChain eChain)
 {
     using Fn = void (*)(CBaseEntity*, const char*, ParticleAttachment_t, uint8, bool, IRecipientFilter*, HookChain);
     static Fn s_fn = nullptr;
@@ -157,7 +157,7 @@ void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAt
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseEntity::DispatchParticleEffect(const char*,ParticleAttachment_t,uint8,bool,IRecipientFilter*,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, pszParticleName, nAttachType, nAttachmentPoint, bResetAllParticlesOnEntity, pFilter, eChain);
+    return s_fn(this, pszParticleName, eAttachType, uAttachmentPoint, bResetAllParticlesOnEntity, pFilter, eChain);
 }
 
 void CBaseEntity::DispatchSpawn(CEntityKeyValues* pEntityKeyValues, HookChain eChain)
@@ -280,7 +280,7 @@ CEntitySubclassVDataBase* CBaseEntity::GetVData()
     return s_fn(this);
 }
 
-bool CBaseEntity::HasFlags(uint32_t nMask)
+bool CBaseEntity::HasFlags(uint32_t uMask)
 {
     using Fn = bool (*)(CBaseEntity*, uint32_t);
     static Fn s_fn = nullptr;
@@ -289,7 +289,7 @@ bool CBaseEntity::HasFlags(uint32_t nMask)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseEntity::HasFlags(uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<bool>();
-    return s_fn(this, nMask);
+    return s_fn(this, uMask);
 }
 
 bool CBaseEntity::IsAlive()
@@ -400,7 +400,7 @@ void CBaseEntity::SetBaseVelocity(Vector vecVelocity)
     return s_fn(this, vecVelocity);
 }
 
-void CBaseEntity::SetCollisionGroup(uint8 nCollisionGroup)
+void CBaseEntity::SetCollisionGroup(uint8 uCollisionGroup)
 {
     using Fn = void (*)(CBaseEntity*, uint8);
     static Fn s_fn = nullptr;
@@ -409,7 +409,7 @@ void CBaseEntity::SetCollisionGroup(uint8 nCollisionGroup)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseEntity::SetCollisionGroup(uint8)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nCollisionGroup);
+    return s_fn(this, uCollisionGroup);
 }
 
 void CBaseEntity::SetMoveType(MoveType_t eMoveType)
@@ -484,7 +484,7 @@ CUtlSymbolLarge CBaseModelEntity::GetModelName()
     return s_fn(this);
 }
 
-void CBaseModelEntity::SetBodyGroup(const char* pszName, int nValue)
+void CBaseModelEntity::SetBodyGroup(const char* pszName, int iValue)
 {
     using Fn = void (*)(CBaseModelEntity*, const char*, int);
     static Fn s_fn = nullptr;
@@ -493,7 +493,7 @@ void CBaseModelEntity::SetBodyGroup(const char* pszName, int nValue)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseModelEntity::SetBodyGroup(const char*,int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, pszName, nValue);
+    return s_fn(this, pszName, iValue);
 }
 
 void CBaseModelEntity::SetModel(const char* pszModel, HookChain eChain)
@@ -1024,7 +1024,7 @@ void CCSGameRules::GoToIntermission(bool bAbortedMatch, HookChain eChain)
     return s_fn(this, bAbortedMatch, eChain);
 }
 
-void CCSGameRules::TerminateRound(float flDelay, int32_t eRoundEndReason, uint32 nTeamId, HookChain eChain)
+void CCSGameRules::TerminateRound(float flDelay, int32_t iRoundEndReason, uint32 uTeamId, HookChain eChain)
 {
     using Fn = void (*)(CCSGameRules*, float, int32_t, uint32, HookChain);
     static Fn s_fn = nullptr;
@@ -1033,7 +1033,7 @@ void CCSGameRules::TerminateRound(float flDelay, int32_t eRoundEndReason, uint32
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSGameRules::TerminateRound(float,int32_t,uint32,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, flDelay, eRoundEndReason, nTeamId, eChain);
+    return s_fn(this, flDelay, iRoundEndReason, uTeamId, eChain);
 }
 
 float CCSNavArea::Area2D() const
@@ -1264,7 +1264,7 @@ float CCSNavArea::Width() const
     return s_fn(this);
 }
 
-void CCSPlayerController::AddArmor(int nDelta)
+void CCSPlayerController::AddArmor(int iDelta)
 {
     using Fn = void (*)(CCSPlayerController*, int);
     static Fn s_fn = nullptr;
@@ -1273,10 +1273,10 @@ void CCSPlayerController::AddArmor(int nDelta)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::AddArmor(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nDelta);
+    return s_fn(this, iDelta);
 }
 
-void CCSPlayerController::AddHealth(int nDelta)
+void CCSPlayerController::AddHealth(int iDelta)
 {
     using Fn = void (*)(CCSPlayerController*, int);
     static Fn s_fn = nullptr;
@@ -1285,10 +1285,10 @@ void CCSPlayerController::AddHealth(int nDelta)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::AddHealth(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nDelta);
+    return s_fn(this, iDelta);
 }
 
-void CCSPlayerController::ChangeTeam(int nTeam, HookChain eChain)
+void CCSPlayerController::ChangeTeam(int iTeam, HookChain eChain)
 {
     using Fn = void (*)(CCSPlayerController*, int, HookChain);
     static Fn s_fn = nullptr;
@@ -1297,7 +1297,7 @@ void CCSPlayerController::ChangeTeam(int nTeam, HookChain eChain)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::ChangeTeam(int,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nTeam, eChain);
+    return s_fn(this, iTeam, eChain);
 }
 
 CCSPlayerController * CCSPlayerController::FromPawn(CCSPlayerPawn* pPawn)
@@ -1324,7 +1324,7 @@ CCSPlayerController * CCSPlayerController::FromSlot(CPlayerSlot slot)
     return s_fn(slot);
 }
 
-CCSPlayerController * CCSPlayerController::FromSlot(int nSlot)
+CCSPlayerController * CCSPlayerController::FromSlot(int iSlot)
 {
     using Fn = CCSPlayerController * (*)(int);
     static Fn s_fn = nullptr;
@@ -1333,7 +1333,7 @@ CCSPlayerController * CCSPlayerController::FromSlot(int nSlot)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSlot(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(nSlot);
+    return s_fn(iSlot);
 }
 
 CCSPlayerController * CCSPlayerController::FromSteamId(CSteamID steamId)
@@ -1348,7 +1348,7 @@ CCSPlayerController * CCSPlayerController::FromSteamId(CSteamID steamId)
     return s_fn(steamId);
 }
 
-CCSPlayerController * CCSPlayerController::FromSteamId(uint64 nSteamId)
+CCSPlayerController * CCSPlayerController::FromSteamId(uint64 uSteamId)
 {
     using Fn = CCSPlayerController * (*)(uint64);
     static Fn s_fn = nullptr;
@@ -1357,7 +1357,7 @@ CCSPlayerController * CCSPlayerController::FromSteamId(uint64 nSteamId)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSteamId(uint64)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(nSteamId);
+    return s_fn(uSteamId);
 }
 
 CCSPlayerController * CCSPlayerController::FromUserId(CPlayerUserId userId)
@@ -1372,7 +1372,7 @@ CCSPlayerController * CCSPlayerController::FromUserId(CPlayerUserId userId)
     return s_fn(userId);
 }
 
-CCSPlayerController * CCSPlayerController::FromUserId(int nUserId)
+CCSPlayerController * CCSPlayerController::FromUserId(int iUserId)
 {
     using Fn = CCSPlayerController * (*)(int);
     static Fn s_fn = nullptr;
@@ -1381,7 +1381,7 @@ CCSPlayerController * CCSPlayerController::FromUserId(int nUserId)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromUserId(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(nUserId);
+    return s_fn(iUserId);
 }
 
 int CCSPlayerController::GetHealth()
@@ -1444,7 +1444,7 @@ CSPlayerState CCSPlayerController::GetPlayerPawnState()
     return s_fn(this);
 }
 
-void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int nDuration, bool bMenu)
+void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int iDuration, bool bMenu)
 {
     using Fn = void (*)(CCSPlayerController*, const char*, int, bool);
     static Fn s_fn = nullptr;
@@ -1453,7 +1453,7 @@ void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int nDuratio
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::PrintToCenterHtml(const char*,int,bool)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, pszMessage, nDuration, bMenu);
+    return s_fn(this, pszMessage, iDuration, bMenu);
 }
 
 void CCSPlayerController::Respawn(HookChain eChain)
@@ -1468,7 +1468,7 @@ void CCSPlayerController::Respawn(HookChain eChain)
     return s_fn(this, eChain);
 }
 
-void CCSPlayerController::SetArmor(int nArmor, bool bHelmet)
+void CCSPlayerController::SetArmor(int iArmor, bool bHelmet)
 {
     using Fn = void (*)(CCSPlayerController*, int, bool);
     static Fn s_fn = nullptr;
@@ -1477,10 +1477,10 @@ void CCSPlayerController::SetArmor(int nArmor, bool bHelmet)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::SetArmor(int,bool)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nArmor, bHelmet);
+    return s_fn(this, iArmor, bHelmet);
 }
 
-void CCSPlayerController::SetHealth(int nHealth)
+void CCSPlayerController::SetHealth(int iHealth)
 {
     using Fn = void (*)(CCSPlayerController*, int);
     static Fn s_fn = nullptr;
@@ -1489,10 +1489,10 @@ void CCSPlayerController::SetHealth(int nHealth)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::SetHealth(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nHealth);
+    return s_fn(this, iHealth);
 }
 
-void CCSPlayerController::SetMaxHealth(int nMaxHealth)
+void CCSPlayerController::SetMaxHealth(int iMaxHealth)
 {
     using Fn = void (*)(CCSPlayerController*, int);
     static Fn s_fn = nullptr;
@@ -1501,10 +1501,10 @@ void CCSPlayerController::SetMaxHealth(int nMaxHealth)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::SetMaxHealth(int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nMaxHealth);
+    return s_fn(this, iMaxHealth);
 }
 
-void CCSPlayerController::SwitchTeam(int nTeam, HookChain eChain)
+void CCSPlayerController::SwitchTeam(int iTeam, HookChain eChain)
 {
     using Fn = void (*)(CCSPlayerController*, int, HookChain);
     static Fn s_fn = nullptr;
@@ -1513,10 +1513,10 @@ void CCSPlayerController::SwitchTeam(int nTeam, HookChain eChain)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::SwitchTeam(int,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, nTeam, eChain);
+    return s_fn(this, iTeam, eChain);
 }
 
-void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain)
+void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int iDamage, DamageTypes_t eDamageType, HookChain eChain)
 {
     using Fn = void (*)(CCSPlayerController*, CCSPlayerController*, int, DamageTypes_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1525,7 +1525,7 @@ void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int nDamage
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::TakeDamage(CCSPlayerController*,int,DamageTypes_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, pAttacker, nDamage, eDamageType, eChain);
+    return s_fn(this, pAttacker, iDamage, eDamageType, eChain);
 }
 
 CCSPlayer_MovementServices* CCSPlayerLegacyJump::GetMovementServices()
@@ -1588,7 +1588,7 @@ CCSPlayerController* CCSPlayerPawnBase::GetOriginalController()
     return s_fn(this);
 }
 
-CCSWeaponBaseVData* CCSWeaponBaseVData::FromKey(const char* pszKey, int nWeaponType)
+CCSWeaponBaseVData* CCSWeaponBaseVData::FromKey(const char* pszKey, int iWeaponType)
 {
     using Fn = CCSWeaponBaseVData* (*)(const char*, int);
     static Fn s_fn = nullptr;
@@ -1597,10 +1597,10 @@ CCSWeaponBaseVData* CCSWeaponBaseVData::FromKey(const char* pszKey, int nWeaponT
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSWeaponBaseVData::FromKey(const char*,int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CCSWeaponBaseVData*>();
-    return s_fn(pszKey, nWeaponType);
+    return s_fn(pszKey, iWeaponType);
 }
 
-CDecoyProjectile* CDecoyProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+CDecoyProjectile* CDecoyProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     using Fn = CDecoyProjectile* (*)(const Vector&, const QAngle&, const Vector&, CBaseEntity*, uint32_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1609,10 +1609,10 @@ CDecoyProjectile* CDecoyProjectile::EmitGrenade(const Vector& vecPosition, const
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CDecoyProjectile::EmitGrenade(const Vector&,const QAngle&,const Vector&,CBaseEntity*,uint32_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CDecoyProjectile*>();
-    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
 }
 
-CFlashbangProjectile* CFlashbangProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+CFlashbangProjectile* CFlashbangProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     using Fn = CFlashbangProjectile* (*)(const Vector&, const QAngle&, const Vector&, CBaseEntity*, uint32_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1621,7 +1621,7 @@ CFlashbangProjectile* CFlashbangProjectile::EmitGrenade(const Vector& vecPositio
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CFlashbangProjectile::EmitGrenade(const Vector&,const QAngle&,const Vector&,CBaseEntity*,uint32_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CFlashbangProjectile*>();
-    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
 }
 
 CSkeletonInstance* CGameSceneNode::GetSkeletonInstance()
@@ -1636,7 +1636,7 @@ CSkeletonInstance* CGameSceneNode::GetSkeletonInstance()
     return s_fn(this);
 }
 
-CHEGrenadeProjectile* CHEGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+CHEGrenadeProjectile* CHEGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     using Fn = CHEGrenadeProjectile* (*)(const Vector&, const QAngle&, const Vector&, CBaseEntity*, uint32_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1645,10 +1645,10 @@ CHEGrenadeProjectile* CHEGrenadeProjectile::EmitGrenade(const Vector& vecPositio
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CHEGrenadeProjectile::EmitGrenade(const Vector&,const QAngle&,const Vector&,CBaseEntity*,uint32_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CHEGrenadeProjectile*>();
-    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
 }
 
-CMolotovProjectile* CMolotovProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+CMolotovProjectile* CMolotovProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     using Fn = CMolotovProjectile* (*)(const Vector&, const QAngle&, const Vector&, CBaseEntity*, uint32_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1657,7 +1657,7 @@ CMolotovProjectile* CMolotovProjectile::EmitGrenade(const Vector& vecPosition, c
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CMolotovProjectile::EmitGrenade(const Vector&,const QAngle&,const Vector&,CBaseEntity*,uint32_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CMolotovProjectile*>();
-    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, nItemDefIndex, eChain);
+    return s_fn(vecPosition, angAngle, vecVelocity, pOwner, uItemDefIndex, eChain);
 }
 
 CCSPlayerController* CPlayerControllerComponent::GetPlayerController()
@@ -1768,7 +1768,7 @@ void CPlayer_WeaponServices::DropWeapon(CBasePlayerWeapon * pWeapon, Vector * pV
     return s_fn(this, pWeapon, pVecTarget, pVelocity, eChain);
 }
 
-void CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon* pWeapon, int unk1, HookChain eChain)
+void CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon* pWeapon, int iUnk1, HookChain eChain)
 {
     using Fn = void (*)(CPlayer_WeaponServices*, CBasePlayerWeapon*, int, HookChain);
     static Fn s_fn = nullptr;
@@ -1777,7 +1777,7 @@ void CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon* pWeapon, int unk1, Ho
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon*,int,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(this, pWeapon, unk1, eChain);
+    return s_fn(this, pWeapon, iUnk1, eChain);
 }
 
 void CPointWorldText::SetMessage(const char* pszMessage)
@@ -1792,7 +1792,7 @@ void CPointWorldText::SetMessage(const char* pszMessage)
     return s_fn(this, pszMessage);
 }
 
-CSmokeGrenadeProjectile* CSmokeGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, int nTeam, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+CSmokeGrenadeProjectile* CSmokeGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, int iTeam, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     using Fn = CSmokeGrenadeProjectile* (*)(const Vector&, const QAngle&, const Vector&, int, CBaseEntity*, uint32_t, HookChain);
     static Fn s_fn = nullptr;
@@ -1801,7 +1801,7 @@ CSmokeGrenadeProjectile* CSmokeGrenadeProjectile::EmitGrenade(const Vector& vecP
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CSmokeGrenadeProjectile::EmitGrenade(const Vector&,const QAngle&,const Vector&,int,CBaseEntity*,uint32_t,HookChain)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<CSmokeGrenadeProjectile*>();
-    return s_fn(vecPosition, angAngle, vecVelocity, nTeam, pOwner, nItemDefIndex, eChain);
+    return s_fn(vecPosition, angAngle, vecVelocity, iTeam, pOwner, uItemDefIndex, eChain);
 }
 
 HitGroup_t CTakeDamageInfo::GetHitGroup() const
@@ -1816,7 +1816,7 @@ HitGroup_t CTakeDamageInfo::GetHitGroup() const
     return s_fn(this);
 }
 
-void ChainNetworkStateChanged(uintptr_t nNetworkVarChainer, uint nLocalOffset)
+void ChainNetworkStateChanged(uintptr_t uNetworkVarChainer, uint uOffset)
 {
     using Fn = void (*)(uintptr_t, uint);
     static Fn s_fn = nullptr;
@@ -1825,10 +1825,10 @@ void ChainNetworkStateChanged(uintptr_t nNetworkVarChainer, uint nLocalOffset)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("ChainNetworkStateChanged(uintptr_t,uint)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(nNetworkVarChainer, nLocalOffset);
+    return s_fn(uNetworkVarChainer, uOffset);
 }
 
-void EntityNetworkStateChanged(uintptr_t nEntity, uint nOffset)
+void EntityNetworkStateChanged(uintptr_t uEntity, uint uOffset)
 {
     using Fn = void (*)(uintptr_t, uint);
     static Fn s_fn = nullptr;
@@ -1837,10 +1837,10 @@ void EntityNetworkStateChanged(uintptr_t nEntity, uint nOffset)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("EntityNetworkStateChanged(uintptr_t,uint)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(nEntity, nOffset);
+    return s_fn(uEntity, uOffset);
 }
 
-void NetworkVarStateChanged(uintptr_t nNetworkVar, uint32_t nOffset, uint32 p2)
+void NetworkVarStateChanged(uintptr_t uNetworkVar, uint32_t uOffset, uint32 p2)
 {
     using Fn = void (*)(uintptr_t, uint32_t, uint32);
     static Fn s_fn = nullptr;
@@ -1849,7 +1849,7 @@ void NetworkVarStateChanged(uintptr_t nNetworkVar, uint32_t nOffset, uint32 p2)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("NetworkVarStateChanged(uintptr_t,uint32_t,uint32)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
-    return s_fn(nNetworkVar, nOffset, p2);
+    return s_fn(uNetworkVar, uOffset, p2);
 }
 
 int16_t schema::FindChainOffset(const char* pszClassName)
@@ -1864,7 +1864,7 @@ int16_t schema::FindChainOffset(const char* pszClassName)
     return s_fn(pszClassName);
 }
 
-int16_t schema::FindChainOffset(const char* pszClassName, uint32_t nClassNameHash)
+int16_t schema::FindChainOffset(const char* pszClassName, uint32_t uClassNameHash)
 {
     using Fn = int16_t (*)(const char*, uint32_t);
     static Fn s_fn = nullptr;
@@ -1873,10 +1873,10 @@ int16_t schema::FindChainOffset(const char* pszClassName, uint32_t nClassNameHas
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("schema::FindChainOffset(const char*,uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<int16_t>();
-    return s_fn(pszClassName, nClassNameHash);
+    return s_fn(pszClassName, uClassNameHash);
 }
 
-schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t nClassNameHash)
+schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t uClassNameHash)
 {
     using Fn = schema::ClassNsc (*)(const char*, uint32_t);
     static Fn s_fn = nullptr;
@@ -1885,7 +1885,7 @@ schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t nClassNa
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("schema::GetClassNsc(const char*,uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<schema::ClassNsc>();
-    return s_fn(pszClassName, nClassNameHash);
+    return s_fn(pszClassName, uClassNameHash);
 }
 
 SchemaGenClassOpsFn_t schema::GetClassOps(const char* pszClassName)
@@ -1912,7 +1912,7 @@ int32_t schema::GetClassSize(const char* pszClassName)
     return s_fn(pszClassName);
 }
 
-SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const char* pszMemberName, uint32_t nMemberKey)
+SchemaKey schema::GetOffset(const char* pszClassName, uint32_t uClassKey, const char* pszMemberName, uint32_t uMemberKey)
 {
     using Fn = SchemaKey (*)(const char*, uint32_t, const char*, uint32_t);
     static Fn s_fn = nullptr;
@@ -1921,7 +1921,7 @@ SchemaKey schema::GetOffset(const char* pszClassName, uint32_t nClassKey, const 
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("schema::GetOffset(const char*,uint32_t,const char*,uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<SchemaKey>();
-    return s_fn(pszClassName, nClassKey, pszMemberName, nMemberKey);
+    return s_fn(pszClassName, uClassKey, pszMemberName, uMemberKey);
 }
 
 int32_t schema::GetServerOffset(const char* pszClassName, const char* pszPropName)
@@ -1936,7 +1936,7 @@ int32_t schema::GetServerOffset(const char* pszClassName, const char* pszPropNam
     return s_fn(pszClassName, pszPropName);
 }
 
-void* schema::MissingFieldStorage(size_t nSize)
+void* schema::MissingFieldStorage(size_t uSize)
 {
     using Fn = void* (*)(size_t);
     static Fn s_fn = nullptr;
@@ -1945,10 +1945,10 @@ void* schema::MissingFieldStorage(size_t nSize)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("schema::MissingFieldStorage(size_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void*>();
-    return s_fn(nSize);
+    return s_fn(uSize);
 }
 
-bool schema::NetworkVarStateChanged(uintptr_t object, uint32_t nOffset)
+bool schema::NetworkVarStateChanged(uintptr_t uObject, uint32_t uOffset)
 {
     using Fn = bool (*)(uintptr_t, uint32_t);
     static Fn s_fn = nullptr;
@@ -1957,7 +1957,7 @@ bool schema::NetworkVarStateChanged(uintptr_t object, uint32_t nOffset)
         s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("schema::NetworkVarStateChanged(uintptr_t,uint32_t)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<bool>();
-    return s_fn(object, nOffset);
+    return s_fn(uObject, uOffset);
 }
 
 void schema::SetStateChanged(CEntityInstance* entity, const char* pszClassName, const char* pszPropName)

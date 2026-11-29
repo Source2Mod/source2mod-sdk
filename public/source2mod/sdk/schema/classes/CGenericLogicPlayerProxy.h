@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CGenericLogicPlayerProxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGenericLogicPlayerProxy* FromIndex(int nIndex)
+    static CGenericLogicPlayerProxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGenericLogicPlayerProxy>(nIndex);
+        return CBaseEntity::FromIndex<CGenericLogicPlayerProxy>(iIndex);
     }
 
     static CGenericLogicPlayerProxy* FromIndex(CEntityIndex index)

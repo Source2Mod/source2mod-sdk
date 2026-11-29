@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CEnvSplash>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSplash* FromIndex(int nIndex)
+    static CEnvSplash* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSplash>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSplash>(iIndex);
     }
 
     static CEnvSplash* FromIndex(CEntityIndex index)

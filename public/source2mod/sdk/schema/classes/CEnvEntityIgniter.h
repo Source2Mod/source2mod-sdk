@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEnvEntityIgniter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvEntityIgniter* FromIndex(int nIndex)
+    static CEnvEntityIgniter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvEntityIgniter>(nIndex);
+        return CBaseEntity::FromIndex<CEnvEntityIgniter>(iIndex);
     }
 
     static CEnvEntityIgniter* FromIndex(CEntityIndex index)

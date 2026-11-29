@@ -45,12 +45,12 @@
 #include "source2mod/utils/virtual.h"
 SOURCE2MOD_GLOBALVARS();
 
-void CCSGameRules::TerminateRound(float flDelay, int32_t eRoundEndReason, uint32 nTeamId, HookChain eChain)
+void CCSGameRules::TerminateRound(float flDelay, int32_t iRoundEndReason, uint32 uTeamId, HookChain eChain)
 {
     // The team is taken by pointer, and null is what "no winning team" looks
     // like -- passing a pointer to zero is not the same thing.
-    uint32 nTeam = nTeamId;
-    uint32* pnTeamId = nTeamId > 0 ? &nTeam : nullptr;
+    uint32 nTeam = uTeamId;
+    uint32* pnTeamId = uTeamId > 0 ? &nTeam : nullptr;
 
     // Bypass by default, for the same reason as CCSPlayerController::TakeDamage:
     // ending the round because the server was told to is not the game ending
@@ -61,10 +61,10 @@ void CCSGameRules::TerminateRound(float flDelay, int32_t eRoundEndReason, uint32
     // entry's "function" object lists both).
 #ifdef _WIN32
     SOURCE2MOD_CALL_FUNCTION(void(CCSGameRules*, float, uint32, uint32*), "CCSGameRules::TerminateRound", eChain, this, flDelay,
-                             static_cast<uint32>(eRoundEndReason), pnTeamId);
+                             static_cast<uint32>(iRoundEndReason), pnTeamId);
 #else
     SOURCE2MOD_CALL_FUNCTION(void(CCSGameRules*, uint32, uint32*, float), "CCSGameRules::TerminateRound", eChain, this,
-                             static_cast<uint32>(eRoundEndReason), pnTeamId, flDelay);
+                             static_cast<uint32>(iRoundEndReason), pnTeamId, flDelay);
 #endif
 }
 

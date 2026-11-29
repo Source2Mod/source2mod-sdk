@@ -36,9 +36,9 @@ namespace
 	constexpr std::size_t kOffsetMeshAreas = 0x10;
 
 	template <typename T>
-	const T& FieldAt(const void* pBase, std::size_t nOffset)
+	const T& FieldAt(const void* pBase, std::size_t uOffset)
 	{
-		return *reinterpret_cast<const T*>(static_cast<const uint8_t*>(pBase) + nOffset);
+		return *reinterpret_cast<const T*>(static_cast<const uint8_t*>(pBase) + uOffset);
 	}
 
 	/// The nav mesh pointer lives in a global that CSource2Server::GetNavMeshData

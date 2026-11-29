@@ -101,16 +101,16 @@ namespace
     // Type names as the two ABIs spell them. Itanium marks types that must be
     // compared by address with a leading '*', MSVC prefixes .?AV (class) or
     // .?AU (struct) -- neither may make an engine type differ from the SDK's.
-    const char* PlainName(const char* name)
+    const char* PlainName(const char* pszName)
     {
 #ifdef _WIN32
-        if (name[0] == '.' && name[1] == '?' && name[2] == 'A' && (name[3] == 'V' || name[3] == 'U'))
-            return name + 4;
+        if (pszName[0] == '.' && pszName[1] == '?' && pszName[2] == 'A' && (pszName[3] == 'V' || pszName[3] == 'U'))
+            return pszName + 4;
 #else
-        if (name[0] == '*')
-            return name + 1;
+        if (pszName[0] == '*')
+            return pszName + 1;
 #endif
-        return name;
+        return pszName;
     }
 
     bool SameType(const char* a, const char* b)
@@ -119,9 +119,9 @@ namespace
     }
 
     // Whether node `base` is a public base of node `derived` (or the same).
-    bool IsPublicBaseOf(const std::vector<RttiNode>& nodes, size_t nBase, size_t nDerived)
+    bool IsPublicBaseOf(const std::vector<RttiNode>& nodes, size_t uBase, size_t uDerived)
     {
-        for (size_t k = nBase; k != nDerived; k = nodes[k].parent)
+        for (size_t k = uBase; k != uDerived; k = nodes[k].parent)
         {
             if (!nodes[k].edgePublic)
                 return false;
@@ -134,7 +134,7 @@ namespace
     // the source and the target both public bases of the whole object, the
     // target a unique one. Returns the target's offset in the whole object,
     // or kCastFails.
-    ptrdiff_t ResolveCast(const std::vector<RttiNode>& nodes, const char* pszDstName, const char* pszSrcName, ptrdiff_t nSrcOffset)
+    ptrdiff_t ResolveCast(const std::vector<RttiNode>& nodes, const char* pszDstName, const char* pszSrcName, ptrdiff_t iSrcOffset)
     {
         ptrdiff_t found = kCastFails;
         bool ambiguous = false;
@@ -146,7 +146,7 @@ namespace
 
             for (size_t j = i; j < nodes[i].end; j++)
             {
-                if (nodes[j].offset != nSrcOffset || !SameType(nodes[j].name, pszSrcName) || !IsPublicBaseOf(nodes, j, i))
+                if (nodes[j].offset != iSrcOffset || !SameType(nodes[j].name, pszSrcName) || !IsPublicBaseOf(nodes, j, i))
                     continue;
 
                 if (found == kCastFails)
@@ -166,7 +166,7 @@ namespace
         bool srcKnown = false, srcPublic = false;
         for (const RttiNode& node : nodes)
         {
-            if (node.offset == nSrcOffset && SameType(node.name, pszSrcName))
+            if (node.offset == iSrcOffset && SameType(node.name, pszSrcName))
             {
                 srcKnown = true;
                 srcPublic |= node.isPublic;
@@ -222,7 +222,7 @@ namespace
         return static_cast<size_t>(h >> 32) & (kCastCacheSize - 1);
     }
 
-    bool CastCacheFind(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t& nDelta)
+    bool CastCacheFind(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t& iDelta)
     {
         size_t slot = CastCacheSlot(pVtable, pSrcType, pDstType);
         for (size_t probe = 0; probe < kCastCacheProbes; probe++, slot = (slot + 1) & (kCastCacheSize - 1))
@@ -233,14 +233,14 @@ namespace
                 return false;
             if (state == 2 && entry.vtable == pVtable && entry.srcType == pSrcType && entry.dstType == pDstType)
             {
-                nDelta = entry.delta;
+                iDelta = entry.delta;
                 return true;
             }
         }
         return false;
     }
 
-    void CastCacheStore(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t nDelta)
+    void CastCacheStore(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t iDelta)
     {
         size_t slot = CastCacheSlot(pVtable, pSrcType, pDstType);
         for (size_t probe = 0; probe < kCastCacheProbes; probe++, slot = (slot + 1) & (kCastCacheSize - 1))
@@ -252,7 +252,7 @@ namespace
                 entry.vtable = pVtable;
                 entry.srcType = pSrcType;
                 entry.dstType = pDstType;
-                entry.delta = nDelta;
+                entry.delta = iDelta;
                 entry.state.store(2, std::memory_order_release);
                 return;
             }
@@ -595,16 +595,16 @@ namespace
         return TypeInfoKind::Class;
     }
 
-    void WalkBases(const ItaniumTypeInfo* pType, const char* pszWhole, ptrdiff_t nOffset, size_t nParent, bool bEdgePublic, std::vector<RttiNode>& nodes)
+    void WalkBases(const ItaniumTypeInfo* pType, const char* pszWhole, ptrdiff_t iOffset, size_t uParent, bool bEdgePublic, std::vector<RttiNode>& nodes)
     {
         const size_t index = nodes.size();
-        const bool isPublic = bEdgePublic && (nParent == kNoParent || nodes[nParent].isPublic);
-        nodes.push_back({pType->name, nOffset, nParent, bEdgePublic, isPublic, 0});
+        const bool isPublic = bEdgePublic && (uParent == kNoParent || nodes[uParent].isPublic);
+        nodes.push_back({pType->name, iOffset, uParent, bEdgePublic, isPublic, 0});
 
         switch (GetKind(pType))
         {
         case TypeInfoKind::Si:
-            WalkBases(static_cast<const ItaniumSiTypeInfo*>(pType)->base, pszWhole, nOffset, index, true, nodes);
+            WalkBases(static_cast<const ItaniumSiTypeInfo*>(pType)->base, pszWhole, iOffset, index, true, nodes);
             break;
 
         case TypeInfoKind::Vmi:
@@ -618,9 +618,9 @@ namespace
                 {
                     // A virtual base: the offset is a slot in this
                     // subobject's vtable that holds the real offset.
-                    baseOffset = ISource2ModMemory(pszWhole).Offset(nOffset).Deref().Offset(baseOffset).GetValue<ptrdiff_t>();
+                    baseOffset = ISource2ModMemory(pszWhole).Offset(iOffset).Deref().Offset(baseOffset).GetValue<ptrdiff_t>();
                 }
-                WalkBases(base.type, pszWhole, nOffset + baseOffset, index, (base.offsetFlags & 2) != 0, nodes);
+                WalkBases(base.type, pszWhole, iOffset + baseOffset, index, (base.offsetFlags & 2) != 0, nodes);
             }
             break;
         }

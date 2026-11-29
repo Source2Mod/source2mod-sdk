@@ -90,9 +90,9 @@ public:
         return CBaseEntity::New<CEconEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEconEntity* FromIndex(int nIndex)
+    static CEconEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEconEntity>(nIndex);
+        return CBaseEntity::FromIndex<CEconEntity>(iIndex);
     }
 
     static CEconEntity* FromIndex(CEntityIndex index)

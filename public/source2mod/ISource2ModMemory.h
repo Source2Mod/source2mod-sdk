@@ -58,7 +58,7 @@ public:
     ISource2ModMemory(const ISource2ModMemory&) noexcept = default;
     ISource2ModMemory& operator=(const ISource2ModMemory&) noexcept = default;
     ISource2ModMemory(ISource2ModMemory&& other) noexcept : m_ptr(std::exchange(other.m_ptr, 0)) {}
-    ISource2ModMemory(const uintptr_t nPtr) : m_ptr(nPtr) {}
+    ISource2ModMemory(const uintptr_t uPtr) : m_ptr(uPtr) {}
     ISource2ModMemory(const void* pPtr) : m_ptr(reinterpret_cast<uintptr_t>(pPtr)) {}
 
     inline operator uintptr_t() const noexcept
@@ -86,9 +86,9 @@ public:
         return m_ptr == addr.m_ptr;
     }
 
-    inline bool operator==(const uintptr_t& nAddr) const noexcept
+    inline bool operator==(const uintptr_t& uAddr) const noexcept
     {
-        return m_ptr == nAddr;
+        return m_ptr == uAddr;
     }
 
     /// The address as a pointer.
@@ -124,22 +124,22 @@ public:
         return cast.m_ptr = m_ptr, cast.cptr;
     }
 
-    [[nodiscard]] inline ISource2ModMemory Offset(ptrdiff_t nOffset) const noexcept
+    [[nodiscard]] inline ISource2ModMemory Offset(ptrdiff_t iOffset) const noexcept
     {
-        return m_ptr + nOffset;
+        return m_ptr + iOffset;
     }
 
-    inline ISource2ModMemory& OffsetSelf(ptrdiff_t nOffset) noexcept
+    inline ISource2ModMemory& OffsetSelf(ptrdiff_t iOffset) noexcept
     {
-        m_ptr += nOffset;
+        m_ptr += iOffset;
         return *this;
     }
 
-    [[nodiscard]] inline ISource2ModMemory Deref(int nDeref = 1) const
+    [[nodiscard]] inline ISource2ModMemory Deref(int iDeref = 1) const
     {
         uintptr_t reference = m_ptr;
 
-        while (nDeref--)
+        while (iDeref--)
         {
             if (reference)
                 reference = *reinterpret_cast<uintptr_t*>(reference);
@@ -148,9 +148,9 @@ public:
         return reference;
     }
 
-    inline ISource2ModMemory& DerefSelf(int nDeref = 1)
+    inline ISource2ModMemory& DerefSelf(int iDeref = 1)
     {
-        while (nDeref--)
+        while (iDeref--)
         {
             if (m_ptr)
                 m_ptr = *reinterpret_cast<uintptr_t*>(m_ptr);
@@ -159,29 +159,29 @@ public:
         return *this;
     }
 
-    [[nodiscard]] inline ISource2ModMemory FollowNearCall(const ptrdiff_t nOpcodeOffset = 0x1, const ptrdiff_t nNextInstructionOffset = 0x5) const
+    [[nodiscard]] inline ISource2ModMemory FollowNearCall(const ptrdiff_t iOpcodeOffset = 0x1, const ptrdiff_t iNextInstructionOffset = 0x5) const
     {
-        return ResolveRelativeAddress(nOpcodeOffset, nNextInstructionOffset);
+        return ResolveRelativeAddress(iOpcodeOffset, iNextInstructionOffset);
     }
 
-    inline ISource2ModMemory& FollowNearCallSelf(const ptrdiff_t nOpcodeOffset = 0x1, const ptrdiff_t nNextInstructionOffset = 0x5)
+    inline ISource2ModMemory& FollowNearCallSelf(const ptrdiff_t iOpcodeOffset = 0x1, const ptrdiff_t iNextInstructionOffset = 0x5)
     {
-        return ResolveRelativeAddressSelf(nOpcodeOffset, nNextInstructionOffset);
+        return ResolveRelativeAddressSelf(iOpcodeOffset, iNextInstructionOffset);
     }
 
-    [[nodiscard]] inline ISource2ModMemory ResolveRelativeAddress(const ptrdiff_t nRegisterOffset = 0x0, const ptrdiff_t nNextInstructionOffset = 0x4) const
+    [[nodiscard]] inline ISource2ModMemory ResolveRelativeAddress(const ptrdiff_t iRegisterOffset = 0x0, const ptrdiff_t iNextInstructionOffset = 0x4) const
     {
-        const uintptr_t skipRegister = m_ptr + nRegisterOffset;
+        const uintptr_t skipRegister = m_ptr + iRegisterOffset;
         const int32_t relativeAddress = *reinterpret_cast<int32_t*>(skipRegister);
-        const uintptr_t nextInstruction = m_ptr + nNextInstructionOffset;
+        const uintptr_t nextInstruction = m_ptr + iNextInstructionOffset;
         return nextInstruction + relativeAddress;
     }
 
-    inline ISource2ModMemory& ResolveRelativeAddressSelf(const ptrdiff_t nRegisterOffset = 0x0, const ptrdiff_t nNextInstructionOffset = 0x4)
+    inline ISource2ModMemory& ResolveRelativeAddressSelf(const ptrdiff_t iRegisterOffset = 0x0, const ptrdiff_t iNextInstructionOffset = 0x4)
     {
-        const uintptr_t skipRegister = m_ptr + nRegisterOffset;
+        const uintptr_t skipRegister = m_ptr + iRegisterOffset;
         const int32_t relativeAddress = *reinterpret_cast<int32_t*>(skipRegister);
-        const uintptr_t nextInstruction = m_ptr + nNextInstructionOffset;
+        const uintptr_t nextInstruction = m_ptr + iNextInstructionOffset;
         m_ptr = nextInstruction + relativeAddress;
         return *this;
     }

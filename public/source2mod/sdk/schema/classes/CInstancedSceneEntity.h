@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CInstancedSceneEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInstancedSceneEntity* FromIndex(int nIndex)
+    static CInstancedSceneEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInstancedSceneEntity>(nIndex);
+        return CBaseEntity::FromIndex<CInstancedSceneEntity>(iIndex);
     }
 
     static CInstancedSceneEntity* FromIndex(CEntityIndex index)

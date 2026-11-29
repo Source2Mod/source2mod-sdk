@@ -95,9 +95,9 @@ public:
         return CBaseEntity::New<CBaseTrigger>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseTrigger* FromIndex(int nIndex)
+    static CBaseTrigger* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseTrigger>(nIndex);
+        return CBaseEntity::FromIndex<CBaseTrigger>(iIndex);
     }
 
     static CBaseTrigger* FromIndex(CEntityIndex index)

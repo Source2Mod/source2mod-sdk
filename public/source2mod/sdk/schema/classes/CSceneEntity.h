@@ -158,9 +158,9 @@ public:
         return CBaseEntity::New<CSceneEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSceneEntity* FromIndex(int nIndex)
+    static CSceneEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSceneEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSceneEntity>(iIndex);
     }
 
     static CSceneEntity* FromIndex(CEntityIndex index)

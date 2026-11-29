@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CPathWithDynamicNodes>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathWithDynamicNodes* FromIndex(int nIndex)
+    static CPathWithDynamicNodes* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathWithDynamicNodes>(nIndex);
+        return CBaseEntity::FromIndex<CPathWithDynamicNodes>(iIndex);
     }
 
     static CPathWithDynamicNodes* FromIndex(CEntityIndex index)

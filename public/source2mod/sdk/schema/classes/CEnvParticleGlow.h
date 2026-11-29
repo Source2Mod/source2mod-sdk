@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CEnvParticleGlow>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvParticleGlow* FromIndex(int nIndex)
+    static CEnvParticleGlow* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvParticleGlow>(nIndex);
+        return CBaseEntity::FromIndex<CEnvParticleGlow>(iIndex);
     }
 
     static CEnvParticleGlow* FromIndex(CEntityIndex index)

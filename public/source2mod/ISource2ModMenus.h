@@ -316,11 +316,11 @@ public:
 
     /// Options a page, 1-6 (keys 7, 8, 9 are Back, Next, Exit); default 5.
     int GetItemsPerPage() const { return itemsPerPage_; }
-    void SetItemsPerPage(int nCount) { itemsPerPage_ = nCount < 1 ? 1 : (nCount > 6 ? 6 : nCount); }
+    void SetItemsPerPage(int iCount) { itemsPerPage_ = iCount < 1 ? 1 : (iCount > 6 ? 6 : iCount); }
 
     /// Seconds after which the menu closes (MenuEndReason::Timeout); 0 = never.
     int GetTimeout() const { return timeout_; }
-    void SetTimeout(int nSeconds) { timeout_ = nSeconds > 0 ? nSeconds : 0; }
+    void SetTimeout(int iSeconds) { timeout_ = iSeconds > 0 ? iSeconds : 0; }
 
     /// A title worked out per player (what the default DisplayTitle shows).
     void SetDynamicTitle(std::function<std::string(CCSPlayerController*)> title) { dynamicTitle_ = std::move(title); }
@@ -341,7 +341,7 @@ public:
      * @brief An option was picked (not a submenu, not text). The default runs
      *        its OnSelect. @p index is its index in Options().
      */
-    virtual void OnOptionSelected(CCSPlayerController* pPlayer, ChatMenuOption& option, int nIndex)
+    virtual void OnOptionSelected(CCSPlayerController* pPlayer, ChatMenuOption& option, int iIndex)
     {
         if (option.OnSelect)
             option.OnSelect(pPlayer, option);
@@ -481,9 +481,9 @@ public:
      * @brief Handles key press input.
      *
      * @param pPlayer Player who triggered input
-     * @param nKey Pressed key (1-9)
+     * @param iKey Pressed key (1-9)
      */
-    virtual void OnKeyPress(CCSPlayerController* pPlayer, int nKey) = 0;
+    virtual void OnKeyPress(CCSPlayerController* pPlayer, int iKey) = 0;
 
     /**
      * @brief Resets menu state.
@@ -719,9 +719,9 @@ public:
      * @brief Handles key press input.
      *
      * @param pPlayer Player who pressed key
-     * @param nKey Pressed key (1-9)
+     * @param iKey Pressed key (1-9)
      */
-    virtual void OnKeyPress(CCSPlayerController* pPlayer, int nKey) = 0;
+    virtual void OnKeyPress(CCSPlayerController* pPlayer, int iKey) = 0;
 
     /**
      * @brief Opens a menu instance another library built.

@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CSoundEventMultiPointEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundEventMultiPointEntity* FromIndex(int nIndex)
+    static CSoundEventMultiPointEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventMultiPointEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundEventMultiPointEntity>(iIndex);
     }
 
     static CSoundEventMultiPointEntity* FromIndex(CEntityIndex index)

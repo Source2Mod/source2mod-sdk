@@ -43,7 +43,7 @@
 SOURCE2MOD_GLOBALVARS();
 
 CSmokeGrenadeProjectile* CSmokeGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity,
-                              int nTeam, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+                              int iTeam, CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     // The game takes non-const pointers and reads the velocity twice, once as
     // the linear one and once as the angular one; SwiftlyS2 passes the same
@@ -53,5 +53,5 @@ CSmokeGrenadeProjectile* CSmokeGrenadeProjectile::EmitGrenade(const Vector& vecP
     Vector vecVel = vecVelocity;
 
     return SOURCE2MOD_CALL_FUNCTION(CSmokeGrenadeProjectile*(Vector*, QAngle*, Vector*, Vector*, CBaseEntity*, uint32_t, int), "CSmokeGrenadeProjectile::EmitGrenade", eChain, &vecPos,
-                             &angAng, &vecVel, &vecVel, pOwner, nItemDefIndex, nTeam);
+                             &angAng, &vecVel, &vecVel, pOwner, uItemDefIndex, iTeam);
 }

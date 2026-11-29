@@ -129,9 +129,9 @@ public:
         return CBaseEntity::New<CGenericConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGenericConstraint* FromIndex(int nIndex)
+    static CGenericConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGenericConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CGenericConstraint>(iIndex);
     }
 
     static CGenericConstraint* FromIndex(CEntityIndex index)

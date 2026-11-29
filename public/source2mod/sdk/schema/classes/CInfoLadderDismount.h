@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CInfoLadderDismount>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoLadderDismount* FromIndex(int nIndex)
+    static CInfoLadderDismount* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoLadderDismount>(nIndex);
+        return CBaseEntity::FromIndex<CInfoLadderDismount>(iIndex);
     }
 
     static CInfoLadderDismount* FromIndex(CEntityIndex index)

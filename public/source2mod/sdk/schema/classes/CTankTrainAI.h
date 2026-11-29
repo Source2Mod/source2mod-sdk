@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CTankTrainAI>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTankTrainAI* FromIndex(int nIndex)
+    static CTankTrainAI* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTankTrainAI>(nIndex);
+        return CBaseEntity::FromIndex<CTankTrainAI>(iIndex);
     }
 
     static CTankTrainAI* FromIndex(CEntityIndex index)

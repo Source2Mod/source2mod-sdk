@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CRuleBrushEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRuleBrushEntity* FromIndex(int nIndex)
+    static CRuleBrushEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRuleBrushEntity>(nIndex);
+        return CBaseEntity::FromIndex<CRuleBrushEntity>(iIndex);
     }
 
     static CRuleBrushEntity* FromIndex(CEntityIndex index)

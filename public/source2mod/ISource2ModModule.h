@@ -174,10 +174,10 @@ public:
      * offset moves whenever the class is laid out anew -- prefer GetVirtualTableByBase.
      *
      * @param pszName      Class name (undecorated unless decorated is true).
-     * @param nOffset    Offset of the sub-object in bytes.
+     * @param iOffset    Offset of the sub-object in bytes.
      * @param bDecorated Pass true when name is already a decorated symbol.
      */
-    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByOffset(const char* pszName, std::ptrdiff_t nOffset, bool bDecorated = false) const = 0;
+    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByOffset(const char* pszName, std::ptrdiff_t iOffset, bool bDecorated = false) const = 0;
 
     /**
      * @brief Returns the virtual table of a base class sub-object, located through the RTTI.

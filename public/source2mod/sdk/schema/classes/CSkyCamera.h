@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CSkyCamera>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSkyCamera* FromIndex(int nIndex)
+    static CSkyCamera* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSkyCamera>(nIndex);
+        return CBaseEntity::FromIndex<CSkyCamera>(iIndex);
     }
 
     static CSkyCamera* FromIndex(CEntityIndex index)

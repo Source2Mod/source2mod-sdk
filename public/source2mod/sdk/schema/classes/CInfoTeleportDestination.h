@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoTeleportDestination>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoTeleportDestination* FromIndex(int nIndex)
+    static CInfoTeleportDestination* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoTeleportDestination>(nIndex);
+        return CBaseEntity::FromIndex<CInfoTeleportDestination>(iIndex);
     }
 
     static CInfoTeleportDestination* FromIndex(CEntityIndex index)

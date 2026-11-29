@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CInfoWorldLayer>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoWorldLayer* FromIndex(int nIndex)
+    static CInfoWorldLayer* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoWorldLayer>(nIndex);
+        return CBaseEntity::FromIndex<CInfoWorldLayer>(iIndex);
     }
 
     static CInfoWorldLayer* FromIndex(CEntityIndex index)

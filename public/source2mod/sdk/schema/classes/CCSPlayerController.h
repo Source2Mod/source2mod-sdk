@@ -172,27 +172,27 @@ public:
     /// <summary>Get controller from pawn.</summary>
     static CCSPlayerController* FromPawn(CCSPlayerPawn* pPawn);
     /// <summary>Get controller from slot.</summary>
-    static CCSPlayerController* FromSlot(int nSlot);
+    static CCSPlayerController* FromSlot(int iSlot);
     /// <summary>Get controller from slot.</summary>
     static CCSPlayerController* FromSlot(CPlayerSlot slot);
     /// <summary>Get controller from user id.</summary>
-    static CCSPlayerController* FromUserId(int nUserId);
+    static CCSPlayerController* FromUserId(int iUserId);
     /// <summary>Get controller from user id.</summary>
     static CCSPlayerController* FromUserId(CPlayerUserId userId);
     /// <summary>Get controller from steam id.</summary>
-    static CCSPlayerController* FromSteamId(uint64 nSteamId);
+    static CCSPlayerController* FromSteamId(uint64 uSteamId);
     /// <summary>Get controller from steam id.</summary>
     static CCSPlayerController* FromSteamId(CSteamID steamId);
     /// <summary>Print to center in HTML.</summary>
-    void PrintToCenterHtml(const char* pszMessage, int nDuration = 5, bool bMenu = false);
+    void PrintToCenterHtml(const char* pszMessage, int iDuration = 5, bool bMenu = false);
     /// <summary>Take damage from player</summary>
-    void TakeDamage(CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain = HookChain::Bypass);
+    void TakeDamage(CCSPlayerController* pAttacker, int iDamage, DamageTypes_t eDamageType, HookChain eChain = HookChain::Bypass);
     /// <summary>Respawn player.</summary>
     void Respawn(HookChain eChain = HookChain::Run);
     /// <summary>Switch team without killing.</summary>
-    void SwitchTeam(int nTeam, HookChain eChain = HookChain::Run);
+    void SwitchTeam(int iTeam, HookChain eChain = HookChain::Run);
     /// <summary>Change team like jointeam.</summary>
-    void ChangeTeam(int nTeam, HookChain eChain = HookChain::Run);
+    void ChangeTeam(int iTeam, HookChain eChain = HookChain::Run);
     /// <summary>Get player pawn.</summary>
     CCSPlayerPawn* GetPlayerPawn();
     /// <summary>Get observer pawn.</summary>
@@ -204,15 +204,15 @@ public:
     /// <summary>The player pawn's max health, 0 without a living pawn.</summary>
     int GetMaxHealth();
     /// <summary>Sets the living player pawn's health (and the scoreboard's m_iPawnHealth), raising max health to fit. Values below 1 are ignored: kill with damage instead.</summary>
-    void SetHealth(int nHealth);
+    void SetHealth(int iHealth);
     /// <summary>Adds to the living player pawn's health (negative takes away); a result below 1 is ignored. Max health is left alone.</summary>
-    void AddHealth(int nDelta);
+    void AddHealth(int iDelta);
     /// <summary>Sets the living player pawn's max health; values below 1 are ignored.</summary>
-    void SetMaxHealth(int nMaxHealth);
+    void SetMaxHealth(int iMaxHealth);
     /// <summary>Sets the living player pawn's armor (and m_iPawnArmor); bHelmet also gives a helmet. Negative values are ignored.</summary>
-    void SetArmor(int nArmor, bool bHelmet = false);
+    void SetArmor(int iArmor, bool bHelmet = false);
     /// <summary>Adds to the living player pawn's armor (negative takes away, not below 0).</summary>
-    void AddArmor(int nDelta);
+    void AddArmor(int iDelta);
 
 public:
     static CCSPlayerController* New(const char* pszClassName)
@@ -228,9 +228,9 @@ public:
         return CBaseEntity::New<CCSPlayerController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSPlayerController* FromIndex(int nIndex)
+    static CCSPlayerController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerController>(nIndex);
+        return CBaseEntity::FromIndex<CCSPlayerController>(iIndex);
     }
 
     static CCSPlayerController* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoInstructorHintHostageRescueZone>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoInstructorHintHostageRescueZone* FromIndex(int nIndex)
+    static CInfoInstructorHintHostageRescueZone* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoInstructorHintHostageRescueZone>(nIndex);
+        return CBaseEntity::FromIndex<CInfoInstructorHintHostageRescueZone>(iIndex);
     }
 
     static CInfoInstructorHintHostageRescueZone* FromIndex(CEntityIndex index)

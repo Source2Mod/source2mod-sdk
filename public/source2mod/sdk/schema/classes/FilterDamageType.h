@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<FilterDamageType>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static FilterDamageType* FromIndex(int nIndex)
+    static FilterDamageType* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<FilterDamageType>(nIndex);
+        return CBaseEntity::FromIndex<FilterDamageType>(iIndex);
     }
 
     static FilterDamageType* FromIndex(CEntityIndex index)

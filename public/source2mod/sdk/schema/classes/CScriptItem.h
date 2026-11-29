@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CScriptItem>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CScriptItem* FromIndex(int nIndex)
+    static CScriptItem* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CScriptItem>(nIndex);
+        return CBaseEntity::FromIndex<CScriptItem>(iIndex);
     }
 
     static CScriptItem* FromIndex(CEntityIndex index)

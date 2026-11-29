@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CTankTargetChange>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTankTargetChange* FromIndex(int nIndex)
+    static CTankTargetChange* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTankTargetChange>(nIndex);
+        return CBaseEntity::FromIndex<CTankTargetChange>(iIndex);
     }
 
     static CTankTargetChange* FromIndex(CEntityIndex index)

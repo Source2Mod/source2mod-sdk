@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CLogicCollisionPair>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicCollisionPair* FromIndex(int nIndex)
+    static CLogicCollisionPair* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCollisionPair>(nIndex);
+        return CBaseEntity::FromIndex<CLogicCollisionPair>(iIndex);
     }
 
     static CLogicCollisionPair* FromIndex(CEntityIndex index)

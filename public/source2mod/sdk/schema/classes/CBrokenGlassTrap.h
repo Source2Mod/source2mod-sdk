@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CBrokenGlassTrap>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBrokenGlassTrap* FromIndex(int nIndex)
+    static CBrokenGlassTrap* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBrokenGlassTrap>(nIndex);
+        return CBaseEntity::FromIndex<CBrokenGlassTrap>(iIndex);
     }
 
     static CBrokenGlassTrap* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CHEGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHEGrenade* FromIndex(int nIndex)
+    static CHEGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHEGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CHEGrenade>(iIndex);
     }
 
     static CHEGrenade* FromIndex(CEntityIndex index)

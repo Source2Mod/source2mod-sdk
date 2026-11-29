@@ -108,9 +108,9 @@ public:
         return CBaseEntity::New<CCSCustomHudLayout>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSCustomHudLayout* FromIndex(int nIndex)
+    static CCSCustomHudLayout* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSCustomHudLayout>(nIndex);
+        return CBaseEntity::FromIndex<CCSCustomHudLayout>(iIndex);
     }
 
     static CCSCustomHudLayout* FromIndex(CEntityIndex index)

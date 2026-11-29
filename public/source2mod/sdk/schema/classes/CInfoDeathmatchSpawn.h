@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoDeathmatchSpawn>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoDeathmatchSpawn* FromIndex(int nIndex)
+    static CInfoDeathmatchSpawn* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoDeathmatchSpawn>(nIndex);
+        return CBaseEntity::FromIndex<CInfoDeathmatchSpawn>(iIndex);
     }
 
     static CInfoDeathmatchSpawn* FromIndex(CEntityIndex index)

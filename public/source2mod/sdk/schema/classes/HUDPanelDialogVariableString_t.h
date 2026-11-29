@@ -62,7 +62,7 @@ private:
 
 public:
     /// <summary>Constructs new object with correct vtable pointer.</summary>
-    HUDPanelDialogVariableString_t(uint16 nPanelIdIndex, uint16 nDialogVariableIndex, CUtlString strSValue, bool bIsSet);
+    HUDPanelDialogVariableString_t(uint16 uPanelIdIndex, uint16 uDialogVariableIndex, CUtlString strSValue, bool bIsSet);
 
     /// Identity is the panel/variable pair -- the string is the value being set.
     bool operator==(const HUDPanelDialogVariableString_t& other) const

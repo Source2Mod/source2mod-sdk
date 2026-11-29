@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CItemDefuser>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemDefuser* FromIndex(int nIndex)
+    static CItemDefuser* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemDefuser>(nIndex);
+        return CBaseEntity::FromIndex<CItemDefuser>(iIndex);
     }
 
     static CItemDefuser* FromIndex(CEntityIndex index)

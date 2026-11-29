@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CSpotlightEnd>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSpotlightEnd* FromIndex(int nIndex)
+    static CSpotlightEnd* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSpotlightEnd>(nIndex);
+        return CBaseEntity::FromIndex<CSpotlightEnd>(iIndex);
     }
 
     static CSpotlightEnd* FromIndex(CEntityIndex index)

@@ -121,9 +121,9 @@ public:
         return CBaseEntity::New<CFuncTrackTrain>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncTrackTrain* FromIndex(int nIndex)
+    static CFuncTrackTrain* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrackTrain>(nIndex);
+        return CBaseEntity::FromIndex<CFuncTrackTrain>(iIndex);
     }
 
     static CFuncTrackTrain* FromIndex(CEntityIndex index)

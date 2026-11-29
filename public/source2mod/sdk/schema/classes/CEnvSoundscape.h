@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CEnvSoundscape>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSoundscape* FromIndex(int nIndex)
+    static CEnvSoundscape* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscape>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscape>(iIndex);
     }
 
     static CEnvSoundscape* FromIndex(CEntityIndex index)

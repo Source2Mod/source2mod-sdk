@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CPhysForce>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysForce* FromIndex(int nIndex)
+    static CPhysForce* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysForce>(nIndex);
+        return CBaseEntity::FromIndex<CPhysForce>(iIndex);
     }
 
     static CPhysForce* FromIndex(CEntityIndex index)

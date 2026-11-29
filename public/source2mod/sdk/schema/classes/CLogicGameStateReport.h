@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLogicGameStateReport>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicGameStateReport* FromIndex(int nIndex)
+    static CLogicGameStateReport* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicGameStateReport>(nIndex);
+        return CBaseEntity::FromIndex<CLogicGameStateReport>(iIndex);
     }
 
     static CLogicGameStateReport* FromIndex(CEntityIndex index)

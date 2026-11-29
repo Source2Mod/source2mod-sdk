@@ -33,7 +33,7 @@ class CEntityInstance;
 class CTraceFilterBase : public CTraceFilter
 {
 public:
-	explicit CTraceFilterBase(uint64 nInteractsWith = MASK_ALL, int nCollisionGroup = COLLISION_GROUP_DEFAULT);
+	explicit CTraceFilterBase(uint64 uInteractsWith = MASK_ALL, int iCollisionGroup = COLLISION_GROUP_DEFAULT);
 
 	/*
 	 * The game's pass-entity rule for slot 0 or 1: the entity is ignored, so
@@ -41,7 +41,7 @@ public:
 	 * hierarchy id is the one of the first entity up its move-parent chain
 	 * that has a collision property. Null clears the slot.
 	 */
-	void SetPassEntity(int nSlot, CBaseEntity* pEntity);
+	void SetPassEntity(int iSlot, CBaseEntity* pEntity);
 
 	/*
 	 * Trace as pEntity does (the game's helper for pushes and sweeps): the
@@ -61,7 +61,7 @@ public:
 class CTraceFilterSimple : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterSimple(CBaseEntity* pPassEntity, uint64 nInteractsWith = MASK_ALL, int nCollisionGroup = COLLISION_GROUP_DEFAULT);
+	explicit CTraceFilterSimple(CBaseEntity* pPassEntity, uint64 uInteractsWith = MASK_ALL, int iCollisionGroup = COLLISION_GROUP_DEFAULT);
 	CTraceFilterSimple();
 };
 
@@ -74,7 +74,7 @@ public:
 class CTraceFilterLOS : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterLOS(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2 = nullptr, uint64 nInteractsWith = CONTENTS_BLOCK_LOS);
+	explicit CTraceFilterLOS(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2 = nullptr, uint64 uInteractsWith = CONTENTS_BLOCK_LOS);
 };
 
 /*
@@ -94,7 +94,7 @@ public:
 class CTraceFilterList : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterList(uint64 nInteractsWith = MASK_ALL, int nCollisionGroup = COLLISION_GROUP_CONDITIONALLY_SOLID);
+	explicit CTraceFilterList(uint64 uInteractsWith = MASK_ALL, int iCollisionGroup = COLLISION_GROUP_CONDITIONALLY_SOLID);
 
 	void AddEntityToIgnore(CEntityInstance* pEntity) { m_Ignore.push_back(pEntity); }
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
@@ -114,7 +114,7 @@ class CTraceFilterPlayerMovementCS : public CTraceFilterBase
 public:
 	// nInteractsWith 0: the pawn's collision attribute's (as the game's
 	// movement code passes it).
-	explicit CTraceFilterPlayerMovementCS(CBaseEntity* pPawn, uint64 nInteractsWith = 0, int nCollisionGroup = COLLISION_GROUP_PLAYER_MOVEMENT);
+	explicit CTraceFilterPlayerMovementCS(CBaseEntity* pPawn, uint64 uInteractsWith = 0, int iCollisionGroup = COLLISION_GROUP_PLAYER_MOVEMENT);
 
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
 };
@@ -127,7 +127,7 @@ public:
 class CTraceFilterIgnoreTeammates : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterIgnoreTeammates(CBaseEntity* pPassEntity, uint64 nInteractsWith = MASK_SOLID, int nCollisionGroup = COLLISION_GROUP_DEFAULT);
+	explicit CTraceFilterIgnoreTeammates(CBaseEntity* pPassEntity, uint64 uInteractsWith = MASK_SOLID, int iCollisionGroup = COLLISION_GROUP_DEFAULT);
 
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
 };
@@ -154,7 +154,7 @@ public:
 class CTraceFilterSkipPlayersAndNPCs : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterSkipPlayersAndNPCs(CBaseEntity* pPassEntity = nullptr, uint64 nInteractsWith = MASK_SOLID, int nCollisionGroup = COLLISION_GROUP_DEFAULT);
+	explicit CTraceFilterSkipPlayersAndNPCs(CBaseEntity* pPassEntity = nullptr, uint64 uInteractsWith = MASK_SOLID, int iCollisionGroup = COLLISION_GROUP_DEFAULT);
 
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
 };
@@ -176,7 +176,7 @@ public:
 class CTraceFilterIgnoreGrenades : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterIgnoreGrenades(CBaseEntity* pPassEntity = nullptr, uint64 nInteractsWith = MASK_SOLID, int nCollisionGroup = COLLISION_GROUP_DEFAULT);
+	explicit CTraceFilterIgnoreGrenades(CBaseEntity* pPassEntity = nullptr, uint64 uInteractsWith = MASK_SOLID, int iCollisionGroup = COLLISION_GROUP_DEFAULT);
 
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
 };
@@ -190,7 +190,7 @@ public:
 class CTraceFilterHitEntitiesOnly : public CTraceFilterBase
 {
 public:
-	explicit CTraceFilterHitEntitiesOnly(uint64 nInteractsWith = MASK_SOLID_BRUSHONLY, int nCollisionGroup = COLLISION_GROUP_CONDITIONALLY_SOLID);
+	explicit CTraceFilterHitEntitiesOnly(uint64 uInteractsWith = MASK_SOLID_BRUSHONLY, int iCollisionGroup = COLLISION_GROUP_CONDITIONALLY_SOLID);
 };
 
 /*
@@ -201,7 +201,7 @@ public:
 class CTraceFilterNoPlayersAndFlashbangPassableAnims : public CTraceFilterBase
 {
 public:
-	CTraceFilterNoPlayersAndFlashbangPassableAnims(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 nInteractsWith = MASK_SOLID);
+	CTraceFilterNoPlayersAndFlashbangPassableAnims(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 uInteractsWith = MASK_SOLID);
 
 	bool ShouldHitEntity(CEntityInstance* pEntity) override;
 };

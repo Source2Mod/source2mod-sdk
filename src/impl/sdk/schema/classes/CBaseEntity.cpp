@@ -150,13 +150,13 @@ uint8 CBaseEntity::GetCollisionGroup()
     return m_pCollision->m_collisionAttribute().m_nCollisionGroup();
 }
 
-void CBaseEntity::SetCollisionGroup(uint8 nCollisionGroup)
+void CBaseEntity::SetCollisionGroup(uint8 uCollisionGroup)
 {
     if (!m_pCollision())
         return;
 
-    m_pCollision->m_collisionAttribute().m_nCollisionGroup = nCollisionGroup;
-    m_pCollision->m_CollisionGroup = nCollisionGroup;
+    m_pCollision->m_collisionAttribute().m_nCollisionGroup = uCollisionGroup;
+    m_pCollision->m_CollisionGroup = uCollisionGroup;
     CollisionRulesChanged();
 }
 
@@ -180,13 +180,13 @@ void CBaseEntity::Remove(HookChain eChain)
     SOURCE2MOD_CALL_FUNCTION(void(CEntityInstance*), "UTIL::Remove", eChain, this);
 }
 
-void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t nAttachType, uint8 nAttachmentPoint,
+void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t eAttachType, uint8 uAttachmentPoint,
                                          bool bResetAllParticlesOnEntity, IRecipientFilter* pFilter, HookChain eChain)
 {
     // No attachment name token and the default split-screen slot, as the
     // game's own entity-attached calls pass them.
     SOURCE2MOD_CALL_FUNCTION(void(const char*, int, CBaseEntity*, uint8, uint32, bool, int, IRecipientFilter*, uint8), "DispatchParticleEffect",
-                             eChain, pszParticleName, static_cast<int>(nAttachType), this, nAttachmentPoint, 0u,
+                             eChain, pszParticleName, static_cast<int>(eAttachType), this, uAttachmentPoint, 0u,
                              bResetAllParticlesOnEntity, -1, pFilter, static_cast<uint8>(0));
 }
 
@@ -213,17 +213,17 @@ bool CBaseEntity::IsAlive()
     return m_lifeState() == LIFE_ALIVE;
 }
 
-void CBaseEntity::AddFlags(uint32_t nMask)
+void CBaseEntity::AddFlags(uint32_t uMask)
 {
-    m_fFlags(m_fFlags() | nMask);
+    m_fFlags(m_fFlags() | uMask);
 }
 
-void CBaseEntity::ClearFlags(uint32_t nMask)
+void CBaseEntity::ClearFlags(uint32_t uMask)
 {
-    m_fFlags(m_fFlags() & ~nMask);
+    m_fFlags(m_fFlags() & ~uMask);
 }
 
-bool CBaseEntity::HasFlags(uint32_t nMask)
+bool CBaseEntity::HasFlags(uint32_t uMask)
 {
-    return (m_fFlags() & nMask) == nMask;
+    return (m_fFlags() & uMask) == uMask;
 }

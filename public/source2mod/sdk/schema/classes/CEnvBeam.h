@@ -102,9 +102,9 @@ public:
         return CBaseEntity::New<CEnvBeam>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvBeam* FromIndex(int nIndex)
+    static CEnvBeam* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvBeam>(nIndex);
+        return CBaseEntity::FromIndex<CEnvBeam>(iIndex);
     }
 
     static CEnvBeam* FromIndex(CEntityIndex index)

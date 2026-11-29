@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CMarkupVolumeTagged_NavGame>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMarkupVolumeTagged_NavGame* FromIndex(int nIndex)
+    static CMarkupVolumeTagged_NavGame* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeTagged_NavGame>(nIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeTagged_NavGame>(iIndex);
     }
 
     static CMarkupVolumeTagged_NavGame* FromIndex(CEntityIndex index)

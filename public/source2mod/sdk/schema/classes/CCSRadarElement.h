@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CCSRadarElement>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSRadarElement* FromIndex(int nIndex)
+    static CCSRadarElement* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSRadarElement>(nIndex);
+        return CBaseEntity::FromIndex<CCSRadarElement>(iIndex);
     }
 
     static CCSRadarElement* FromIndex(CEntityIndex index)

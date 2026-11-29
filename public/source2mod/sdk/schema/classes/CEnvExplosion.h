@@ -97,9 +97,9 @@ public:
         return CBaseEntity::New<CEnvExplosion>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvExplosion* FromIndex(int nIndex)
+    static CEnvExplosion* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvExplosion>(nIndex);
+        return CBaseEntity::FromIndex<CEnvExplosion>(iIndex);
     }
 
     static CEnvExplosion* FromIndex(CEntityIndex index)

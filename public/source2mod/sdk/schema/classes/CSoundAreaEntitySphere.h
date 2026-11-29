@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CSoundAreaEntitySphere>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundAreaEntitySphere* FromIndex(int nIndex)
+    static CSoundAreaEntitySphere* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundAreaEntitySphere>(nIndex);
+        return CBaseEntity::FromIndex<CSoundAreaEntitySphere>(iIndex);
     }
 
     static CSoundAreaEntitySphere* FromIndex(CEntityIndex index)

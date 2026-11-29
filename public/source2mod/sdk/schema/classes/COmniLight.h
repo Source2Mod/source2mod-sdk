@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<COmniLight>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static COmniLight* FromIndex(int nIndex)
+    static COmniLight* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<COmniLight>(nIndex);
+        return CBaseEntity::FromIndex<COmniLight>(iIndex);
     }
 
     static COmniLight* FromIndex(CEntityIndex index)

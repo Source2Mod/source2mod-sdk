@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CEnvWind>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvWind* FromIndex(int nIndex)
+    static CEnvWind* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvWind>(nIndex);
+        return CBaseEntity::FromIndex<CEnvWind>(iIndex);
     }
 
     static CEnvWind* FromIndex(CEntityIndex index)

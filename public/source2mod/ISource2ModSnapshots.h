@@ -111,7 +111,7 @@ public:
      *
      * @return false when the entity does not send that field now.
      */
-    virtual bool GetField(CEntityInstance* pEntity, const char* pszName, char* pszValue, size_t nMaxlen) = 0;
+    virtual bool GetField(CEntityInstance* pEntity, const char* pszName, char* pszValue, size_t uMaxlen) = 0;
 
     /**
      * @brief The engine's own dump of the encoded entity, line by line.

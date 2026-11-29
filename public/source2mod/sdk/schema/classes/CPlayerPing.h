@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CPlayerPing>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPlayerPing* FromIndex(int nIndex)
+    static CPlayerPing* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerPing>(nIndex);
+        return CBaseEntity::FromIndex<CPlayerPing>(iIndex);
     }
 
     static CPlayerPing* FromIndex(CEntityIndex index)

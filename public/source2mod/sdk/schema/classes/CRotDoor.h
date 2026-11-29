@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CRotDoor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRotDoor* FromIndex(int nIndex)
+    static CRotDoor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRotDoor>(nIndex);
+        return CBaseEntity::FromIndex<CRotDoor>(iIndex);
     }
 
     static CRotDoor* FromIndex(CEntityIndex index)

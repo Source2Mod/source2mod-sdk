@@ -122,9 +122,9 @@ public:
         return CBaseEntity::New<CPhysicsProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsProp* FromIndex(int nIndex)
+    static CPhysicsProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsProp>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsProp>(iIndex);
     }
 
     static CPhysicsProp* FromIndex(CEntityIndex index)

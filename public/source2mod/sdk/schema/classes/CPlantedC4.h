@@ -110,9 +110,9 @@ public:
         return CBaseEntity::New<CPlantedC4>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPlantedC4* FromIndex(int nIndex)
+    static CPlantedC4* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPlantedC4>(nIndex);
+        return CBaseEntity::FromIndex<CPlantedC4>(iIndex);
     }
 
     static CPlantedC4* FromIndex(CEntityIndex index)

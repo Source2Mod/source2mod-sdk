@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFireCrackerBlast>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFireCrackerBlast* FromIndex(int nIndex)
+    static CFireCrackerBlast* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFireCrackerBlast>(nIndex);
+        return CBaseEntity::FromIndex<CFireCrackerBlast>(iIndex);
     }
 
     static CFireCrackerBlast* FromIndex(CEntityIndex index)

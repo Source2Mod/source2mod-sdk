@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncWallToggle>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncWallToggle* FromIndex(int nIndex)
+    static CFuncWallToggle* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWallToggle>(nIndex);
+        return CBaseEntity::FromIndex<CFuncWallToggle>(iIndex);
     }
 
     static CFuncWallToggle* FromIndex(CEntityIndex index)

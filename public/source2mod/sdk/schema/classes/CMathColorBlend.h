@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CMathColorBlend>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMathColorBlend* FromIndex(int nIndex)
+    static CMathColorBlend* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMathColorBlend>(nIndex);
+        return CBaseEntity::FromIndex<CMathColorBlend>(iIndex);
     }
 
     static CMathColorBlend* FromIndex(CEntityIndex index)

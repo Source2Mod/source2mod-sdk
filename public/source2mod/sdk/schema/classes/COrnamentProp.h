@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<COrnamentProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static COrnamentProp* FromIndex(int nIndex)
+    static COrnamentProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<COrnamentProp>(nIndex);
+        return CBaseEntity::FromIndex<COrnamentProp>(iIndex);
     }
 
     static COrnamentProp* FromIndex(CEntityIndex index)

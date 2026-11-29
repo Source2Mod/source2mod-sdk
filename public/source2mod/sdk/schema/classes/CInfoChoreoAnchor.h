@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CInfoChoreoAnchor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoChoreoAnchor* FromIndex(int nIndex)
+    static CInfoChoreoAnchor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoChoreoAnchor>(nIndex);
+        return CBaseEntity::FromIndex<CInfoChoreoAnchor>(iIndex);
     }
 
     static CInfoChoreoAnchor* FromIndex(CEntityIndex index)

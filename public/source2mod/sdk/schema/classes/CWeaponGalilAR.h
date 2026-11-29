@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponGalilAR>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponGalilAR* FromIndex(int nIndex)
+    static CWeaponGalilAR* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponGalilAR>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponGalilAR>(iIndex);
     }
 
     static CWeaponGalilAR* FromIndex(CEntityIndex index)

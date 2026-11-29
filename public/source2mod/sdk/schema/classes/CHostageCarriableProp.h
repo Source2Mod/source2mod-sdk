@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CHostageCarriableProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHostageCarriableProp* FromIndex(int nIndex)
+    static CHostageCarriableProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHostageCarriableProp>(nIndex);
+        return CBaseEntity::FromIndex<CHostageCarriableProp>(iIndex);
     }
 
     static CHostageCarriableProp* FromIndex(CEntityIndex index)

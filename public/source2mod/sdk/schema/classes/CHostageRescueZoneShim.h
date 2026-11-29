@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CHostageRescueZoneShim>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHostageRescueZoneShim* FromIndex(int nIndex)
+    static CHostageRescueZoneShim* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHostageRescueZoneShim>(nIndex);
+        return CBaseEntity::FromIndex<CHostageRescueZoneShim>(iIndex);
     }
 
     static CHostageRescueZoneShim* FromIndex(CEntityIndex index)

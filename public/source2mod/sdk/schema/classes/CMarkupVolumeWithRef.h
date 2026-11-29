@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CMarkupVolumeWithRef>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMarkupVolumeWithRef* FromIndex(int nIndex)
+    static CMarkupVolumeWithRef* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeWithRef>(nIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeWithRef>(iIndex);
     }
 
     static CMarkupVolumeWithRef* FromIndex(CEntityIndex index)

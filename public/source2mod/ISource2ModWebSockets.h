@@ -118,18 +118,18 @@ public:
 
     /// A whole message. @p data is valid only for this call; a text message is
     /// also null-terminated.
-    virtual void OnWebSocketMessage(ISource2ModWebSocket* pSocket, const char* pszData, size_t nLength, bool bBinary) {}
+    virtual void OnWebSocketMessage(ISource2ModWebSocket* pSocket, const char* pszData, size_t uLength, bool bBinary) {}
 
     /**
     * @brief The connection is gone.
     *
-    * @param nCode The close code either side sent, 1006 when the connection
+    * @param iCode The close code either side sent, 1006 when the connection
     *        was lost without one.
     * @note Unless it was closed from here or m_bAutoReconnect is off, the
     *       socket is Connecting again after this, and OnWebSocketOpen follows
     *       once it is back.
     */
-    virtual void OnWebSocketClose(ISource2ModWebSocket* pSocket, int nCode, const char* pszReason) {}
+    virtual void OnWebSocketClose(ISource2ModWebSocket* pSocket, int iCode, const char* pszReason) {}
 
     /// Why connecting or the connection failed, for logging.
     virtual void OnWebSocketError(ISource2ModWebSocket* pSocket, const char* pszError) {}
@@ -143,11 +143,11 @@ public:
     virtual bool Send(const char* pszText) = 0;
 
     /// Sends a binary message; otherwise like Send().
-    virtual bool SendBinary(const void* pData, size_t nLength) = 0;
+    virtual bool SendBinary(const void* pData, size_t uLength) = 0;
 
     /// Closes the connection with @p code; it is not opened again.
     /// OnWebSocketClose follows once the server answered.
-    virtual void Close(int nCode = 1000, const char* pszReason = "") = 0;
+    virtual void Close(int iCode = 1000, const char* pszReason = "") = 0;
 
     virtual ESource2ModWebSocketState GetState() const = 0;
 

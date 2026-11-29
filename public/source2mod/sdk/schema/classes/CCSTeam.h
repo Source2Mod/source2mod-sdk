@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CCSTeam>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSTeam* FromIndex(int nIndex)
+    static CCSTeam* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSTeam>(nIndex);
+        return CBaseEntity::FromIndex<CCSTeam>(iIndex);
     }
 
     static CCSTeam* FromIndex(CEntityIndex index)

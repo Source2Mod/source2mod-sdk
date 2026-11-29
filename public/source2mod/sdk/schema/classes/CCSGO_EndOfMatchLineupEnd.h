@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSGO_EndOfMatchLineupEnd>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_EndOfMatchLineupEnd* FromIndex(int nIndex)
+    static CCSGO_EndOfMatchLineupEnd* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_EndOfMatchLineupEnd>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_EndOfMatchLineupEnd>(iIndex);
     }
 
     static CCSGO_EndOfMatchLineupEnd* FromIndex(CEntityIndex index)

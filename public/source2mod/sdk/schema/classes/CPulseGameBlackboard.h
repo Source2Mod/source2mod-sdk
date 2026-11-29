@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CPulseGameBlackboard>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPulseGameBlackboard* FromIndex(int nIndex)
+    static CPulseGameBlackboard* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPulseGameBlackboard>(nIndex);
+        return CBaseEntity::FromIndex<CPulseGameBlackboard>(iIndex);
     }
 
     static CPulseGameBlackboard* FromIndex(CEntityIndex index)

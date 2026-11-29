@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CSoundStackSave>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundStackSave* FromIndex(int nIndex)
+    static CSoundStackSave* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundStackSave>(nIndex);
+        return CBaseEntity::FromIndex<CSoundStackSave>(iIndex);
     }
 
     static CSoundStackSave* FromIndex(CEntityIndex index)

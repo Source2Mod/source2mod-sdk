@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CAI_ChangeHintGroup>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CAI_ChangeHintGroup* FromIndex(int nIndex)
+    static CAI_ChangeHintGroup* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CAI_ChangeHintGroup>(nIndex);
+        return CBaseEntity::FromIndex<CAI_ChangeHintGroup>(iIndex);
     }
 
     static CAI_ChangeHintGroup* FromIndex(CEntityIndex index)

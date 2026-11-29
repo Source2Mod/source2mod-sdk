@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CEnvTilt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvTilt* FromIndex(int nIndex)
+    static CEnvTilt* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvTilt>(nIndex);
+        return CBaseEntity::FromIndex<CEnvTilt>(iIndex);
     }
 
     static CEnvTilt* FromIndex(CEntityIndex index)

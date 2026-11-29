@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CEnvHudHint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvHudHint* FromIndex(int nIndex)
+    static CEnvHudHint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvHudHint>(nIndex);
+        return CBaseEntity::FromIndex<CEnvHudHint>(iIndex);
     }
 
     static CEnvHudHint* FromIndex(CEntityIndex index)

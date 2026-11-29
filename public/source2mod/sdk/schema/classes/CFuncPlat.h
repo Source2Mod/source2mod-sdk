@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CFuncPlat>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncPlat* FromIndex(int nIndex)
+    static CFuncPlat* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncPlat>(nIndex);
+        return CBaseEntity::FromIndex<CFuncPlat>(iIndex);
     }
 
     static CFuncPlat* FromIndex(CEntityIndex index)

@@ -166,7 +166,7 @@ Memory utilities
 *
 * @param pPatchAddress Destination address
 * @param pPatch Pointer to data
-* @param nPatchSize Size in bytes
+* @param iPatchSize Size in bytes
 *
 * @warning This modifies process memory directly.
 * Use with caution.
@@ -175,7 +175,7 @@ Memory utilities
 * * Patching instructions
 * * Hooking functions
     */
-void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int nPatchSize);
+void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int iPatchSize);
 
 #endif //_INCLUDE_ISOURCE2MOD_UTILS_PLAT_H
 

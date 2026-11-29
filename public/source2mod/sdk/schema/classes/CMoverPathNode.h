@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CMoverPathNode>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMoverPathNode* FromIndex(int nIndex)
+    static CMoverPathNode* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMoverPathNode>(nIndex);
+        return CBaseEntity::FromIndex<CMoverPathNode>(iIndex);
     }
 
     static CMoverPathNode* FromIndex(CEntityIndex index)

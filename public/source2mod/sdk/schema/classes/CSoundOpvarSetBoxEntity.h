@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CSoundOpvarSetBoxEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundOpvarSetBoxEntity* FromIndex(int nIndex)
+    static CSoundOpvarSetBoxEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetBoxEntity>(nIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetBoxEntity>(iIndex);
     }
 
     static CSoundOpvarSetBoxEntity* FromIndex(CEntityIndex index)

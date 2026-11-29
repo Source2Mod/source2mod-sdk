@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLogicNPCCounterOBB>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicNPCCounterOBB* FromIndex(int nIndex)
+    static CLogicNPCCounterOBB* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNPCCounterOBB>(nIndex);
+        return CBaseEntity::FromIndex<CLogicNPCCounterOBB>(iIndex);
     }
 
     static CLogicNPCCounterOBB* FromIndex(CEntityIndex index)

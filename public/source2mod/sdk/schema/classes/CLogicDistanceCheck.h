@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CLogicDistanceCheck>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicDistanceCheck* FromIndex(int nIndex)
+    static CLogicDistanceCheck* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicDistanceCheck>(nIndex);
+        return CBaseEntity::FromIndex<CLogicDistanceCheck>(iIndex);
     }
 
     static CLogicDistanceCheck* FromIndex(CEntityIndex index)

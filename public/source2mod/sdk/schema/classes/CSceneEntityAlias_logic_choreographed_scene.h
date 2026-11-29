@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CSceneEntityAlias_logic_choreographed_scene>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSceneEntityAlias_logic_choreographed_scene* FromIndex(int nIndex)
+    static CSceneEntityAlias_logic_choreographed_scene* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSceneEntityAlias_logic_choreographed_scene>(nIndex);
+        return CBaseEntity::FromIndex<CSceneEntityAlias_logic_choreographed_scene>(iIndex);
     }
 
     static CSceneEntityAlias_logic_choreographed_scene* FromIndex(CEntityIndex index)

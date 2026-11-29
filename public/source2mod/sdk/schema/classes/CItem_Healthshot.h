@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CItem_Healthshot>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItem_Healthshot* FromIndex(int nIndex)
+    static CItem_Healthshot* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItem_Healthshot>(nIndex);
+        return CBaseEntity::FromIndex<CItem_Healthshot>(iIndex);
     }
 
     static CItem_Healthshot* FromIndex(CEntityIndex index)

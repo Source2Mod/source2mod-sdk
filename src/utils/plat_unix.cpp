@@ -94,7 +94,7 @@ static int parse_prot(const char* s)
 	return prot;
 }
 
-static int get_prot(void* pAddr, size_t nSize)
+static int get_prot(void* pAddr, size_t uSize)
 {
 	FILE* f = fopen("/proc/self/maps", "r");
 
@@ -131,7 +131,7 @@ static int get_prot(void* pAddr, size_t nSize)
 		uintptr_t nStart = (uintptr_t)strtoul(start, nullptr, 16);
 		uintptr_t nEnd = (uintptr_t)strtoul(end, nullptr, 16);
 
-		if (nStart < nAddr && nEnd > (nAddr + nSize))
+		if (nStart < nAddr && nEnd > (nAddr + uSize))
 		{
 			fclose(f);
 			return parse_prot(prot);
@@ -142,19 +142,19 @@ static int get_prot(void* pAddr, size_t nSize)
 	return 0;
 }
 
-void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int nPatchSize)
+void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int iPatchSize)
 {
-	int old_prot = get_prot(pPatchAddress, nPatchSize);
+	int old_prot = get_prot(pPatchAddress, iPatchSize);
 
 	uintptr_t page_size = sysconf(_SC_PAGESIZE);
 	uint8_t* align_addr = (uint8_t*)((uintptr_t)pPatchAddress & ~(page_size - 1));
 
-	uint8_t* end = (uint8_t*)pPatchAddress + nPatchSize;
+	uint8_t* end = (uint8_t*)pPatchAddress + iPatchSize;
 	uintptr_t align_size = end - align_addr;
 
 	int result = mprotect(align_addr, align_size, PROT_READ | PROT_WRITE);
 
-	memcpy(pPatchAddress, pPatch, nPatchSize);
+	memcpy(pPatchAddress, pPatch, iPatchSize);
 
 	result = mprotect(align_addr, align_size, old_prot);
 }

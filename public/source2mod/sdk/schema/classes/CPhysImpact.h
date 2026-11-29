@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CPhysImpact>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysImpact* FromIndex(int nIndex)
+    static CPhysImpact* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysImpact>(nIndex);
+        return CBaseEntity::FromIndex<CPhysImpact>(iIndex);
     }
 
     static CPhysImpact* FromIndex(CEntityIndex index)

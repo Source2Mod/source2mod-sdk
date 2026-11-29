@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CRevertSaved>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRevertSaved* FromIndex(int nIndex)
+    static CRevertSaved* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRevertSaved>(nIndex);
+        return CBaseEntity::FromIndex<CRevertSaved>(iIndex);
     }
 
     static CRevertSaved* FromIndex(CEntityIndex index)

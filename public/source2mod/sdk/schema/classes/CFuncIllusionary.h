@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncIllusionary>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncIllusionary* FromIndex(int nIndex)
+    static CFuncIllusionary* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncIllusionary>(nIndex);
+        return CBaseEntity::FromIndex<CFuncIllusionary>(iIndex);
     }
 
     static CFuncIllusionary* FromIndex(CEntityIndex index)

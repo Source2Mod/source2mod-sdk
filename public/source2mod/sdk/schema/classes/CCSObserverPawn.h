@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSObserverPawn>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSObserverPawn* FromIndex(int nIndex)
+    static CCSObserverPawn* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSObserverPawn>(nIndex);
+        return CBaseEntity::FromIndex<CCSObserverPawn>(iIndex);
     }
 
     static CCSObserverPawn* FromIndex(CEntityIndex index)

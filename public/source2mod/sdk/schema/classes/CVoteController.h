@@ -94,9 +94,9 @@ public:
         return CBaseEntity::New<CVoteController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CVoteController* FromIndex(int nIndex)
+    static CVoteController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CVoteController>(nIndex);
+        return CBaseEntity::FromIndex<CVoteController>(iIndex);
     }
 
     static CVoteController* FromIndex(CEntityIndex index)

@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CTriggerPush>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerPush* FromIndex(int nIndex)
+    static CTriggerPush* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerPush>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerPush>(iIndex);
     }
 
     static CTriggerPush* FromIndex(CEntityIndex index)

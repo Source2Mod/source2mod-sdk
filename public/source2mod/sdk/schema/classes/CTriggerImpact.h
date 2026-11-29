@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CTriggerImpact>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerImpact* FromIndex(int nIndex)
+    static CTriggerImpact* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerImpact>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerImpact>(iIndex);
     }
 
     static CTriggerImpact* FromIndex(CEntityIndex index)

@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CPointGamestatsCounter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointGamestatsCounter* FromIndex(int nIndex)
+    static CPointGamestatsCounter* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointGamestatsCounter>(nIndex);
+        return CBaseEntity::FromIndex<CPointGamestatsCounter>(iIndex);
     }
 
     static CPointGamestatsCounter* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSGO_RushIntroCharacterPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_RushIntroCharacterPosition* FromIndex(int nIndex)
+    static CCSGO_RushIntroCharacterPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_RushIntroCharacterPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_RushIntroCharacterPosition>(iIndex);
     }
 
     static CCSGO_RushIntroCharacterPosition* FromIndex(CEntityIndex index)

@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CLogicNavigation>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicNavigation* FromIndex(int nIndex)
+    static CLogicNavigation* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNavigation>(nIndex);
+        return CBaseEntity::FromIndex<CLogicNavigation>(iIndex);
     }
 
     static CLogicNavigation* FromIndex(CEntityIndex index)

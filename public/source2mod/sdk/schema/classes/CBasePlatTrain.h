@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CBasePlatTrain>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBasePlatTrain* FromIndex(int nIndex)
+    static CBasePlatTrain* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlatTrain>(nIndex);
+        return CBaseEntity::FromIndex<CBasePlatTrain>(iIndex);
     }
 
     static CBasePlatTrain* FromIndex(CEntityIndex index)

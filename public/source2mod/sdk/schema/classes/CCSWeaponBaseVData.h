@@ -155,7 +155,7 @@ public:
 
 public:
     /// <summary>Looks weapon VData up by its key, e.g. "weapon_ak47". A weapon type other than -1 also requires the data to be of that type. Null when not found.</summary>
-    static CCSWeaponBaseVData* FromKey(const char* pszKey, int nWeaponType = -1);
+    static CCSWeaponBaseVData* FromKey(const char* pszKey, int iWeaponType = -1);
 };
 
 #endif // _INCLUDE_CCSWEAPONBASEVDATA_H

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponMP9>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponMP9* FromIndex(int nIndex)
+    static CWeaponMP9* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponMP9>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponMP9>(iIndex);
     }
 
     static CWeaponMP9* FromIndex(CEntityIndex index)

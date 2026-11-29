@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CCSMinimapBoundary>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSMinimapBoundary* FromIndex(int nIndex)
+    static CCSMinimapBoundary* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSMinimapBoundary>(nIndex);
+        return CBaseEntity::FromIndex<CCSMinimapBoundary>(iIndex);
     }
 
     static CCSMinimapBoundary* FromIndex(CEntityIndex index)

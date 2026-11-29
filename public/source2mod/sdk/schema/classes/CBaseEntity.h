@@ -207,9 +207,9 @@ public:
     }
     /// <summary>Get entity by index.</summary>
     template<typename T>
-    static T* FromIndex(int nIndex)
+    static T* FromIndex(int iIndex)
     {    
-        return reinterpret_cast<T*>(GetEntitySystem()->GetEntityInstance(CEntityIndex(nIndex)));
+        return reinterpret_cast<T*>(GetEntitySystem()->GetEntityInstance(CEntityIndex(iIndex)));
     }
     /// <summary>Get entity by entity index.</summary>
     template<typename T>
@@ -250,7 +250,7 @@ public:
     /// <summary>Get collision group.</summary>
     uint8 GetCollisionGroup();
     /// <summary>Set collision group.</summary>
-    void SetCollisionGroup(uint8 nCollisionGroup);
+    void SetCollisionGroup(uint8 uCollisionGroup);
     /// <summary>Notify collision rules changed.</summary>
     void CollisionRulesChanged();
     /// <summary>Get entity index.</summary>
@@ -268,7 +268,7 @@ public:
     /// <summary>Removes the entity (UTIL_Remove).</summary>
     void Remove(HookChain eChain = HookChain::Run);
     /// <summary>Dispatches a particle effect on this entity. A null filter sends it to everyone.</summary>
-    void DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t nAttachType = ParticleAttachment_t::PATTACH_ABSORIGIN_FOLLOW, uint8 nAttachmentPoint = 0, bool bResetAllParticlesOnEntity = false, IRecipientFilter* pFilter = nullptr, HookChain eChain = HookChain::Run);
+    void DispatchParticleEffect(const char* pszParticleName, ParticleAttachment_t eAttachType = ParticleAttachment_t::PATTACH_ABSORIGIN_FOLLOW, uint8 uAttachmentPoint = 0, bool bResetAllParticlesOnEntity = false, IRecipientFilter* pFilter = nullptr, HookChain eChain = HookChain::Run);
     /// <summary>This entity as a player controller (designer name cs_player_controller), null when it is something else.</summary>
     CCSPlayerController* IsPlayerController();
     /// <summary>This entity as a player pawn (designer name player), null when it is something else.</summary>
@@ -278,11 +278,11 @@ public:
     /// <summary>Whether m_lifeState is LIFE_ALIVE.</summary>
     bool IsAlive();
     /// <summary>Sets these bits in m_fFlags (Flags_t), networked.</summary>
-    void AddFlags(uint32_t nMask);
+    void AddFlags(uint32_t uMask);
     /// <summary>Clears these bits in m_fFlags (Flags_t), networked.</summary>
-    void ClearFlags(uint32_t nMask);
+    void ClearFlags(uint32_t uMask);
     /// <summary>Whether every bit of the mask is set in m_fFlags.</summary>
-    bool HasFlags(uint32_t nMask);
+    bool HasFlags(uint32_t uMask);
 };
 
 #endif // _INCLUDE_CBASEENTITY_H

@@ -47,13 +47,13 @@
 // A player mask as Source2Mod's APIs take it (bit n = player slot n, 64
 // slots) as the engine's CPlayerBitVec, e.g. for s2sdk's
 // CRecipientFilter::AddPlayersFromBitMask().
-inline CPlayerBitVec PlayerBitVecFromMask(uint64_t nMask)
+inline CPlayerBitVec PlayerBitVecFromMask(uint64_t uMask)
 {
     CPlayerBitVec bits;
     bits.ClearAll();
-    bits.SetDWord(0, static_cast<uint32>(nMask));
+    bits.SetDWord(0, static_cast<uint32>(uMask));
     if (bits.GetNumDWords() > 1)
-        bits.SetDWord(1, static_cast<uint32>(nMask >> 32));
+        bits.SetDWord(1, static_cast<uint32>(uMask >> 32));
     return bits;
 }
 

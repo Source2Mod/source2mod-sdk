@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CPhysicsSpring>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsSpring* FromIndex(int nIndex)
+    static CPhysicsSpring* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsSpring>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsSpring>(iIndex);
     }
 
     static CPhysicsSpring* FromIndex(CEntityIndex index)

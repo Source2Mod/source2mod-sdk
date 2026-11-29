@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSGO_WingmanIntroCharacterPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_WingmanIntroCharacterPosition* FromIndex(int nIndex)
+    static CCSGO_WingmanIntroCharacterPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_WingmanIntroCharacterPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_WingmanIntroCharacterPosition>(iIndex);
     }
 
     static CCSGO_WingmanIntroCharacterPosition* FromIndex(CEntityIndex index)

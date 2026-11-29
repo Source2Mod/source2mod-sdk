@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CEnvSpark>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvSpark* FromIndex(int nIndex)
+    static CEnvSpark* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSpark>(nIndex);
+        return CBaseEntity::FromIndex<CEnvSpark>(iIndex);
     }
 
     static CEnvSpark* FromIndex(CEntityIndex index)

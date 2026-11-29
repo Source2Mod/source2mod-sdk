@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CTriggerSave>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerSave* FromIndex(int nIndex)
+    static CTriggerSave* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSave>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerSave>(iIndex);
     }
 
     static CTriggerSave* FromIndex(CEntityIndex index)

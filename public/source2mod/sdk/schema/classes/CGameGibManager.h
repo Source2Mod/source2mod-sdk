@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CGameGibManager>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGameGibManager* FromIndex(int nIndex)
+    static CGameGibManager* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGameGibManager>(nIndex);
+        return CBaseEntity::FromIndex<CGameGibManager>(iIndex);
     }
 
     static CGameGibManager* FromIndex(CEntityIndex index)

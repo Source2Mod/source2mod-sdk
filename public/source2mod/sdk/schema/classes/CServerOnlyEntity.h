@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CServerOnlyEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CServerOnlyEntity* FromIndex(int nIndex)
+    static CServerOnlyEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CServerOnlyEntity>(nIndex);
+        return CBaseEntity::FromIndex<CServerOnlyEntity>(iIndex);
     }
 
     static CServerOnlyEntity* FromIndex(CEntityIndex index)

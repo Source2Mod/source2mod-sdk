@@ -274,17 +274,17 @@ public:
     void* This() const { return GetArg<void*>(0); }
 
     template <typename T>
-    T GetArg(int nIndex) const
+    T GetArg(int iIndex) const
     {
         T v{};
-        ReadArg(nIndex, &v, sizeof(T));
+        ReadArg(iIndex, &v, sizeof(T));
         return v;
     }
 
     template <typename T>
-    void SetArg(int nIndex, T value)
+    void SetArg(int iIndex, T value)
     {
-        WriteArg(nIndex, &value, sizeof(T));
+        WriteArg(iIndex, &value, sizeof(T));
     }
 
     template <typename T>
@@ -319,11 +319,11 @@ public:
 
 protected:
     virtual ~FunctionContext() = default;
-    virtual void ReadArg(int nIndex, void* pOut, size_t nSize) const = 0;
-    virtual void WriteArg(int nIndex, const void* pIn, size_t nSize) = 0;
-    virtual void ReadReturn(void* pOut, size_t nSize) const = 0;
-    virtual void WriteReturn(const void* pIn, size_t nSize) = 0;
-    virtual void CallOriginalRaw(void* pOut, size_t nSize) = 0;
+    virtual void ReadArg(int iIndex, void* pOut, size_t uSize) const = 0;
+    virtual void WriteArg(int iIndex, const void* pIn, size_t uSize) = 0;
+    virtual void ReadReturn(void* pOut, size_t uSize) const = 0;
+    virtual void WriteReturn(const void* pIn, size_t uSize) = 0;
+    virtual void CallOriginalRaw(void* pOut, size_t uSize) = 0;
 
     ISource2ModFunction* function_ = nullptr;
 };
@@ -481,7 +481,7 @@ public:
     }
 
     /// Drops one hook. @return false when there is no such hook.
-    virtual bool Unhook(Source2ModHookId nId) = 0;
+    virtual bool Unhook(Source2ModHookId iId) = 0;
 
     /// Whether the point resolves on the running game (its gamedata matched).
     virtual bool IsAvailable(HookPointId ePoint) = 0;

@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CLogicAuto>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicAuto* FromIndex(int nIndex)
+    static CLogicAuto* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAuto>(nIndex);
+        return CBaseEntity::FromIndex<CLogicAuto>(iIndex);
     }
 
     static CLogicAuto* FromIndex(CEntityIndex index)

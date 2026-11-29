@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLogicScript>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicScript* FromIndex(int nIndex)
+    static CLogicScript* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicScript>(nIndex);
+        return CBaseEntity::FromIndex<CLogicScript>(iIndex);
     }
 
     static CLogicScript* FromIndex(CEntityIndex index)

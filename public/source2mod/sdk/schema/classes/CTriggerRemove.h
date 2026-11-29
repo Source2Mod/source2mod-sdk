@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CTriggerRemove>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerRemove* FromIndex(int nIndex)
+    static CTriggerRemove* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerRemove>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerRemove>(iIndex);
     }
 
     static CTriggerRemove* FromIndex(CEntityIndex index)

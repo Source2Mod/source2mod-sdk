@@ -215,9 +215,9 @@ public:
 Network state helpers
 ========================= */
 
-void EntityNetworkStateChanged(uintptr_t nEntity, uint nOffset);
-void ChainNetworkStateChanged(uintptr_t nNetworkVarChainer, uint nOffset);
-void NetworkVarStateChanged(uintptr_t nNetworkVar, uint32_t nOffset, uint32 nNetworkStateChangedOffset);
+void EntityNetworkStateChanged(uintptr_t uEntity, uint uOffset);
+void ChainNetworkStateChanged(uintptr_t uNetworkVarChainer, uint uOffset);
+void NetworkVarStateChanged(uintptr_t uNetworkVar, uint32_t uOffset, uint32 uNetworkStateChangedOffset);
 
 namespace schema
 {
@@ -249,11 +249,11 @@ namespace schema
     inline constexpr ClassNsc CLASS_NSC_VIRTUAL = 1u << 17;
     inline constexpr ClassNsc CLASS_NSC_KNOWN = 1u << 18;
 
-    ClassNsc GetClassNsc(const char* pszClassName, uint32_t nClassNameHash);
+    ClassNsc GetClassNsc(const char* pszClassName, uint32_t uClassNameHash);
 
     /// Through the StateChanged slot of the NetworkVar wrapper `object` is
     /// embedded in; false when its vtable has no such slot.
-    bool NetworkVarStateChanged(uintptr_t object, uint32_t nOffset);
+    bool NetworkVarStateChanged(uintptr_t uObject, uint32_t uOffset);
 
     /// The object a field accessor handed out last on this thread, and where it
     /// sits: `pawn->m_vecViewOffset()` records the pawn, so the following
@@ -274,39 +274,39 @@ namespace schema
     template <typename T>
     struct is_schema_class<T, std::void_t<decltype(&T::SchemaCreate)>> : std::true_type {};
 
-    inline void RecordInlineOwner(uintptr_t nObject, uintptr_t nOwner, ClassNsc nOwnerNsc, uint32_t nOffset)
+    inline void RecordInlineOwner(uintptr_t uObject, uintptr_t uOwner, ClassNsc uOwnerNsc, uint32_t uOffset)
     {
-        t_inlineOwner = { nObject, nOwner, nOwnerNsc, nOffset };
+        t_inlineOwner = { uObject, uOwner, uOwnerNsc, uOffset };
     }
 
     /// The class's ClassNsc, asked again until the schema has the class.
-    inline ClassNsc CachedClassNsc(ClassNsc& nCache, const char* pszClassName, uint32_t nClassNameHash)
+    inline ClassNsc CachedClassNsc(ClassNsc& uCache, const char* pszClassName, uint32_t uClassNameHash)
     {
-        if (!(nCache & CLASS_NSC_KNOWN))
-            nCache = GetClassNsc(pszClassName, nClassNameHash);
-        return nCache;
+        if (!(uCache & CLASS_NSC_KNOWN))
+            uCache = GetClassNsc(pszClassName, uClassNameHash);
+        return uCache;
     }
 
     /// The change of the field at `offset` in `object`, of a class whose way to
     /// the network is `nsc`.
-    inline void FieldStateChanged(uintptr_t nObject, ClassNsc nNsc, uint32_t nOffset)
+    inline void FieldStateChanged(uintptr_t uObject, ClassNsc uNsc, uint32_t uOffset)
     {
-        if (const int16_t chain = static_cast<int16_t>(nNsc & 0xFFFF))
+        if (const int16_t chain = static_cast<int16_t>(uNsc & 0xFFFF))
         {
-            ChainNetworkStateChanged(nObject + chain, nOffset);
+            ChainNetworkStateChanged(uObject + chain, uOffset);
             return;
         }
-        if (nNsc & CLASS_NSC_ENTITY)
+        if (uNsc & CLASS_NSC_ENTITY)
         {
-            EntityNetworkStateChanged(nObject, nOffset);
+            EntityNetworkStateChanged(uObject, uOffset);
             return;
         }
-        if ((nNsc & CLASS_NSC_VIRTUAL) && NetworkVarStateChanged(nObject, nOffset))
+        if ((uNsc & CLASS_NSC_VIRTUAL) && NetworkVarStateChanged(uObject, uOffset))
             return;
 
         // A plain struct (or one in no wrapper): the owner's whole field.
         const InlineOwner o = t_inlineOwner;
-        if (o.object != nObject || !o.owner || o.owner == nObject)
+        if (o.object != uObject || !o.owner || o.owner == uObject)
             return;
         if (const int16_t chain = static_cast<int16_t>(o.ownerNsc & 0xFFFF))
             ChainNetworkStateChanged(o.owner + chain, o.offset);
@@ -326,7 +326,7 @@ namespace schema
     /**
     * @brief Finds chain offset for a class.
     */
-    int16_t FindChainOffset(const char* pszClassName, uint32_t nClassNameHash);
+    int16_t FindChainOffset(const char* pszClassName, uint32_t uClassNameHash);
 
     int16_t FindChainOffset(const char* pszClassName);
 
@@ -338,14 +338,14 @@ namespace schema
     /// Whether setting this field is refused now; says so on the console.
     bool GuidelinesBlockWrite(const char* pszClassName, const char* pszMemberName);
 
-    SchemaKey GetOffset(const char* pszClassName, uint32_t nClassKey,
-                        const char* pszMemberName, uint32_t nMemberKey);
+    SchemaKey GetOffset(const char* pszClassName, uint32_t uClassKey,
+                        const char* pszMemberName, uint32_t uMemberKey);
 
     /**
      * @brief Scratch memory a missing field reads from and writes to; zeroed,
      * one block for every such field in the plugin.
      */
-    void* MissingFieldStorage(size_t nSize);
+    void* MissingFieldStorage(size_t uSize);
 
     template <typename T>
     T& MissingField()
@@ -372,7 +372,7 @@ namespace schema
     /**
      * @brief Marks field as changed (network update).
      */
-    void SetStateChanged(CEntityInstance* entity, const char* pszClassName, const char* pszPropName);
+    void SetStateChanged(CEntityInstance* pEntity, const char* pszClassName, const char* pszPropName);
 }
 
 /* =========================
@@ -384,11 +384,11 @@ Compile-time hashing
 * @brief FNV-1a 32-bit hash (constexpr).
   */
 inline constexpr uint32_t hash_32_fnv1a_const(const char* const pszStr,
-                                              const uint32_t nValue = 0x811c9dc5) noexcept
+                                              const uint32_t uValue = 0x811c9dc5) noexcept
 {
     return (pszStr[0] == '\0')
-               ? nValue
-               : hash_32_fnv1a_const(&pszStr[1], (nValue ^ uint32_t(pszStr[0])) * 0x1000193);
+               ? uValue
+               : hash_32_fnv1a_const(&pszStr[1], (uValue ^ uint32_t(pszStr[0])) * 0x1000193);
 }
 
 /**
@@ -396,11 +396,11 @@ inline constexpr uint32_t hash_32_fnv1a_const(const char* const pszStr,
 * @brief FNV-1a 64-bit hash (constexpr).
   */
 inline constexpr uint64_t hash_64_fnv1a_const(const char* const pszStr,
-                                              const uint64_t nValue = 0xcbf29ce484222325) noexcept
+                                              const uint64_t uValue = 0xcbf29ce484222325) noexcept
 {
     return (pszStr[0] == '\0')
-               ? nValue
-               : hash_64_fnv1a_const(&pszStr[1], (nValue ^ uint64_t(pszStr[0])) * 0x100000001b3);
+               ? uValue
+               : hash_64_fnv1a_const(&pszStr[1], (uValue ^ uint64_t(pszStr[0])) * 0x100000001b3);
 }
 
 /* =========================

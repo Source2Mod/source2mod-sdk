@@ -100,9 +100,9 @@ public:
         return CBaseEntity::New<CRopeKeyframe>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRopeKeyframe* FromIndex(int nIndex)
+    static CRopeKeyframe* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRopeKeyframe>(nIndex);
+        return CBaseEntity::FromIndex<CRopeKeyframe>(iIndex);
     }
 
     static CRopeKeyframe* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CItemSoda>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemSoda* FromIndex(int nIndex)
+    static CItemSoda* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemSoda>(nIndex);
+        return CBaseEntity::FromIndex<CItemSoda>(iIndex);
     }
 
     static CItemSoda* FromIndex(CEntityIndex index)

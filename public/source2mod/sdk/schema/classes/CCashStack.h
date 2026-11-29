@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CCashStack>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCashStack* FromIndex(int nIndex)
+    static CCashStack* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCashStack>(nIndex);
+        return CBaseEntity::FromIndex<CCashStack>(iIndex);
     }
 
     static CCashStack* FromIndex(CEntityIndex index)

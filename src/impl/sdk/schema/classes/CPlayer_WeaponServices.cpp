@@ -64,10 +64,10 @@ int CPlayer_WeaponServices::BumpWeapon(CBasePlayerWeapon* pWeapon, HookChain eCh
     return SOURCE2MOD_CALL_FUNCTION(int(CPlayer_WeaponServices*, CBasePlayerWeapon*), "CCSPlayer_WeaponServices::BumpWeapon", eChain, this, pWeapon);
 }
 
-void CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon* pWeapon, int unk1, HookChain eChain)
+void CPlayer_WeaponServices::SelectItem(CBasePlayerWeapon* pWeapon, int iUnk1, HookChain eChain)
 {
     SOURCE2MOD_CALL_FUNCTION(bool(CPlayer_WeaponServices*, CBasePlayerWeapon*, int), "CCSPlayer_WeaponServices::SelectItem", eChain, this, pWeapon,
-                             unk1);
+                             iUnk1);
 }
 
 void CPlayer_WeaponServices::Destroy(CBasePlayerWeapon* pWeapon, HookChain eChain)

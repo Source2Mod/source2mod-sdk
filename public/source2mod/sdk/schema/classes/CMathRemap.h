@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CMathRemap>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMathRemap* FromIndex(int nIndex)
+    static CMathRemap* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMathRemap>(nIndex);
+        return CBaseEntity::FromIndex<CMathRemap>(iIndex);
     }
 
     static CMathRemap* FromIndex(CEntityIndex index)

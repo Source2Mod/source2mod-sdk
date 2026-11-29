@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CTonemapTrigger>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTonemapTrigger* FromIndex(int nIndex)
+    static CTonemapTrigger* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapTrigger>(nIndex);
+        return CBaseEntity::FromIndex<CTonemapTrigger>(iIndex);
     }
 
     static CTonemapTrigger* FromIndex(CEntityIndex index)

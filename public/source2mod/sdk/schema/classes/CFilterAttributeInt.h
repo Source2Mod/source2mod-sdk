@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFilterAttributeInt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterAttributeInt* FromIndex(int nIndex)
+    static CFilterAttributeInt* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterAttributeInt>(nIndex);
+        return CBaseEntity::FromIndex<CFilterAttributeInt>(iIndex);
     }
 
     static CFilterAttributeInt* FromIndex(CEntityIndex index)

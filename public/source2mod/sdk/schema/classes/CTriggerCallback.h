@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CTriggerCallback>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerCallback* FromIndex(int nIndex)
+    static CTriggerCallback* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerCallback>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerCallback>(iIndex);
     }
 
     static CTriggerCallback* FromIndex(CEntityIndex index)

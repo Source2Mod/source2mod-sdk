@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CMapSharedEnvironment>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMapSharedEnvironment* FromIndex(int nIndex)
+    static CMapSharedEnvironment* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMapSharedEnvironment>(nIndex);
+        return CBaseEntity::FromIndex<CMapSharedEnvironment>(iIndex);
     }
 
     static CMapSharedEnvironment* FromIndex(CEntityIndex index)

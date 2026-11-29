@@ -163,9 +163,9 @@ public:
         return CBaseEntity::New<CScriptedSequence>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CScriptedSequence* FromIndex(int nIndex)
+    static CScriptedSequence* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CScriptedSequence>(nIndex);
+        return CBaseEntity::FromIndex<CScriptedSequence>(iIndex);
     }
 
     static CScriptedSequence* FromIndex(CEntityIndex index)

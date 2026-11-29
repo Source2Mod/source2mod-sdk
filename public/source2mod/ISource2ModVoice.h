@@ -52,7 +52,7 @@ public:
     virtual ~ISource2ModVoice() = default;
 
     /// This plugin's flags for the player, replacing what it set before.
-    virtual void SetVoiceFlags(CPlayerSlot slot, int nFlags) = 0;
+    virtual void SetVoiceFlags(CPlayerSlot slot, int iFlags) = 0;
     /// The player's flags from every plugin together.
     virtual int GetVoiceFlags(CPlayerSlot slot) = 0;
 

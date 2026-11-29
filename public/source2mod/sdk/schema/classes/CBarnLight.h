@@ -158,9 +158,9 @@ public:
         return CBaseEntity::New<CBarnLight>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBarnLight* FromIndex(int nIndex)
+    static CBarnLight* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBarnLight>(nIndex);
+        return CBaseEntity::FromIndex<CBarnLight>(iIndex);
     }
 
     static CBarnLight* FromIndex(CEntityIndex index)

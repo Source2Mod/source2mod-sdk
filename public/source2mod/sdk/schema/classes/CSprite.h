@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CSprite>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSprite* FromIndex(int nIndex)
+    static CSprite* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSprite>(nIndex);
+        return CBaseEntity::FromIndex<CSprite>(iIndex);
     }
 
     static CSprite* FromIndex(CEntityIndex index)

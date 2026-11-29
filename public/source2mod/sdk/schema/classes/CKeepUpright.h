@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CKeepUpright>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CKeepUpright* FromIndex(int nIndex)
+    static CKeepUpright* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CKeepUpright>(nIndex);
+        return CBaseEntity::FromIndex<CKeepUpright>(iIndex);
     }
 
     static CKeepUpright* FromIndex(CEntityIndex index)

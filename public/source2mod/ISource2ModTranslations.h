@@ -92,7 +92,7 @@ public:
      * @brief A language's code ("en", "cze") and name ("English").
      * @return false for an index out of range.
      */
-    virtual bool GetLanguageInfo(int nLanguage, const char** ppszCode, const char** ppszName) = 0;
+    virtual bool GetLanguageInfo(int iLanguage, const char** ppszCode, const char** ppszName) = 0;
 
     /// A language by its code or its name (either, case-insensitive); -1 when unknown.
     virtual int FindLanguage(const char* pszCodeOrName) = 0;
@@ -113,7 +113,7 @@ public:
     virtual int GetPlayerLanguage(CPlayerSlot slot) = 0;
 
     /// Overrides a player's language until they disconnect; -1 goes back to theirs.
-    virtual void SetPlayerLanguage(CPlayerSlot slot, int nLanguage) = 0;
+    virtual void SetPlayerLanguage(CPlayerSlot slot, int iLanguage) = 0;
 
     /* -------- phrases (each plugin has its own) -------- */
 
@@ -122,14 +122,14 @@ public:
      *        for every language (SourceMod's phrase files) into @p owner's phrases.
      * @return false (and why in @p error) when the base file is missing or broken.
      */
-    virtual bool LoadPhraseFile(const char* pszFile, char* pszError, size_t nMaxlen) = 0;
+    virtual bool LoadPhraseFile(const char* pszFile, char* pszError, size_t uMaxlen) = 0;
 
     /**
      * @brief Loads phrases from JSON: {"<phrase>": {"#format": "{1:s}",
      *        "<code>": "<text>", ...}, ...}. Unknown language codes are added.
      * @return false (and why in @p error) for text that is not such an object.
      */
-    virtual bool LoadPhrasesJson(const char* pszJson, char* pszError, size_t nMaxlen) = 0;
+    virtual bool LoadPhrasesJson(const char* pszJson, char* pszError, size_t uMaxlen) = 0;
 
     /**
      * @brief Adds or replaces one text of a phrase.
@@ -151,7 +151,7 @@ public:
     virtual void ClearPhrases() = 0;
 
     virtual bool PhraseExists(const char* pszPhrase) = 0;
-    virtual bool IsTranslatedFor(const char* pszPhrase, int nLanguage) = 0;
+    virtual bool IsTranslatedFor(const char* pszPhrase, int iLanguage) = 0;
 
     /* -------- text -------- */
 
@@ -162,7 +162,7 @@ public:
      * @return Bytes written; the fallbacks (server language, English, the
      *         phrase name) mean there always is a text.
      */
-    virtual size_t Translate(const char* pszPhrase, CPlayerSlot target, char* pszBuffer, size_t nMaxlen) = 0;
+    virtual size_t Translate(const char* pszPhrase, CPlayerSlot target, char* pszBuffer, size_t uMaxlen) = 0;
 
     /**
      * @brief The text for a target with its {1}..{n} replaced by @p args.
@@ -170,19 +170,19 @@ public:
      * @return Bytes written.
      */
     virtual size_t FormatPhrase(const char* pszPhrase, CPlayerSlot target,
-                                const char* const* ppszArgs, int nNumArgs, char* pszBuffer, size_t nMaxlen) = 0;
+                                const char* const* ppszArgs, int iNumArgs, char* pszBuffer, size_t uMaxlen) = 0;
 
     /**
      * @brief The raw text of a phrase in a language ({n} placeholders left
      *        in), for a plugin that keeps a language itself rather than asking
      *        for a player's.
      *
-     * @param nLanguage A language index (FindLanguage); -1 for the server's.
+     * @param iLanguage A language index (FindLanguage); -1 for the server's.
      *                 Falls back like Translate: the server's language,
      *                 English, the phrase name.
      * @return Bytes written.
      */
-    virtual size_t TranslateLanguage(const char* pszPhrase, int nLanguage, char* pszBuffer, size_t nMaxlen) = 0;
+    virtual size_t TranslateLanguage(const char* pszPhrase, int iLanguage, char* pszBuffer, size_t uMaxlen) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_TRANSLATIONS_H

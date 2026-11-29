@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponM4A1Silencer>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponM4A1Silencer* FromIndex(int nIndex)
+    static CWeaponM4A1Silencer* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponM4A1Silencer>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponM4A1Silencer>(iIndex);
     }
 
     static CWeaponM4A1Silencer* FromIndex(CEntityIndex index)

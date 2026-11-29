@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CInfoGameEventProxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoGameEventProxy* FromIndex(int nIndex)
+    static CInfoGameEventProxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoGameEventProxy>(nIndex);
+        return CBaseEntity::FromIndex<CInfoGameEventProxy>(iIndex);
     }
 
     static CInfoGameEventProxy* FromIndex(CEntityIndex index)

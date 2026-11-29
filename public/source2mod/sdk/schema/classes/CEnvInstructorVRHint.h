@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CEnvInstructorVRHint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvInstructorVRHint* FromIndex(int nIndex)
+    static CEnvInstructorVRHint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvInstructorVRHint>(nIndex);
+        return CBaseEntity::FromIndex<CEnvInstructorVRHint>(iIndex);
     }
 
     static CEnvInstructorVRHint* FromIndex(CEntityIndex index)

@@ -213,21 +213,21 @@ public:
     *
     * @param pfnFn Factory function
     * @param pszIface Interface name
-    * @param nMin Minimum version (optional)
+    * @param iMin Minimum version (optional)
       */
-    virtual void* QueryInterface(CreateInterfaceFn pfnFn, const char* pszIface, int nMin = -1) = 0;
+    virtual void* QueryInterface(CreateInterfaceFn pfnFn, const char* pszIface, int iMin = -1) = 0;
 
     /**
 
     * @brief Searches for interface by iterating versions.
       */
-    virtual void* InterfaceSearch(CreateInterfaceFn pfnFn, const char* pszIface, int nMax, int* pRet) = 0;
+    virtual void* InterfaceSearch(CreateInterfaceFn pfnFn, const char* pszIface, int iMax, int* pRet) = 0;
 
     /**
 
     * @brief Formats interface name with version.
       */
-    virtual int FormatIface(char pszIface[], size_t nMaxlength) = 0;
+    virtual int FormatIface(char pszIface[], size_t uMaxlength) = 0;
 
     /* =========================
     Engine factories
@@ -335,13 +335,13 @@ public:
 
     * @brief Formats string into buffer.
       */
-    virtual size_t Format(char* pszBuffer, size_t nMaxlength, const char* pszFormat, ...) = 0;
+    virtual size_t Format(char* pszBuffer, size_t uMaxlength, const char* pszFormat, ...) = 0;
 
     /**
 
     * @brief Formats string using va_list.
       */
-    virtual size_t FormatArgs(char* pszBuffer, size_t nMaxlength, const char* pszFormat, va_list ap) = 0;
+    virtual size_t FormatArgs(char* pszBuffer, size_t uMaxlength, const char* pszFormat, va_list ap) = 0;
 
     /* =========================
     Server

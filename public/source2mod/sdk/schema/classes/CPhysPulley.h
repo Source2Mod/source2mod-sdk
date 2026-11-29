@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CPhysPulley>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysPulley* FromIndex(int nIndex)
+    static CPhysPulley* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysPulley>(nIndex);
+        return CBaseEntity::FromIndex<CPhysPulley>(iIndex);
     }
 
     static CPhysPulley* FromIndex(CEntityIndex index)

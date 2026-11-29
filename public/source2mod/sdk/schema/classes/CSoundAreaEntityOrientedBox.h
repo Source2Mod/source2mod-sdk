@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CSoundAreaEntityOrientedBox>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSoundAreaEntityOrientedBox* FromIndex(int nIndex)
+    static CSoundAreaEntityOrientedBox* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSoundAreaEntityOrientedBox>(nIndex);
+        return CBaseEntity::FromIndex<CSoundAreaEntityOrientedBox>(iIndex);
     }
 
     static CSoundAreaEntityOrientedBox* FromIndex(CEntityIndex index)

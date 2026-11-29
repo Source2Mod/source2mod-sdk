@@ -117,9 +117,9 @@ public:
         return CBaseEntity::New<CBreakableProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBreakableProp* FromIndex(int nIndex)
+    static CBreakableProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBreakableProp>(nIndex);
+        return CBaseEntity::FromIndex<CBreakableProp>(iIndex);
     }
 
     static CBreakableProp* FromIndex(CEntityIndex index)

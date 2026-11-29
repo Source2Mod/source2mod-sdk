@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CFootstepControl>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFootstepControl* FromIndex(int nIndex)
+    static CFootstepControl* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFootstepControl>(nIndex);
+        return CBaseEntity::FromIndex<CFootstepControl>(iIndex);
     }
 
     static CFootstepControl* FromIndex(CEntityIndex index)

@@ -100,9 +100,9 @@ public:
         return CBaseEntity::New<CPhysHinge>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysHinge* FromIndex(int nIndex)
+    static CPhysHinge* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysHinge>(nIndex);
+        return CBaseEntity::FromIndex<CPhysHinge>(iIndex);
     }
 
     static CPhysHinge* FromIndex(CEntityIndex index)

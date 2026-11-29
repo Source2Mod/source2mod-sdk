@@ -165,13 +165,13 @@ struct Source2ModScriptArg
 
     Source2ModScriptArg() : cell(0) {}
 
-    static Source2ModScriptArg Int(cell_t nValue) { Source2ModScriptArg a; a.cell = nValue; return a; }
+    static Source2ModScriptArg Int(cell_t iValue) { Source2ModScriptArg a; a.cell = iValue; return a; }
     static Source2ModScriptArg Float(float flValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Float; a.flt = flValue; return a; }
     static Source2ModScriptArg Bool(bool bValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Bool; a.cell = bValue ? 1 : 0; return a; }
     static Source2ModScriptArg Entity(CEntityInstance* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Entity; a.entity = pValue; return a; }
     static Source2ModScriptArg String(const char* pszValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::String; a.string = pszValue ? pszValue : ""; return a; }
-    static Source2ModScriptArg Buffer(char* pszData, size_t nSize) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::StringBuffer; a.buffer = pszData; a.size = static_cast<uint32_t>(nSize); return a; }
-    static Source2ModScriptArg Array(cell_t* pData, size_t nCount, bool bCopyback = false) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Array; a.array = pData; a.size = static_cast<uint32_t>(nCount); a.copyback = bCopyback; return a; }
+    static Source2ModScriptArg Buffer(char* pszData, size_t uSize) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::StringBuffer; a.buffer = pszData; a.size = static_cast<uint32_t>(uSize); return a; }
+    static Source2ModScriptArg Array(cell_t* pData, size_t uCount, bool bCopyback = false) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Array; a.array = pData; a.size = static_cast<uint32_t>(uCount); a.copyback = bCopyback; return a; }
     static Source2ModScriptArg CellRef(cell_t* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::CellRef; a.cellRef = pValue; return a; }
     static Source2ModScriptArg FloatRef(float* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::FloatRef; a.floatRef = pValue; return a; }
     static Source2ModScriptArg Null(Source2ModScriptArgType eNullType) { Source2ModScriptArg a; a.type = eNullType; return a; }
@@ -295,13 +295,13 @@ public:
      * @return          false when refused (not available, a bad argument) or
      *                  the script raised an error; GetLastError() says which
      */
-    virtual bool Invoke(const Source2ModScriptArg* pArgs, int nCount, cell_t* pResult) = 0;
+    virtual bool Invoke(const Source2ModScriptArg* pArgs, int iCount, cell_t* pResult) = 0;
 
     /// Why the last Invoke() failed; "" after one that went through.
     virtual const char* GetLastError() const = 0;
 
     /// The live entity a script's entity cell names, nullptr for NULL_ENTITY or a removed one.
-    virtual CEntityInstance* EntityFromCell(cell_t nValue) const = 0;
+    virtual CEntityInstance* EntityFromCell(cell_t iValue) const = 0;
 
     /**
      * @brief A typed call. Arguments: integers / enums / a Handle (cell),
@@ -339,20 +339,20 @@ public:
 
 private:
     template <typename R>
-    R FromCell(cell_t nValue) const
+    R FromCell(cell_t iValue) const
     {
         if constexpr (std::is_void_v<R>)
             return;
         else if constexpr (std::is_same_v<R, bool>)
-            return nValue != 0;
+            return iValue != 0;
         else if constexpr (std::is_integral_v<R> || std::is_enum_v<R>)
-            return static_cast<R>(nValue);
+            return static_cast<R>(iValue);
         else if constexpr (std::is_floating_point_v<R>)
-            return static_cast<R>(sp_ctof(nValue));
+            return static_cast<R>(sp_ctof(iValue));
         else if constexpr (std::is_pointer_v<R> && std::is_class_v<std::remove_pointer_t<R>>)
         {
             static_assert(std::is_base_of_v<CEntityInstance, std::remove_cv_t<std::remove_pointer_t<R>>>, "a pointer result must be an entity (CEntityInstance or derived)");
-            return static_cast<R>(EntityFromCell(nValue));
+            return static_cast<R>(EntityFromCell(iValue));
         }
         else
             static_assert(source2mod_script_detail::kAlwaysFalse<R>, "this result type has no script equivalent");
@@ -445,8 +445,8 @@ public:
      *
      * @return false after reporting the error to the script
      */
-    virtual bool FormatString(SourcePawn::IPluginContext* pCtx, const cell_t* pParams, int nFmtParam,
-                              char* pszBuffer, size_t nMaxlen, size_t* pWritten = nullptr) = 0;
+    virtual bool FormatString(SourcePawn::IPluginContext* pCtx, const cell_t* pParams, int iFmtParam,
+                              char* pszBuffer, size_t uMaxlen, size_t* pWritten = nullptr) = 0;
 
     /**
      * @brief Registers a handle type for the objects this plugin hands out.
@@ -463,7 +463,7 @@ public:
      *
      * @return The handle, 0 on an unknown type or a full handle table
      */
-    virtual cell_t CreateHandle(Source2ModHandleType nType, void* pObject, SourcePawn::IPluginContext* pCtx) = 0;
+    virtual cell_t CreateHandle(Source2ModHandleType uType, void* pObject, SourcePawn::IPluginContext* pCtx) = 0;
 
     /**
      * @brief The object behind a handle of this type.
@@ -471,10 +471,10 @@ public:
      * @return The object, or nullptr after reporting SourceMod's
      *         "Invalid Handle" error to the script
      */
-    virtual void* ReadHandle(SourcePawn::IPluginContext* pCtx, cell_t nHandle, Source2ModHandleType nType) = 0;
+    virtual void* ReadHandle(SourcePawn::IPluginContext* pCtx, cell_t iHandle, Source2ModHandleType uType) = 0;
 
     /// @brief Closes a handle whoever owns it.
-    virtual bool CloseHandle(cell_t nHandle) = 0;
+    virtual bool CloseHandle(cell_t iHandle) = 0;
 
     // ---- 002: scripts' natives, forwards and libraries from C++ ----------
 
@@ -501,7 +501,7 @@ public:
      * @return The hook's id, 0 on an empty name or handler
      */
     virtual Source2ModHookId HookScriptForward(const char* pszName, Source2ModScriptForwardHandler handler) = 0;
-    virtual bool UnhookScriptForward(Source2ModHookId nId) = 0;
+    virtual bool UnhookScriptForward(Source2ModHookId iId) = 0;
 
     /**
      * @brief Tells about libraries coming and going -- a script's
@@ -514,10 +514,10 @@ public:
      * @return          The listener's id, 0 on an empty handler
      */
     virtual Source2ModHookId AddLibraryListener(Source2ModLibraryHandler handler, bool bReplay = true) = 0;
-    virtual bool RemoveLibraryListener(Source2ModHookId nId) = 0;
+    virtual bool RemoveLibraryListener(Source2ModHookId iId) = 0;
 
     /// @brief The live entity a script's entity cell names (natives, forward arguments); nullptr for NULL_ENTITY or a removed one.
-    virtual CEntityInstance* EntityFromScriptCell(cell_t nValue) = 0;
+    virtual CEntityInstance* EntityFromScriptCell(cell_t iValue) = 0;
 
     /// @brief An entity as a script's entity methodmap value; -1 (NULL_ENTITY) for nullptr.
     virtual cell_t ScriptCellFromEntity(CEntityInstance* pEntity) = 0;

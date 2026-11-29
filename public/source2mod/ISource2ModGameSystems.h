@@ -217,21 +217,21 @@ public:
     *        they were added.
     * @return The handler's id (for Unhook()), 0 on failure.
       */
-    virtual Source2ModHookId Hook(Source2ModGameSystemId nSystem, GameSystemEvent eEvent, GameSystemHandler handler) = 0;
+    virtual Source2ModHookId Hook(Source2ModGameSystemId iSystem, GameSystemEvent eEvent, GameSystemHandler handler) = 0;
 
     /// Removes a handler by the id Hook() returned.
-    virtual bool Unhook(Source2ModHookId nHook) = 0;
+    virtual bool Unhook(Source2ModHookId iHook) = 0;
 
     /// Hands the system to the engine. False when unavailable or unknown.
-    virtual bool Register(Source2ModGameSystemId nSystem) = 0;
+    virtual bool Register(Source2ModGameSystemId iSystem) = 0;
 
     /// Takes it out of the engine again; it can be registered later.
-    virtual bool Unregister(Source2ModGameSystemId nSystem) = 0;
+    virtual bool Unregister(Source2ModGameSystemId iSystem) = 0;
 
-    virtual bool IsRegistered(Source2ModGameSystemId nSystem) = 0;
+    virtual bool IsRegistered(Source2ModGameSystemId iSystem) = 0;
 
     /// Unregisters it and removes it with its handlers.
-    virtual bool Destroy(Source2ModGameSystemId nSystem) = 0;
+    virtual bool Destroy(Source2ModGameSystemId iSystem) = 0;
 
     /**
 
@@ -242,10 +242,10 @@ public:
     * @endcode
       */
     template <typename EVENT>
-    Source2ModHookId Hook(Source2ModGameSystemId nSystem, Source2ModCallback<void(const EVENT*)> handler)
+    Source2ModHookId Hook(Source2ModGameSystemId iSystem, Source2ModCallback<void(const EVENT*)> handler)
     {
         GameSystemHandler wrapped = [handler](const void* pMsg) { handler(static_cast<const EVENT*>(pMsg)); };
-        return Hook(nSystem, GameSystemEventOf<EVENT>::value, std::move(wrapped));
+        return Hook(iSystem, GameSystemEventOf<EVENT>::value, std::move(wrapped));
     }
 };
 

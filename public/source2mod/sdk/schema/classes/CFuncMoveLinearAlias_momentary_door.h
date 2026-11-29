@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFuncMoveLinearAlias_momentary_door>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncMoveLinearAlias_momentary_door* FromIndex(int nIndex)
+    static CFuncMoveLinearAlias_momentary_door* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoveLinearAlias_momentary_door>(nIndex);
+        return CBaseEntity::FromIndex<CFuncMoveLinearAlias_momentary_door>(iIndex);
     }
 
     static CFuncMoveLinearAlias_momentary_door* FromIndex(CEntityIndex index)

@@ -127,7 +127,7 @@ public:
     /// <summary>The model the entity has now (its CModel), nullptr without a skeleton or a model.</summary>
     void* GetModel();
     /// <summary>Switch a bodygroup on the model.</summary>
-    void SetBodyGroup(const char* pszName, int nValue);
+    void SetBodyGroup(const char* pszName, int iValue);
     /// <summary>The bodygroup's current value (m_nBodyGroupChoices), -1 when the model has no such group.</summary>
     int GetBodygroupByName(const char* pszGroupName);
 
@@ -145,9 +145,9 @@ public:
         return CBaseEntity::New<CBaseModelEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseModelEntity* FromIndex(int nIndex)
+    static CBaseModelEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseModelEntity>(nIndex);
+        return CBaseEntity::FromIndex<CBaseModelEntity>(iIndex);
     }
 
     static CBaseModelEntity* FromIndex(CEntityIndex index)

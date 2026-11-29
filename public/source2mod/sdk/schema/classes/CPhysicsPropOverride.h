@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPhysicsPropOverride>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsPropOverride* FromIndex(int nIndex)
+    static CPhysicsPropOverride* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropOverride>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropOverride>(iIndex);
     }
 
     static CPhysicsPropOverride* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CConstraintAnchor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CConstraintAnchor* FromIndex(int nIndex)
+    static CConstraintAnchor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CConstraintAnchor>(nIndex);
+        return CBaseEntity::FromIndex<CConstraintAnchor>(iIndex);
     }
 
     static CConstraintAnchor* FromIndex(CEntityIndex index)

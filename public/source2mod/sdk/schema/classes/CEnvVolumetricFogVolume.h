@@ -95,9 +95,9 @@ public:
         return CBaseEntity::New<CEnvVolumetricFogVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvVolumetricFogVolume* FromIndex(int nIndex)
+    static CEnvVolumetricFogVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvVolumetricFogVolume>(nIndex);
+        return CBaseEntity::FromIndex<CEnvVolumetricFogVolume>(iIndex);
     }
 
     static CEnvVolumetricFogVolume* FromIndex(CEntityIndex index)

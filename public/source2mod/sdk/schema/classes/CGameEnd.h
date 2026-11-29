@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CGameEnd>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGameEnd* FromIndex(int nIndex)
+    static CGameEnd* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGameEnd>(nIndex);
+        return CBaseEntity::FromIndex<CGameEnd>(iIndex);
     }
 
     static CGameEnd* FromIndex(CEntityIndex index)

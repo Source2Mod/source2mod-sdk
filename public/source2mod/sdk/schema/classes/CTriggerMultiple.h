@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CTriggerMultiple>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerMultiple* FromIndex(int nIndex)
+    static CTriggerMultiple* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerMultiple>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerMultiple>(iIndex);
     }
 
     static CTriggerMultiple* FromIndex(CEntityIndex index)

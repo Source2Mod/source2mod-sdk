@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CScriptTriggerHurt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CScriptTriggerHurt* FromIndex(int nIndex)
+    static CScriptTriggerHurt* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CScriptTriggerHurt>(nIndex);
+        return CBaseEntity::FromIndex<CScriptTriggerHurt>(iIndex);
     }
 
     static CScriptTriggerHurt* FromIndex(CEntityIndex index)

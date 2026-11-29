@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSGO_TeamSelectCharacterPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_TeamSelectCharacterPosition* FromIndex(int nIndex)
+    static CCSGO_TeamSelectCharacterPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_TeamSelectCharacterPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_TeamSelectCharacterPosition>(iIndex);
     }
 
     static CCSGO_TeamSelectCharacterPosition* FromIndex(CEntityIndex index)

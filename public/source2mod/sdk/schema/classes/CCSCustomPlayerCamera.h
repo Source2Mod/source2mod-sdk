@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CCSCustomPlayerCamera>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSCustomPlayerCamera* FromIndex(int nIndex)
+    static CCSCustomPlayerCamera* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSCustomPlayerCamera>(nIndex);
+        return CBaseEntity::FromIndex<CCSCustomPlayerCamera>(iIndex);
     }
 
     static CCSCustomPlayerCamera* FromIndex(CEntityIndex index)

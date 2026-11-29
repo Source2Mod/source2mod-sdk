@@ -70,12 +70,12 @@ void CBaseModelEntity::SetModel(const char* pszModel, HookChain eChain) {
     SOURCE2MOD_CALL_FUNCTION(void(CBaseModelEntity*, const char*), "CBaseModelEntity::SetModel", eChain, this, pszModel);
 }
 
-void CBaseModelEntity::SetBodyGroup(const char* pszName, int nValue)
+void CBaseModelEntity::SetBodyGroup(const char* pszName, int iValue)
 {
     // The engine exposes no direct setter -- only an entity input taking
     // "name,value".
     char szValue[128];
-    V_snprintf(szValue, sizeof(szValue), "%s,%d", pszName, nValue);
+    V_snprintf(szValue, sizeof(szValue), "%s,%d", pszName, iValue);
 
     AcceptInput("SetBodyGroup", this, this, szValue);
 }

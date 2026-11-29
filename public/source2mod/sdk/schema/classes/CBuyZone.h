@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CBuyZone>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBuyZone* FromIndex(int nIndex)
+    static CBuyZone* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBuyZone>(nIndex);
+        return CBaseEntity::FromIndex<CBuyZone>(iIndex);
     }
 
     static CBuyZone* FromIndex(CEntityIndex index)

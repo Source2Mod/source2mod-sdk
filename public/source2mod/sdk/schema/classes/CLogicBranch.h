@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CLogicBranch>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicBranch* FromIndex(int nIndex)
+    static CLogicBranch* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicBranch>(nIndex);
+        return CBaseEntity::FromIndex<CLogicBranch>(iIndex);
     }
 
     static CLogicBranch* FromIndex(CEntityIndex index)

@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CFuncBrush>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncBrush* FromIndex(int nIndex)
+    static CFuncBrush* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncBrush>(nIndex);
+        return CBaseEntity::FromIndex<CFuncBrush>(iIndex);
     }
 
     static CFuncBrush* FromIndex(CEntityIndex index)

@@ -95,9 +95,9 @@ public:
         return CBaseEntity::New<CPathParticleRope>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathParticleRope* FromIndex(int nIndex)
+    static CPathParticleRope* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathParticleRope>(nIndex);
+        return CBaseEntity::FromIndex<CPathParticleRope>(iIndex);
     }
 
     static CPathParticleRope* FromIndex(CEntityIndex index)

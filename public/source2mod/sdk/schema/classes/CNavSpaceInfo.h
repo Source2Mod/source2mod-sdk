@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CNavSpaceInfo>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CNavSpaceInfo* FromIndex(int nIndex)
+    static CNavSpaceInfo* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CNavSpaceInfo>(nIndex);
+        return CBaseEntity::FromIndex<CNavSpaceInfo>(iIndex);
     }
 
     static CNavSpaceInfo* FromIndex(CEntityIndex index)

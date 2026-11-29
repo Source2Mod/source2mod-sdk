@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CDynamicLight>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicLight* FromIndex(int nIndex)
+    static CDynamicLight* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicLight>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicLight>(iIndex);
     }
 
     static CDynamicLight* FromIndex(CEntityIndex index)

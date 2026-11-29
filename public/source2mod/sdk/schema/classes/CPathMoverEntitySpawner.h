@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CPathMoverEntitySpawner>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathMoverEntitySpawner* FromIndex(int nIndex)
+    static CPathMoverEntitySpawner* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathMoverEntitySpawner>(nIndex);
+        return CBaseEntity::FromIndex<CPathMoverEntitySpawner>(iIndex);
     }
 
     static CPathMoverEntitySpawner* FromIndex(CEntityIndex index)

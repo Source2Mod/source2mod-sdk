@@ -41,7 +41,7 @@
 
 extern ISource2ModModules* g_pSource2ModModules;
 
-HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 nPanelIdIndex, uint16 nDialogVariableIndex, CUtlString strSValue, bool bIsSet)
+HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 uPanelIdIndex, uint16 uDialogVariableIndex, CUtlString strSValue, bool bIsSet)
 {
     // We construct this ourselves, so slot 0 holds whatever the compiler put
     // there. Point it at the engine's table.
@@ -56,8 +56,8 @@ HUDPanelDialogVariableString_t::HUDPanelDialogVariableString_t(uint16 nPanelIdIn
 
     if (pVTable) *reinterpret_cast<void**>(this) = pVTable;
 
-    m_nPanelIdIndex = nPanelIdIndex;
-    m_nDialogVariableIndex = nDialogVariableIndex;
+    m_nPanelIdIndex = uPanelIdIndex;
+    m_nDialogVariableIndex = uDialogVariableIndex;
     m_sValue = strSValue;
     m_bIsSet = bIsSet;
 }

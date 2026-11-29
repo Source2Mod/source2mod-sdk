@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CLogicProximity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicProximity* FromIndex(int nIndex)
+    static CLogicProximity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicProximity>(nIndex);
+        return CBaseEntity::FromIndex<CLogicProximity>(iIndex);
     }
 
     static CLogicProximity* FromIndex(CEntityIndex index)

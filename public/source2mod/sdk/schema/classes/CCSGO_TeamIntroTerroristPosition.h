@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CCSGO_TeamIntroTerroristPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_TeamIntroTerroristPosition* FromIndex(int nIndex)
+    static CCSGO_TeamIntroTerroristPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_TeamIntroTerroristPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_TeamIntroTerroristPosition>(iIndex);
     }
 
     static CCSGO_TeamIntroTerroristPosition* FromIndex(CEntityIndex index)

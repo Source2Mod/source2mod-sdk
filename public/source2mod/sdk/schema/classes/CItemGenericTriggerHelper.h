@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CItemGenericTriggerHelper>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemGenericTriggerHelper* FromIndex(int nIndex)
+    static CItemGenericTriggerHelper* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemGenericTriggerHelper>(nIndex);
+        return CBaseEntity::FromIndex<CItemGenericTriggerHelper>(iIndex);
     }
 
     static CItemGenericTriggerHelper* FromIndex(CEntityIndex index)

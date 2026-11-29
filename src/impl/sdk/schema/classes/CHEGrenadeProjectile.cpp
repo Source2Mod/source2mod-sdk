@@ -43,7 +43,7 @@
 SOURCE2MOD_GLOBALVARS();
 
 CHEGrenadeProjectile* CHEGrenadeProjectile::EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity,
-                              CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain)
+                              CBaseEntity* pOwner, uint32_t uItemDefIndex, HookChain eChain)
 {
     // The game takes non-const pointers and reads the velocity twice, once as
     // the linear one and once as the angular one; SwiftlyS2 passes the same
@@ -53,5 +53,5 @@ CHEGrenadeProjectile* CHEGrenadeProjectile::EmitGrenade(const Vector& vecPositio
     Vector vecVel = vecVelocity;
 
     return SOURCE2MOD_CALL_FUNCTION(CHEGrenadeProjectile*(Vector*, QAngle*, Vector*, Vector*, CBaseEntity*, uint32_t), "CHEGrenadeProjectile::EmitGrenade", eChain, &vecPos,
-                             &angAng, &vecVel, &vecVel, pOwner, nItemDefIndex);
+                             &angAng, &vecVel, &vecVel, pOwner, uItemDefIndex);
 }

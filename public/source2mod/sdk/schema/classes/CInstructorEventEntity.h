@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CInstructorEventEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInstructorEventEntity* FromIndex(int nIndex)
+    static CInstructorEventEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInstructorEventEntity>(nIndex);
+        return CBaseEntity::FromIndex<CInstructorEventEntity>(iIndex);
     }
 
     static CInstructorEventEntity* FromIndex(CEntityIndex index)

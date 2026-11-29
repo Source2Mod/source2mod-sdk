@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CPointChildModifier>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointChildModifier* FromIndex(int nIndex)
+    static CPointChildModifier* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointChildModifier>(nIndex);
+        return CBaseEntity::FromIndex<CPointChildModifier>(iIndex);
     }
 
     static CPointChildModifier* FromIndex(CEntityIndex index)

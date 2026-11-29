@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFilterTeam>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterTeam* FromIndex(int nIndex)
+    static CFilterTeam* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterTeam>(nIndex);
+        return CBaseEntity::FromIndex<CFilterTeam>(iIndex);
     }
 
     static CFilterTeam* FromIndex(CEntityIndex index)

@@ -121,9 +121,9 @@ public:
         return CBaseEntity::New<CFuncRotator>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncRotator* FromIndex(int nIndex)
+    static CFuncRotator* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncRotator>(nIndex);
+        return CBaseEntity::FromIndex<CFuncRotator>(iIndex);
     }
 
     static CFuncRotator* FromIndex(CEntityIndex index)

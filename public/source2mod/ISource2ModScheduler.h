@@ -97,8 +97,8 @@ public:
 
     * @brief Constructs a timer.
       */
-    Timer(PluginId nOwner, float flInterval, double flExecTime, TimerCallback callback, int nFlags)
-        : Owner(nOwner), Interval(flInterval), ExecTime(flExecTime), Callback(std::move(callback)), Flags(nFlags)
+    Timer(PluginId iOwner, float flInterval, double flExecTime, TimerCallback callback, int iFlags)
+        : Owner(iOwner), Interval(flInterval), ExecTime(flExecTime), Callback(std::move(callback)), Flags(iFlags)
     {
     }
 
@@ -161,13 +161,13 @@ public:
     *
     * @param flInterval Time in seconds between executions
     * @param callback Function to execute
-    * @param nFlags Timer behavior flags
+    * @param iFlags Timer behavior flags
     *
     * @return Pointer to created Timer
     *
     * @note Killed automatically when the owning plugin unloads
       */
-    virtual Timer* AddTimer(float flInterval, TimerCallback callback, int nFlags = 0) = 0;
+    virtual Timer* AddTimer(float flInterval, TimerCallback callback, int iFlags = 0) = 0;
 
     /**
 

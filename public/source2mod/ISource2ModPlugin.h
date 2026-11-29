@@ -273,25 +273,25 @@ Export system
 /// when the compared values are known and differ. A side that cannot say --
 /// a core too old to answer, a plugin built without git -- makes the check
 /// impossible, not failed: that goes out through `note` and the load goes on.
-inline bool Source2ModKHookVersionMatches(const char* coreHeader, const char* coreCommit, char* error, size_t maxlen, const char** ppszNote)
+inline bool Source2ModKHookVersionMatches(const char* pszCoreHeader, const char* pszCoreCommit, char* pszError, size_t uMaxlen, const char** ppszNote)
 {
     if (ppszNote)
         *ppszNote = nullptr;
 
-    if (coreHeader && coreHeader[0] && strcmp(SOURCE2MOD_KHOOK_HEADER, "unknown") != 0)
+    if (pszCoreHeader && pszCoreHeader[0] && strcmp(SOURCE2MOD_KHOOK_HEADER, "unknown") != 0)
     {
-        if (strcmp(coreHeader, SOURCE2MOD_KHOOK_HEADER) == 0)
+        if (strcmp(pszCoreHeader, SOURCE2MOD_KHOOK_HEADER) == 0)
             return true;
 
-        if (error && maxlen)
-            snprintf(error, maxlen,
+        if (pszError && uMaxlen)
+            snprintf(pszError, uMaxlen,
                      "KHook mismatch: plugin built against khook.hpp %s, source2mod core runs %s -- "
                      "rebuild the plugin with an SDK whose vendor/khook has the core's header, or update the core",
-                     SOURCE2MOD_KHOOK_HEADER, coreHeader);
+                     SOURCE2MOD_KHOOK_HEADER, pszCoreHeader);
         return false;
     }
 
-    if (!coreCommit || !coreCommit[0])
+    if (!pszCoreCommit || !pszCoreCommit[0])
     {
         if (ppszNote)
             *ppszNote = "Source2Mod core does not report its KHook commit (older core), KHook version check skipped";
@@ -305,14 +305,14 @@ inline bool Source2ModKHookVersionMatches(const char* coreHeader, const char* co
         return true;
     }
 
-    if (strcmp(coreCommit, SOURCE2MOD_KHOOK_COMMIT) == 0)
+    if (strcmp(pszCoreCommit, SOURCE2MOD_KHOOK_COMMIT) == 0)
         return true;
 
-    if (error && maxlen)
-        snprintf(error, maxlen,
+    if (pszError && uMaxlen)
+        snprintf(pszError, uMaxlen,
                  "KHook mismatch: plugin built against %.12s, source2mod core runs %.12s -- "
                  "rebuild the plugin with the SDK's vendor/khook at the core's commit, or update the core",
-                 SOURCE2MOD_KHOOK_COMMIT, coreCommit);
+                 SOURCE2MOD_KHOOK_COMMIT, pszCoreCommit);
     return false;
 }
 
@@ -401,7 +401,7 @@ public:
     *
     * @param pApi Source2Mod API instance
     * @param pszError Buffer for error message
-    * @param nMaxlen Error buffer size
+    * @param uMaxlen Error buffer size
     * @param bLate False only when Source2Mod's startup pass loads the plugin.
     *             True for every load after that: "s2m load", "source2mod
     *             refresh" and the file watcher's hot reload.
@@ -411,14 +411,14 @@ public:
     *
     * @note This is the main initialization function.
     */
-    virtual bool Load(ISource2ModAPI* pApi, char* pszError, size_t nMaxlen, bool bLate) = 0;
+    virtual bool Load(ISource2ModAPI* pApi, char* pszError, size_t uMaxlen, bool bLate) = 0;
 
     /**
      * @brief Called when plugin is unloaded.
      *
      * @return True on success
      */
-    virtual bool Unload(char* pszError, size_t nMaxlen)
+    virtual bool Unload(char* pszError, size_t uMaxlen)
     {
         return true;
     }
@@ -479,13 +479,13 @@ public:
     /// Fires for your own plugin too (a listener added in Load() gets it
     /// right after Load() returns); compare against your own id to skip it.
     /// The name is what the plugin's GetName() returns.
-    virtual void OnPluginLoad(PluginId nId, const char* pszName)
+    virtual void OnPluginLoad(PluginId iId, const char* pszName)
     {
     }
 
     /// Called when a source2mod plugin (.smx) is about to unload, before its
     /// Unload() runs. Fires for your own plugin too, like OnPluginLoad().
-    virtual void OnPluginUnload(PluginId nId, const char* pszName)
+    virtual void OnPluginUnload(PluginId iId, const char* pszName)
     {
     }
 
@@ -493,12 +493,12 @@ public:
     ///
     /// The id is Metamod's, from a different numbering than Source2Mod's --
     /// which is why this is not the same callback as OnPluginLoad().
-    virtual void OnMetamodPluginLoad(PluginId nId)
+    virtual void OnMetamodPluginLoad(PluginId iId)
     {
     }
 
     /// Called when a Metamod:Source plugin is unloaded.
-    virtual void OnMetamodPluginUnload(PluginId nId)
+    virtual void OnMetamodPluginUnload(PluginId iId)
     {
     }
 
@@ -571,20 +571,20 @@ public:
     /// Steam validated the player in this slot: from now on they are checked
     /// under `steamId` whatever Game/Permissions/SteamAuthMode says. Not called
     /// for bots.
-    virtual void OnClientAuthorized(CPlayerSlot slot, uint64 nSteamId)
+    virtual void OnClientAuthorized(CPlayerSlot slot, uint64 uSteamId)
     {
     }
 
     /// Steam refused the ticket of the player in this slot; `steamId` is the
     /// one they claimed.
-    virtual void OnClientAuthorizeFailed(CPlayerSlot slot, uint64 nSteamId)
+    virtual void OnClientAuthorizeFailed(CPlayerSlot slot, uint64 uSteamId)
     {
     }
 
     /// What this SteamID64 holds may have changed -- a grant, a group, a
     /// reload. 0 when a change can touch anybody (a group was edited,
     /// permissions.json was re-read).
-    virtual void OnPermissionsChanged(uint64 nSteamId)
+    virtual void OnPermissionsChanged(uint64 uSteamId)
     {
     }
 };
@@ -890,12 +890,12 @@ Logging helpers
 /// vsnprintf, so the usual printf specifiers (%zu, ...) work. A template only
 /// so that ISource2ModAPI needs to be complete where it is used, not here.
 template <typename Api>
-inline void Source2ModSdkWarning(Api* pApi, const char* fmt, ...)
+inline void Source2ModSdkWarning(Api* pApi, const char* pszFmt, ...)
 {
     char buffer[1024];
     va_list ap;
-    va_start(ap, fmt);
-    vsnprintf(buffer, sizeof(buffer), fmt, ap);
+    va_start(ap, pszFmt);
+    vsnprintf(buffer, sizeof(buffer), pszFmt, ap);
     va_end(ap);
     if (pApi)
         pApi->Log("%s", buffer);

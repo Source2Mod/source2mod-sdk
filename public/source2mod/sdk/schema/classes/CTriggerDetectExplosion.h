@@ -80,9 +80,9 @@ public:
         return CBaseEntity::New<CTriggerDetectExplosion>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerDetectExplosion* FromIndex(int nIndex)
+    static CTriggerDetectExplosion* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerDetectExplosion>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerDetectExplosion>(iIndex);
     }
 
     static CTriggerDetectExplosion* FromIndex(CEntityIndex index)

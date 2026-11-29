@@ -200,10 +200,10 @@ public:
     /**
      * @brief Returns the field name for a column index.
      *
-     * @param nColId Column index.
+     * @param uColId Column index.
      * @return Field name string.
      */
-    virtual const char* FieldNumToName(unsigned int nColId) = 0;
+    virtual const char* FieldNumToName(unsigned int uColId) = 0;
 
     /**
      * @brief Checks whether additional rows are available.
@@ -236,59 +236,59 @@ public:
     /**
      * @brief Returns the field type of a column (ESource2ModSQLType numbering).
      *
-     * @param nField Column index.
+     * @param uField Column index.
      * @return Field type identifier.
      */
-    virtual int GetFieldType(unsigned int nField) = 0;
+    virtual int GetFieldType(unsigned int uField) = 0;
 
     /**
      * @brief Retrieves a string value from a column.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @param pLength Optional output string length.
      * @return Pointer to string data.
      */
-    virtual const char* GetString(unsigned int nColumnId, size_t* pLength = nullptr) = 0;
+    virtual const char* GetString(unsigned int uColumnId, size_t* pLength = nullptr) = 0;
 
     /**
      * @brief Returns the raw data size of a column value.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @return Size in bytes.
      */
-    virtual size_t GetDataSize(unsigned int nColumnId) = 0;
+    virtual size_t GetDataSize(unsigned int uColumnId) = 0;
 
     /**
      * @brief Retrieves a floating-point value from a column.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @return Float value.
      */
-    virtual float GetFloat(unsigned int nColumnId) = 0;
+    virtual float GetFloat(unsigned int uColumnId) = 0;
 
     /**
      * @brief Retrieves an integer value from a column.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @return Integer value.
      */
-    virtual int GetInt(unsigned int nColumnId) = 0;
+    virtual int GetInt(unsigned int uColumnId) = 0;
 
     /**
      * @brief Retrieves a 64-bit integer value from a column.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @return 64-bit integer value.
      */
-    virtual int64_t GetInt64(unsigned int nColumnId) = 0;
+    virtual int64_t GetInt64(unsigned int uColumnId) = 0;
 
     /**
      * @brief Checks whether a column contains a NULL value.
      *
-     * @param nColumnId Column index.
+     * @param uColumnId Column index.
      * @return True if the value is NULL.
      */
-    virtual bool IsNull(unsigned int nColumnId) = 0;
+    virtual bool IsNull(unsigned int uColumnId) = 0;
 };
 
 /* =========================

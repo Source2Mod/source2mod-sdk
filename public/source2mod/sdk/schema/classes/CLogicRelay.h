@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CLogicRelay>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicRelay* FromIndex(int nIndex)
+    static CLogicRelay* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicRelay>(nIndex);
+        return CBaseEntity::FromIndex<CLogicRelay>(iIndex);
     }
 
     static CLogicRelay* FromIndex(CEntityIndex index)

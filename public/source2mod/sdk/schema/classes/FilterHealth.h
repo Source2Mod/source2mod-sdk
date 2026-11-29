@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<FilterHealth>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static FilterHealth* FromIndex(int nIndex)
+    static FilterHealth* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<FilterHealth>(nIndex);
+        return CBaseEntity::FromIndex<FilterHealth>(iIndex);
     }
 
     static FilterHealth* FromIndex(CEntityIndex index)

@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CFilterEnemy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterEnemy* FromIndex(int nIndex)
+    static CFilterEnemy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterEnemy>(nIndex);
+        return CBaseEntity::FromIndex<CFilterEnemy>(iIndex);
     }
 
     static CFilterEnemy* FromIndex(CEntityIndex index)

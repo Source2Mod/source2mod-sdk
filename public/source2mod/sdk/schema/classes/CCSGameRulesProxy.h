@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CCSGameRulesProxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGameRulesProxy* FromIndex(int nIndex)
+    static CCSGameRulesProxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGameRulesProxy>(nIndex);
+        return CBaseEntity::FromIndex<CCSGameRulesProxy>(iIndex);
     }
 
     static CCSGameRulesProxy* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponNOVA>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponNOVA* FromIndex(int nIndex)
+    static CWeaponNOVA* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponNOVA>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponNOVA>(iIndex);
     }
 
     static CWeaponNOVA* FromIndex(CEntityIndex index)

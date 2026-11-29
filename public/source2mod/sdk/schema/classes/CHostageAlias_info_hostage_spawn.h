@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CHostageAlias_info_hostage_spawn>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHostageAlias_info_hostage_spawn* FromIndex(int nIndex)
+    static CHostageAlias_info_hostage_spawn* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHostageAlias_info_hostage_spawn>(nIndex);
+        return CBaseEntity::FromIndex<CHostageAlias_info_hostage_spawn>(iIndex);
     }
 
     static CHostageAlias_info_hostage_spawn* FromIndex(CEntityIndex index)

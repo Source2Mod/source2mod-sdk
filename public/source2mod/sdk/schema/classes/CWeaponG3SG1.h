@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CWeaponG3SG1>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CWeaponG3SG1* FromIndex(int nIndex)
+    static CWeaponG3SG1* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponG3SG1>(nIndex);
+        return CBaseEntity::FromIndex<CWeaponG3SG1>(iIndex);
     }
 
     static CWeaponG3SG1* FromIndex(CEntityIndex index)

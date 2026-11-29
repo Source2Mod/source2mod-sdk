@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CTriggerTeleport>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerTeleport* FromIndex(int nIndex)
+    static CTriggerTeleport* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerTeleport>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerTeleport>(iIndex);
     }
 
     static CTriggerTeleport* FromIndex(CEntityIndex index)

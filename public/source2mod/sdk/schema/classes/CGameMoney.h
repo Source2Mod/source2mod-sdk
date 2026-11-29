@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CGameMoney>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGameMoney* FromIndex(int nIndex)
+    static CGameMoney* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGameMoney>(nIndex);
+        return CBaseEntity::FromIndex<CGameMoney>(iIndex);
     }
 
     static CGameMoney* FromIndex(CEntityIndex index)

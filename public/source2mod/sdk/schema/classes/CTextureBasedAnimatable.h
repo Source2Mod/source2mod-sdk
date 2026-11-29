@@ -88,9 +88,9 @@ public:
         return CBaseEntity::New<CTextureBasedAnimatable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTextureBasedAnimatable* FromIndex(int nIndex)
+    static CTextureBasedAnimatable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTextureBasedAnimatable>(nIndex);
+        return CBaseEntity::FromIndex<CTextureBasedAnimatable>(iIndex);
     }
 
     static CTextureBasedAnimatable* FromIndex(CEntityIndex index)

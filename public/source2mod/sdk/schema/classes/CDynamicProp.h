@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CDynamicProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CDynamicProp* FromIndex(int nIndex)
+    static CDynamicProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicProp>(nIndex);
+        return CBaseEntity::FromIndex<CDynamicProp>(iIndex);
     }
 
     static CDynamicProp* FromIndex(CEntityIndex index)

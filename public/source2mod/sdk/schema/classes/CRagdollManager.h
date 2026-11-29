@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CRagdollManager>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollManager* FromIndex(int nIndex)
+    static CRagdollManager* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollManager>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollManager>(iIndex);
     }
 
     static CRagdollManager* FromIndex(CEntityIndex index)

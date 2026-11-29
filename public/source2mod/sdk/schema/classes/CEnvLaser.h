@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CEnvLaser>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvLaser* FromIndex(int nIndex)
+    static CEnvLaser* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvLaser>(nIndex);
+        return CBaseEntity::FromIndex<CEnvLaser>(iIndex);
     }
 
     static CEnvLaser* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CGamePlayerEquip>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGamePlayerEquip* FromIndex(int nIndex)
+    static CGamePlayerEquip* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGamePlayerEquip>(nIndex);
+        return CBaseEntity::FromIndex<CGamePlayerEquip>(iIndex);
     }
 
     static CGamePlayerEquip* FromIndex(CEntityIndex index)

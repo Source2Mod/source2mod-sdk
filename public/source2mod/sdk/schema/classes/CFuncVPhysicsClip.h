@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFuncVPhysicsClip>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncVPhysicsClip* FromIndex(int nIndex)
+    static CFuncVPhysicsClip* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncVPhysicsClip>(nIndex);
+        return CBaseEntity::FromIndex<CFuncVPhysicsClip>(iIndex);
     }
 
     static CFuncVPhysicsClip* FromIndex(CEntityIndex index)

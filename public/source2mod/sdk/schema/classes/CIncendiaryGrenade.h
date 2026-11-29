@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CIncendiaryGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CIncendiaryGrenade* FromIndex(int nIndex)
+    static CIncendiaryGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CIncendiaryGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CIncendiaryGrenade>(iIndex);
     }
 
     static CIncendiaryGrenade* FromIndex(CEntityIndex index)

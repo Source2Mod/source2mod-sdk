@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CEnvGlobal>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvGlobal* FromIndex(int nIndex)
+    static CEnvGlobal* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvGlobal>(nIndex);
+        return CBaseEntity::FromIndex<CEnvGlobal>(iIndex);
     }
 
     static CEnvGlobal* FromIndex(CEntityIndex index)

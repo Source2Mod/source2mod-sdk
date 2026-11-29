@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CMolotovGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMolotovGrenade* FromIndex(int nIndex)
+    static CMolotovGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMolotovGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CMolotovGrenade>(iIndex);
     }
 
     static CMolotovGrenade* FromIndex(CEntityIndex index)

@@ -110,9 +110,9 @@ public:
         return CBaseEntity::New<CChicken>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CChicken* FromIndex(int nIndex)
+    static CChicken* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CChicken>(nIndex);
+        return CBaseEntity::FromIndex<CChicken>(iIndex);
     }
 
     static CChicken* FromIndex(CEntityIndex index)

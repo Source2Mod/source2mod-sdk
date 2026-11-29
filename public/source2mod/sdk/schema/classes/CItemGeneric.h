@@ -115,9 +115,9 @@ public:
         return CBaseEntity::New<CItemGeneric>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemGeneric* FromIndex(int nIndex)
+    static CItemGeneric* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemGeneric>(nIndex);
+        return CBaseEntity::FromIndex<CItemGeneric>(iIndex);
     }
 
     static CItemGeneric* FromIndex(CEntityIndex index)

@@ -368,7 +368,7 @@ public:
 
     /** Parameters, `this` of a member function included (it is the first). */
     virtual int GetParamCount() const = 0;
-    virtual Source2ModType GetParamType(int nIndex) const = 0;
+    virtual Source2ModType GetParamType(int iIndex) const = 0;
 
     /** A virtual: the address comes from the vtable of the object it is called on. */
     virtual bool IsVirtual() const = 0;
@@ -386,7 +386,7 @@ public:
      * Whether a call of this shape matches the gamedata; a mismatch is
      * reported on the console (once per function and shape).
      */
-    virtual bool CheckCall(Source2ModType eReturnType, const Source2ModType* pParams, int nCount) const = 0;
+    virtual bool CheckCall(Source2ModType eReturnType, const Source2ModType* pParams, int iCount) const = 0;
 
     /**
      * Calls it. @p Sig is the function's C++ type with `this` as the first
@@ -541,12 +541,12 @@ public:
      * @param pAddress     The function; nullptr for a virtual.
      * @param ppVtable      For a virtual called through one class's vtable whatever the
      *                    object's class; nullptr to use the object's own.
-     * @param nVtableIndex The slot of a virtual; -1 for a function at @p address.
+     * @param iVtableIndex The slot of a virtual; -1 for a function at @p address.
      * @param bIsMember    Whether the first parameter is `this` (a virtual always is).
      * @param pParams      The parameter types, `this` included.
      */
-    virtual ISource2ModFunction* Create(void* pAddress, void** ppVtable, int nVtableIndex, bool bIsMember,
-                                        Source2ModType eReturnType, const Source2ModType* pParams, int nCount) = 0;
+    virtual ISource2ModFunction* Create(void* pAddress, void** ppVtable, int iVtableIndex, bool bIsMember,
+                                        Source2ModType eReturnType, const Source2ModType* pParams, int iCount) = 0;
 
     /** Frees one from Create() / From*(). One from Find() is left alone. */
     virtual void Destroy(ISource2ModFunction* pFunction) = 0;
@@ -569,8 +569,8 @@ public:
     /// The function a matched call / jmp / lea refers to: the rel32 at
     /// @p offset from the match, relative to the next instruction at
     /// @p nextInstructionOffset (a call or jmp at the start: 1, 5).
-    virtual ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int nOffset,
-                                                       int nNextInstructionOffset, const FunctionTypes& types,
+    virtual ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int iOffset,
+                                                       int iNextInstructionOffset, const FunctionTypes& types,
                                                        const char* pszSection = "") = 0;
 
     /// An exported or debug symbol in a module.
@@ -579,13 +579,13 @@ public:
     /// Slot @p index of one class's vtable (an RTTI name in a module; @p baseName
     /// picks a secondary base's vtable): called on any object, hooked on that
     /// class.
-    virtual ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int nIndex,
+    virtual ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int iIndex,
                                                   const FunctionTypes& types, const char* pszBaseName = "") = 0;
 
     /// Slot @p index of whatever object it is called / hooked on (an engine
     /// interface: FromVirtual(KHook::GetVtableIndex(&ISource2Server::GameFrame), ...)
     /// with HookTarget::Instance(g_pSource2Server)).
-    virtual ISource2ModFunction* FromVirtual(int nIndex, const FunctionTypes& types) = 0;
+    virtual ISource2ModFunction* FromVirtual(int iIndex, const FunctionTypes& types) = 0;
 
     /// A think, touch or use function by its name in an entity class's datamap,
     /// which the game keeps, so no signature is needed; the class's parents are
@@ -621,9 +621,9 @@ public:
     }
 
     template <typename F>
-    ISource2ModFunction* FromVirtual(int nIndex)
+    ISource2ModFunction* FromVirtual(int iIndex)
     {
-        return FromVirtual(nIndex, Source2ModFunctionTypes<F>());
+        return FromVirtual(iIndex, Source2ModFunctionTypes<F>());
     }
 
     template <typename F>
@@ -639,10 +639,10 @@ public:
     }
 
     template <typename F>
-    ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int nOffset, int nNextInstructionOffset,
+    ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int iOffset, int iNextInstructionOffset,
                                                const char* pszSection = "")
     {
-        return FromSignatureRelative(pModule, pszSignature, nOffset, nNextInstructionOffset, Source2ModFunctionTypes<F>(), pszSection);
+        return FromSignatureRelative(pModule, pszSignature, iOffset, iNextInstructionOffset, Source2ModFunctionTypes<F>(), pszSection);
     }
 
     template <typename F>
@@ -652,9 +652,9 @@ public:
     }
 
     template <typename F>
-    ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int nIndex, const char* pszBaseName = "")
+    ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int iIndex, const char* pszBaseName = "")
     {
-        return FromVirtualTable(pModule, pszClassName, nIndex, Source2ModFunctionTypes<F>(), pszBaseName);
+        return FromVirtualTable(pModule, pszClassName, iIndex, Source2ModFunctionTypes<F>(), pszBaseName);
     }
 
     /// A virtual of one class's vtable: its slot and types from the method.

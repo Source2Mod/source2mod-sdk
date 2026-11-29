@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CBeam>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBeam* FromIndex(int nIndex)
+    static CBeam* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBeam>(nIndex);
+        return CBaseEntity::FromIndex<CBeam>(iIndex);
     }
 
     static CBeam* FromIndex(CEntityIndex index)

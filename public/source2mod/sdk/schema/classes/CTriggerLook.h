@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CTriggerLook>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerLook* FromIndex(int nIndex)
+    static CTriggerLook* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerLook>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerLook>(iIndex);
     }
 
     static CTriggerLook* FromIndex(CEntityIndex index)

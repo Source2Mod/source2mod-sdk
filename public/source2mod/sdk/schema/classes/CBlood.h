@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CBlood>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBlood* FromIndex(int nIndex)
+    static CBlood* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBlood>(nIndex);
+        return CBaseEntity::FromIndex<CBlood>(iIndex);
     }
 
     static CBlood* FromIndex(CEntityIndex index)

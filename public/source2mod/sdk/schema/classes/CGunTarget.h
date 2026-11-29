@@ -85,9 +85,9 @@ public:
         return CBaseEntity::New<CGunTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGunTarget* FromIndex(int nIndex)
+    static CGunTarget* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGunTarget>(nIndex);
+        return CBaseEntity::FromIndex<CGunTarget>(iIndex);
     }
 
     static CGunTarget* FromIndex(CEntityIndex index)

@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CSceneListManager>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSceneListManager* FromIndex(int nIndex)
+    static CSceneListManager* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSceneListManager>(nIndex);
+        return CBaseEntity::FromIndex<CSceneListManager>(iIndex);
     }
 
     static CSceneListManager* FromIndex(CEntityIndex index)

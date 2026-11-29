@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CMultiSource>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMultiSource* FromIndex(int nIndex)
+    static CMultiSource* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMultiSource>(nIndex);
+        return CBaseEntity::FromIndex<CMultiSource>(iIndex);
     }
 
     static CMultiSource* FromIndex(CEntityIndex index)

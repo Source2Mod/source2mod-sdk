@@ -51,17 +51,17 @@ namespace
 {
     // The game's object is built into the class's own storage: say so, once,
     // if the running game's class has outgrown it.
-    void CheckStorage(const char* pszClassName, size_t nStorage)
+    void CheckStorage(const char* pszClassName, size_t uStorage)
     {
         const int32_t nSize = schema::GetClassSize(pszClassName);
-        if (nSize > static_cast<int32_t>(nStorage))
-            SOURCE2MOD_SDK_WARNING("%s is %d bytes in the running game, the SDK reserves %zu: update the SDK\n", pszClassName, nSize, nStorage);
+        if (nSize > static_cast<int32_t>(uStorage))
+            SOURCE2MOD_SDK_WARNING("%s is %d bytes in the running game, the SDK reserves %zu: update the SDK\n", pszClassName, nSize, uStorage);
     }
 }
 
-CTakeDamageResult::CTakeDamageResult(float damage)
+CTakeDamageResult::CTakeDamageResult(float flDamage)
 {
-    Init(nullptr, damage);
+    Init(nullptr, flDamage);
 }
 
 CTakeDamageResult::CTakeDamageResult(CTakeDamageInfo* pInfo)
@@ -69,7 +69,7 @@ CTakeDamageResult::CTakeDamageResult(CTakeDamageInfo* pInfo)
     Init(pInfo, pInfo ? static_cast<float>(pInfo->m_flDamage) : 0.f);
 }
 
-void CTakeDamageResult::Init(CTakeDamageInfo* pInfo, float damage)
+void CTakeDamageResult::Init(CTakeDamageInfo* pInfo, float flDamage)
 {
     static const bool s_bHasOps = (CheckStorage("CTakeDamageResult", sizeof(*this)), schema::GetClassOps("CTakeDamageResult") != nullptr);
 
@@ -81,12 +81,12 @@ void CTakeDamageResult::Init(CTakeDamageInfo* pInfo, float damage)
         std::memset(static_cast<void*>(this), 0, sizeof(*this));
 
     m_pOriginatingInfo = pInfo;
-    m_nHealthLost = static_cast<int32_t>(damage);
+    m_nHealthLost = static_cast<int32_t>(flDamage);
     m_nHealthBefore = 0;
-    m_flDamageDealt = damage;
-    m_flPreModifiedDamage = damage;
-    m_nTotalledHealthLost = static_cast<int32_t>(damage);
-    m_flTotalledDamageDealt = damage;
+    m_flDamageDealt = flDamage;
+    m_flPreModifiedDamage = flDamage;
+    m_nTotalledHealthLost = static_cast<int32_t>(flDamage);
+    m_flTotalledDamageDealt = flDamage;
     m_bWasDamageSuppressed = false;
 }
 

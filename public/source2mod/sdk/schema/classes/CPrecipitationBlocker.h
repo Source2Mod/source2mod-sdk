@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPrecipitationBlocker>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPrecipitationBlocker* FromIndex(int nIndex)
+    static CPrecipitationBlocker* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPrecipitationBlocker>(nIndex);
+        return CBaseEntity::FromIndex<CPrecipitationBlocker>(iIndex);
     }
 
     static CPrecipitationBlocker* FromIndex(CEntityIndex index)

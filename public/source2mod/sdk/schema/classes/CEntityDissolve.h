@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CEntityDissolve>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEntityDissolve* FromIndex(int nIndex)
+    static CEntityDissolve* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEntityDissolve>(nIndex);
+        return CBaseEntity::FromIndex<CEntityDissolve>(iIndex);
     }
 
     static CEntityDissolve* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CRulePointEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRulePointEntity* FromIndex(int nIndex)
+    static CRulePointEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRulePointEntity>(nIndex);
+        return CBaseEntity::FromIndex<CRulePointEntity>(iIndex);
     }
 
     static CRulePointEntity* FromIndex(CEntityIndex index)

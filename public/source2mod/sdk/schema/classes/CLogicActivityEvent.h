@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CLogicActivityEvent>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicActivityEvent* FromIndex(int nIndex)
+    static CLogicActivityEvent* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicActivityEvent>(nIndex);
+        return CBaseEntity::FromIndex<CLogicActivityEvent>(iIndex);
     }
 
     static CLogicActivityEvent* FromIndex(CEntityIndex index)

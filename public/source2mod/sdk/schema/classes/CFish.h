@@ -105,9 +105,9 @@ public:
         return CBaseEntity::New<CFish>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFish* FromIndex(int nIndex)
+    static CFish* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFish>(nIndex);
+        return CBaseEntity::FromIndex<CFish>(iIndex);
     }
 
     static CFish* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CInfoParticleTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoParticleTarget* FromIndex(int nIndex)
+    static CInfoParticleTarget* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoParticleTarget>(nIndex);
+        return CBaseEntity::FromIndex<CInfoParticleTarget>(iIndex);
     }
 
     static CInfoParticleTarget* FromIndex(CEntityIndex index)

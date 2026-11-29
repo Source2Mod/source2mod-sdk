@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<SpawnPoint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static SpawnPoint* FromIndex(int nIndex)
+    static SpawnPoint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<SpawnPoint>(nIndex);
+        return CBaseEntity::FromIndex<SpawnPoint>(iIndex);
     }
 
     static SpawnPoint* FromIndex(CEntityIndex index)

@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CCSGO_TeamPreviewCharacterPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSGO_TeamPreviewCharacterPosition* FromIndex(int nIndex)
+    static CCSGO_TeamPreviewCharacterPosition* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_TeamPreviewCharacterPosition>(nIndex);
+        return CBaseEntity::FromIndex<CCSGO_TeamPreviewCharacterPosition>(iIndex);
     }
 
     static CCSGO_TeamPreviewCharacterPosition* FromIndex(CEntityIndex index)

@@ -119,9 +119,9 @@ public:
         return CBaseEntity::New<CRagdollProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollProp* FromIndex(int nIndex)
+    static CRagdollProp* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollProp>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollProp>(iIndex);
     }
 
     static CRagdollProp* FromIndex(CEntityIndex index)

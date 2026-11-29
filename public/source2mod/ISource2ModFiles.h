@@ -106,17 +106,17 @@ public:
 
     /// The value as text; valid until the key changes. @p def when there is none.
     virtual const char* GetString(const char* pszKey = nullptr, const char* pszDef = "") = 0;
-    virtual int GetInt(const char* pszKey = nullptr, int nDef = 0) = 0;
+    virtual int GetInt(const char* pszKey = nullptr, int iDef = 0) = 0;
     virtual float GetFloat(const char* pszKey = nullptr, float flDef = 0.0f) = 0;
-    virtual uint64_t GetUint64(const char* pszKey = nullptr, uint64_t nDef = 0) = 0;
+    virtual uint64_t GetUint64(const char* pszKey = nullptr, uint64_t uDef = 0) = 0;
     /// r | g << 8 | b << 16 | a << 24 (a "r g b a" string reads too).
-    virtual uint32_t GetColor(const char* pszKey = nullptr, uint32_t nDef = 0) = 0;
+    virtual uint32_t GetColor(const char* pszKey = nullptr, uint32_t uDef = 0) = 0;
 
     virtual void SetString(const char* pszKey, const char* pszValue) = 0;
-    virtual void SetInt(const char* pszKey, int nValue) = 0;
+    virtual void SetInt(const char* pszKey, int iValue) = 0;
     virtual void SetFloat(const char* pszKey, float flValue) = 0;
-    virtual void SetUint64(const char* pszKey, uint64_t nValue) = 0;
-    virtual void SetColor(const char* pszKey, uint32_t nRgba) = 0;
+    virtual void SetUint64(const char* pszKey, uint64_t uValue) = 0;
+    virtual void SetColor(const char* pszKey, uint32_t uRgba) = 0;
 
     /// Removes a key under this one. @return false when it was not there.
     virtual bool RemoveKey(const char* pszKey) = 0;
@@ -138,7 +138,7 @@ public:
     /// Writes this key and everything under it in Valve's layout.
     virtual bool SaveToFile(const char* pszPath, bool bEscapes = false) = 0;
     /// @return The text's length; at most @p maxlen - 1 bytes are written.
-    virtual size_t SaveToString(char* pszBuffer, size_t nMaxlen, bool bEscapes = false) = 0;
+    virtual size_t SaveToString(char* pszBuffer, size_t uMaxlen, bool bEscapes = false) = 0;
 
     /// Frees a tree from CreateKeyValues or Clone (only a root).
     virtual void Release() = 0;
@@ -186,7 +186,7 @@ public:
     virtual ESource2ModKvParseResult OnEnterSection(const char* pszName, bool bQuoted) { return SOURCE2MOD_KVPARSE_CONTINUE; }
     virtual ESource2ModKvParseResult OnKeyValue(const char* pszKey, const char* pszValue, bool bKeyQuoted, bool bValueQuoted) { return SOURCE2MOD_KVPARSE_CONTINUE; }
     virtual ESource2ModKvParseResult OnLeaveSection() { return SOURCE2MOD_KVPARSE_CONTINUE; }
-    virtual ESource2ModKvParseResult OnRawLine(const char* pszLine, int nLineNumber) { return SOURCE2MOD_KVPARSE_CONTINUE; }
+    virtual ESource2ModKvParseResult OnRawLine(const char* pszLine, int iLineNumber) { return SOURCE2MOD_KVPARSE_CONTINUE; }
     virtual void OnEnd(bool bHalted, bool bFailed) {}
 };
 
@@ -217,7 +217,7 @@ public:
     /// The whole file. @return false when it cannot be read.
     virtual bool ReadFile(const char* pszPath, std::string& strContents) = 0;
     /// Creates or replaces (or appends to) a file; missing folders are made.
-    virtual bool WriteFile(const char* pszPath, const void* pData, size_t nSize, bool bAppend = false) = 0;
+    virtual bool WriteFile(const char* pszPath, const void* pData, size_t uSize, bool bAppend = false) = 0;
 
     virtual bool DeleteFile(const char* pszPath) = 0;
     virtual bool RenameFile(const char* pszFrom, const char* pszTo) = 0;

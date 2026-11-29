@@ -86,9 +86,9 @@ public:
         return CBaseEntity::New<CPhysFixed>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysFixed* FromIndex(int nIndex)
+    static CPhysFixed* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysFixed>(nIndex);
+        return CBaseEntity::FromIndex<CPhysFixed>(iIndex);
     }
 
     static CPhysFixed* FromIndex(CEntityIndex index)

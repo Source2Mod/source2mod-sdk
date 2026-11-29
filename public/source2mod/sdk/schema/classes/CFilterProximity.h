@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFilterProximity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterProximity* FromIndex(int nIndex)
+    static CFilterProximity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterProximity>(nIndex);
+        return CBaseEntity::FromIndex<CFilterProximity>(iIndex);
     }
 
     static CFilterProximity* FromIndex(CEntityIndex index)

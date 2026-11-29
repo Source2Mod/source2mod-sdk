@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CItemKevlar>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemKevlar* FromIndex(int nIndex)
+    static CItemKevlar* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemKevlar>(nIndex);
+        return CBaseEntity::FromIndex<CItemKevlar>(iIndex);
     }
 
     static CItemKevlar* FromIndex(CEntityIndex index)

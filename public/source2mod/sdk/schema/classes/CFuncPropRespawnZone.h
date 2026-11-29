@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CFuncPropRespawnZone>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncPropRespawnZone* FromIndex(int nIndex)
+    static CFuncPropRespawnZone* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncPropRespawnZone>(nIndex);
+        return CBaseEntity::FromIndex<CFuncPropRespawnZone>(iIndex);
     }
 
     static CFuncPropRespawnZone* FromIndex(CEntityIndex index)

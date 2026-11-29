@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CPointProximitySensor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointProximitySensor* FromIndex(int nIndex)
+    static CPointProximitySensor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointProximitySensor>(nIndex);
+        return CBaseEntity::FromIndex<CPointProximitySensor>(iIndex);
     }
 
     static CPointProximitySensor* FromIndex(CEntityIndex index)

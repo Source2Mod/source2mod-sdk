@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CCSPetPlacement>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSPetPlacement* FromIndex(int nIndex)
+    static CCSPetPlacement* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSPetPlacement>(nIndex);
+        return CBaseEntity::FromIndex<CCSPetPlacement>(iIndex);
     }
 
     static CCSPetPlacement* FromIndex(CEntityIndex index)

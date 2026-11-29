@@ -198,9 +198,9 @@ public:
         return CBaseEntity::New<CFuncMover>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncMover* FromIndex(int nIndex)
+    static CFuncMover* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMover>(nIndex);
+        return CBaseEntity::FromIndex<CFuncMover>(iIndex);
     }
 
     static CFuncMover* FromIndex(CEntityIndex index)

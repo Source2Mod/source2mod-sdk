@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CBaseAnimGraphAlias_baseanimating>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseAnimGraphAlias_baseanimating* FromIndex(int nIndex)
+    static CBaseAnimGraphAlias_baseanimating* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseAnimGraphAlias_baseanimating>(nIndex);
+        return CBaseEntity::FromIndex<CBaseAnimGraphAlias_baseanimating>(iIndex);
     }
 
     static CBaseAnimGraphAlias_baseanimating* FromIndex(CEntityIndex index)

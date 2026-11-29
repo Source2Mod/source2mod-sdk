@@ -77,9 +77,9 @@ public:
         return CBaseEntity::New<CGameRulesProxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CGameRulesProxy* FromIndex(int nIndex)
+    static CGameRulesProxy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CGameRulesProxy>(nIndex);
+        return CBaseEntity::FromIndex<CGameRulesProxy>(iIndex);
     }
 
     static CGameRulesProxy* FromIndex(CEntityIndex index)

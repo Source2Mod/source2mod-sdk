@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CRagdollPropAlias_physics_prop_ragdoll>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(int nIndex)
+    static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollPropAlias_physics_prop_ragdoll>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollPropAlias_physics_prop_ragdoll>(iIndex);
     }
 
     static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(CEntityIndex index)

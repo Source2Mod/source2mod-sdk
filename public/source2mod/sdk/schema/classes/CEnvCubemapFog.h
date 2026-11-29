@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CEnvCubemapFog>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvCubemapFog* FromIndex(int nIndex)
+    static CEnvCubemapFog* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCubemapFog>(nIndex);
+        return CBaseEntity::FromIndex<CEnvCubemapFog>(iIndex);
     }
 
     static CEnvCubemapFog* FromIndex(CEntityIndex index)

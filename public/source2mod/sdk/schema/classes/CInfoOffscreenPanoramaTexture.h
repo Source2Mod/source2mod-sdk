@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CInfoOffscreenPanoramaTexture>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CInfoOffscreenPanoramaTexture* FromIndex(int nIndex)
+    static CInfoOffscreenPanoramaTexture* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CInfoOffscreenPanoramaTexture>(nIndex);
+        return CBaseEntity::FromIndex<CInfoOffscreenPanoramaTexture>(iIndex);
     }
 
     static CInfoOffscreenPanoramaTexture* FromIndex(CEntityIndex index)

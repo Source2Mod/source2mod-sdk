@@ -128,10 +128,10 @@ public:
     /**
      * @brief Allocates a network message by its numeric ID.
      *
-     * @param nMsgid Message ID.
+     * @param iMsgid Message ID.
      * @return Opaque message pointer, or nullptr on failure.
      */
-    virtual void* AllocateNetMessageByID(int nMsgid) = 0;
+    virtual void* AllocateNetMessageByID(int iMsgid) = 0;
 
     /**
      * @brief Allocates a network message by a partial name match.
@@ -162,49 +162,49 @@ public:
     ========================= */
 
     virtual int GetInt32(void* pMsg, const char* pszFieldName) = 0;
-    virtual int GetRepeatedInt32(void* pMsg, const char* pszFieldName, int nIndex) = 0;
-    virtual void SetInt32(void* pMsg, const char* pszFieldName, int nValue) = 0;
-    virtual void SetRepeatedInt32(void* pMsg, const char* pszFieldName, int nIndex, int nValue) = 0;
-    virtual void AddInt32(void* pMsg, const char* pszFieldName, int nValue) = 0;
+    virtual int GetRepeatedInt32(void* pMsg, const char* pszFieldName, int iIndex) = 0;
+    virtual void SetInt32(void* pMsg, const char* pszFieldName, int iValue) = 0;
+    virtual void SetRepeatedInt32(void* pMsg, const char* pszFieldName, int iIndex, int iValue) = 0;
+    virtual void AddInt32(void* pMsg, const char* pszFieldName, int iValue) = 0;
 
     /* =========================
     int64
     ========================= */
 
     virtual int64_t GetInt64(void* pMsg, const char* pszFieldName) = 0;
-    virtual int64_t GetRepeatedInt64(void* pMsg, const char* pszFieldName, int nIndex) = 0;
-    virtual void SetInt64(void* pMsg, const char* pszFieldName, int64_t nValue) = 0;
-    virtual void SetRepeatedInt64(void* pMsg, const char* pszFieldName, int nIndex, int64_t nValue) = 0;
-    virtual void AddInt64(void* pMsg, const char* pszFieldName, int64_t nValue) = 0;
+    virtual int64_t GetRepeatedInt64(void* pMsg, const char* pszFieldName, int iIndex) = 0;
+    virtual void SetInt64(void* pMsg, const char* pszFieldName, int64_t iValue) = 0;
+    virtual void SetRepeatedInt64(void* pMsg, const char* pszFieldName, int iIndex, int64_t iValue) = 0;
+    virtual void AddInt64(void* pMsg, const char* pszFieldName, int64_t iValue) = 0;
 
     /* =========================
     uint32
     ========================= */
 
     virtual uint32_t GetUInt32(void* pMsg, const char* pszFieldName) = 0;
-    virtual uint32_t GetRepeatedUInt32(void* pMsg, const char* pszFieldName, int nIndex) = 0;
-    virtual void SetUInt32(void* pMsg, const char* pszFieldName, uint32_t nValue) = 0;
-    virtual void SetRepeatedUInt32(void* pMsg, const char* pszFieldName, int nIndex, uint32_t nValue) = 0;
-    virtual void AddUInt32(void* pMsg, const char* pszFieldName, uint32_t nValue) = 0;
+    virtual uint32_t GetRepeatedUInt32(void* pMsg, const char* pszFieldName, int iIndex) = 0;
+    virtual void SetUInt32(void* pMsg, const char* pszFieldName, uint32_t uValue) = 0;
+    virtual void SetRepeatedUInt32(void* pMsg, const char* pszFieldName, int iIndex, uint32_t uValue) = 0;
+    virtual void AddUInt32(void* pMsg, const char* pszFieldName, uint32_t uValue) = 0;
 
     /* =========================
     uint64
     ========================= */
 
     virtual uint64_t GetUInt64(void* pMsg, const char* pszFieldName) = 0;
-    virtual uint64_t GetRepeatedUInt64(void* pMsg, const char* pszFieldName, int nIndex) = 0;
-    virtual void SetUInt64(void* pMsg, const char* pszFieldName, uint64_t nValue) = 0;
-    virtual void SetRepeatedUInt64(void* pMsg, const char* pszFieldName, int nIndex, uint64_t nValue) = 0;
-    virtual void AddUInt64(void* pMsg, const char* pszFieldName, uint64_t nValue) = 0;
+    virtual uint64_t GetRepeatedUInt64(void* pMsg, const char* pszFieldName, int iIndex) = 0;
+    virtual void SetUInt64(void* pMsg, const char* pszFieldName, uint64_t uValue) = 0;
+    virtual void SetRepeatedUInt64(void* pMsg, const char* pszFieldName, int iIndex, uint64_t uValue) = 0;
+    virtual void AddUInt64(void* pMsg, const char* pszFieldName, uint64_t uValue) = 0;
 
     /* =========================
     bool
     ========================= */
 
     virtual bool GetBool(void* pMsg, const char* pszFieldName) = 0;
-    virtual bool GetRepeatedBool(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual bool GetRepeatedBool(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetBool(void* pMsg, const char* pszFieldName, bool bValue) = 0;
-    virtual void SetRepeatedBool(void* pMsg, const char* pszFieldName, int nIndex, bool bValue) = 0;
+    virtual void SetRepeatedBool(void* pMsg, const char* pszFieldName, int iIndex, bool bValue) = 0;
     virtual void AddBool(void* pMsg, const char* pszFieldName, bool bValue) = 0;
 
     /* =========================
@@ -212,9 +212,9 @@ public:
     ========================= */
 
     virtual float GetFloat(void* pMsg, const char* pszFieldName) = 0;
-    virtual float GetRepeatedFloat(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual float GetRepeatedFloat(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetFloat(void* pMsg, const char* pszFieldName, float flValue) = 0;
-    virtual void SetRepeatedFloat(void* pMsg, const char* pszFieldName, int nIndex, float flValue) = 0;
+    virtual void SetRepeatedFloat(void* pMsg, const char* pszFieldName, int iIndex, float flValue) = 0;
     virtual void AddFloat(void* pMsg, const char* pszFieldName, float flValue) = 0;
 
     /* =========================
@@ -222,9 +222,9 @@ public:
     ========================= */
 
     virtual double GetDouble(void* pMsg, const char* pszFieldName) = 0;
-    virtual double GetRepeatedDouble(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual double GetRepeatedDouble(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetDouble(void* pMsg, const char* pszFieldName, double flValue) = 0;
-    virtual void SetRepeatedDouble(void* pMsg, const char* pszFieldName, int nIndex, double flValue) = 0;
+    virtual void SetRepeatedDouble(void* pMsg, const char* pszFieldName, int iIndex, double flValue) = 0;
     virtual void AddDouble(void* pMsg, const char* pszFieldName, double flValue) = 0;
 
     /* =========================
@@ -232,9 +232,9 @@ public:
     ========================= */
 
     virtual std::string GetString(void* pMsg, const char* pszFieldName) = 0;
-    virtual std::string GetRepeatedString(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual std::string GetRepeatedString(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetString(void* pMsg, const char* pszFieldName, const char* pszValue) = 0;
-    virtual void SetRepeatedString(void* pMsg, const char* pszFieldName, int nIndex, const char* pszValue) = 0;
+    virtual void SetRepeatedString(void* pMsg, const char* pszFieldName, int iIndex, const char* pszValue) = 0;
     virtual void AddString(void* pMsg, const char* pszFieldName, const char* pszValue) = 0;
 
     /* =========================
@@ -242,9 +242,9 @@ public:
     ========================= */
 
     virtual Vector2D GetVector2D(void* pMsg, const char* pszFieldName) = 0;
-    virtual Vector2D GetRepeatedVector2D(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual Vector2D GetRepeatedVector2D(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetVector2D(void* pMsg, const char* pszFieldName, Vector2D vecValue) = 0;
-    virtual void SetRepeatedVector2D(void* pMsg, const char* pszFieldName, int nIndex, Vector2D vecValue) = 0;
+    virtual void SetRepeatedVector2D(void* pMsg, const char* pszFieldName, int iIndex, Vector2D vecValue) = 0;
     virtual void AddVector2D(void* pMsg, const char* pszFieldName, Vector2D vecValue) = 0;
 
     /* =========================
@@ -252,9 +252,9 @@ public:
     ========================= */
 
     virtual Vector GetVector(void* pMsg, const char* pszFieldName) = 0;
-    virtual Vector GetRepeatedVector(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual Vector GetRepeatedVector(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetVector(void* pMsg, const char* pszFieldName, Vector vecValue) = 0;
-    virtual void SetRepeatedVector(void* pMsg, const char* pszFieldName, int nIndex, Vector vecValue) = 0;
+    virtual void SetRepeatedVector(void* pMsg, const char* pszFieldName, int iIndex, Vector vecValue) = 0;
     virtual void AddVector(void* pMsg, const char* pszFieldName, Vector vecValue) = 0;
 
     /* =========================
@@ -262,9 +262,9 @@ public:
     ========================= */
 
     virtual Color GetColor(void* pMsg, const char* pszFieldName) = 0;
-    virtual Color GetRepeatedColor(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual Color GetRepeatedColor(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetColor(void* pMsg, const char* pszFieldName, Color clrValue) = 0;
-    virtual void SetRepeatedColor(void* pMsg, const char* pszFieldName, int nIndex, Color clrValue) = 0;
+    virtual void SetRepeatedColor(void* pMsg, const char* pszFieldName, int iIndex, Color clrValue) = 0;
     virtual void AddColor(void* pMsg, const char* pszFieldName, Color clrValue) = 0;
 
     /* =========================
@@ -272,9 +272,9 @@ public:
     ========================= */
 
     virtual QAngle GetQAngle(void* pMsg, const char* pszFieldName) = 0;
-    virtual QAngle GetRepeatedQAngle(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual QAngle GetRepeatedQAngle(void* pMsg, const char* pszFieldName, int iIndex) = 0;
     virtual void SetQAngle(void* pMsg, const char* pszFieldName, QAngle angValue) = 0;
-    virtual void SetRepeatedQAngle(void* pMsg, const char* pszFieldName, int nIndex, QAngle angValue) = 0;
+    virtual void SetRepeatedQAngle(void* pMsg, const char* pszFieldName, int iIndex, QAngle angValue) = 0;
     virtual void AddQAngle(void* pMsg, const char* pszFieldName, QAngle angValue) = 0;
 
     /* =========================
@@ -288,10 +288,10 @@ public:
      * @return Number of bytes in the field.
      */
     virtual int GetBytes(uint8_t* pOut, void* pMsg, const char* pszFieldName) = 0;
-    virtual int GetRepeatedBytes(uint8_t* pOut, void* pMsg, const char* pszFieldName, int nIndex) = 0;
-    virtual void SetBytes(void* pMsg, const char* pszFieldName, const char* pszValue, int nValueLength) = 0;
-    virtual void SetRepeatedBytes(void* pMsg, const char* pszFieldName, int nIndex, const char* pszValue, int nValueLength) = 0;
-    virtual void AddBytes(void* pMsg, const char* pszFieldName, const char* pszValue, int nValueLength) = 0;
+    virtual int GetRepeatedBytes(uint8_t* pOut, void* pMsg, const char* pszFieldName, int iIndex) = 0;
+    virtual void SetBytes(void* pMsg, const char* pszFieldName, const char* pszValue, int iValueLength) = 0;
+    virtual void SetRepeatedBytes(void* pMsg, const char* pszFieldName, int iIndex, const char* pszValue, int iValueLength) = 0;
+    virtual void AddBytes(void* pMsg, const char* pszFieldName, const char* pszValue, int iValueLength) = 0;
 
     /* =========================
     Nested messages
@@ -305,7 +305,7 @@ public:
     /**
      * @brief Returns a mutable pointer to a repeated nested message element.
      */
-    virtual void* GetRepeatedNestedMessage(void* pMsg, const char* pszFieldName, int nIndex) = 0;
+    virtual void* GetRepeatedNestedMessage(void* pMsg, const char* pszFieldName, int iIndex) = 0;
 
     /**
      * @brief Appends a new element to a repeated nested message field and returns it.
@@ -332,19 +332,19 @@ public:
      * @brief Sends a network message to a single player.
      *
      * @param pMsg      Allocated message to send (not freed by this call).
-     * @param nMsgid    Message ID matching the allocation.
+     * @param iMsgid    Message ID matching the allocation.
      * @param playerid Recipient slot index.
      */
-    virtual void SendMessage(void* pMsg, int nMsgid, CPlayerSlot slot) = 0;
+    virtual void SendMessage(void* pMsg, int iMsgid, CPlayerSlot slot) = 0;
 
     /**
      * @brief Sends a network message to a set of players.
      *
      * @param pMsg        Allocated message to send (not freed by this call).
-     * @param nMsgid      Message ID matching the allocation.
-     * @param nPlayermask 64-bit bitmask; bit N = slot N.
+     * @param iMsgid      Message ID matching the allocation.
+     * @param uPlayermask 64-bit bitmask; bit N = slot N.
      */
-    virtual void SendMessageToPlayers(void* pMsg, int nMsgid, uint64_t nPlayermask) = 0;
+    virtual void SendMessageToPlayers(void* pMsg, int iMsgid, uint64_t uPlayermask) = 0;
 
     /* =========================
     Hooks
@@ -377,7 +377,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookServerMessage(Source2ModNetMessageHookId nId) = 0;
+    virtual bool UnhookServerMessage(Source2ModNetMessageHookId iId) = 0;
 
     /**
      * @brief Hooks incoming client-to-server messages (as HookServerMessage()).
@@ -399,7 +399,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookClientMessage(Source2ModNetMessageHookId nId) = 0;
+    virtual bool UnhookClientMessage(Source2ModNetMessageHookId iId) = 0;
 
     /**
      * @brief Hooks internal server-side message sends, per client (as
@@ -422,7 +422,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookServerInternalMessage(Source2ModNetMessageHookId nId) = 0;
+    virtual bool UnhookServerInternalMessage(Source2ModNetMessageHookId iId) = 0;
 };
 
 /**

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CBaseDMStart>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseDMStart* FromIndex(int nIndex)
+    static CBaseDMStart* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseDMStart>(nIndex);
+        return CBaseEntity::FromIndex<CBaseDMStart>(iIndex);
     }
 
     static CBaseDMStart* FromIndex(CEntityIndex index)

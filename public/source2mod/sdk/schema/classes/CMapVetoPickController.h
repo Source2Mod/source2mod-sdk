@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CMapVetoPickController>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMapVetoPickController* FromIndex(int nIndex)
+    static CMapVetoPickController* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMapVetoPickController>(nIndex);
+        return CBaseEntity::FromIndex<CMapVetoPickController>(iIndex);
     }
 
     static CMapVetoPickController* FromIndex(CEntityIndex index)

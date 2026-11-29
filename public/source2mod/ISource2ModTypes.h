@@ -146,11 +146,11 @@ public:
     }
 
 private:
-    void Key(const void* pObject, const void* pBytes, std::size_t nSize)
+    void Key(const void* pObject, const void* pBytes, std::size_t uSize)
     {
         static_assert(sizeof(void (Source2ModCallback::*)()) <= sizeof(m_key), "member pointer too large");
         m_object = pObject;
-        std::memcpy(m_key, pBytes, nSize < sizeof(m_key) ? nSize : sizeof(m_key));
+        std::memcpy(m_key, pBytes, uSize < sizeof(m_key) ? uSize : sizeof(m_key));
         m_keyed = true;
     }
 
@@ -229,16 +229,16 @@ inline FN ResolveHookChain(FN fn, HookChain eChain)
  * slot holds, or, for HookChain::Bypass, the original behind both a vtable hook
  * on the slot and a detour on the function it points at.
  */
-inline void* ResolveHookChainVirtual(void* pThis, int nIndex, HookChain eChain)
+inline void* ResolveHookChainVirtual(void* pThis, int iIndex, HookChain eChain)
 {
     void** pVTable = pThis ? *static_cast<void***>(pThis) : nullptr;
-    if (!pVTable || nIndex < 0)
+    if (!pVTable || iIndex < 0)
         return nullptr;
 
     if (eChain != HookChain::Bypass)
-        return pVTable[nIndex];
+        return pVTable[iIndex];
 
-    return KHook::FindOriginal(KHook::FindOriginalVirtual(pVTable, nIndex));
+    return KHook::FindOriginal(KHook::FindOriginalVirtual(pVTable, iIndex));
 }
 
 

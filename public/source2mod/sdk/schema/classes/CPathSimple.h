@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CPathSimple>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPathSimple* FromIndex(int nIndex)
+    static CPathSimple* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPathSimple>(nIndex);
+        return CBaseEntity::FromIndex<CPathSimple>(iIndex);
     }
 
     static CPathSimple* FromIndex(CEntityIndex index)

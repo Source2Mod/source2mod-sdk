@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CMessageEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMessageEntity* FromIndex(int nIndex)
+    static CMessageEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMessageEntity>(nIndex);
+        return CBaseEntity::FromIndex<CMessageEntity>(iIndex);
     }
 
     static CMessageEntity* FromIndex(CEntityIndex index)

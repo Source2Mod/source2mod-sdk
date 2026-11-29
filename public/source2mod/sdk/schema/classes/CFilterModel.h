@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CFilterModel>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFilterModel* FromIndex(int nIndex)
+    static CFilterModel* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFilterModel>(nIndex);
+        return CBaseEntity::FromIndex<CFilterModel>(iIndex);
     }
 
     static CFilterModel* FromIndex(CEntityIndex index)

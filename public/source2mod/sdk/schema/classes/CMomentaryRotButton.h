@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CMomentaryRotButton>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CMomentaryRotButton* FromIndex(int nIndex)
+    static CMomentaryRotButton* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CMomentaryRotButton>(nIndex);
+        return CBaseEntity::FromIndex<CMomentaryRotButton>(iIndex);
     }
 
     static CMomentaryRotButton* FromIndex(CEntityIndex index)

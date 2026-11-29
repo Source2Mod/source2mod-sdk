@@ -105,9 +105,9 @@ public:
         return CBaseEntity::New<CParticleSystem>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CParticleSystem* FromIndex(int nIndex)
+    static CParticleSystem* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CParticleSystem>(nIndex);
+        return CBaseEntity::FromIndex<CParticleSystem>(iIndex);
     }
 
     static CParticleSystem* FromIndex(CEntityIndex index)

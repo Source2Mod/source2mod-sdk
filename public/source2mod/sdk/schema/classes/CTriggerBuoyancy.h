@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CTriggerBuoyancy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerBuoyancy* FromIndex(int nIndex)
+    static CTriggerBuoyancy* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBuoyancy>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerBuoyancy>(iIndex);
     }
 
     static CTriggerBuoyancy* FromIndex(CEntityIndex index)

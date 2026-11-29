@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CModelPointEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CModelPointEntity* FromIndex(int nIndex)
+    static CModelPointEntity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CModelPointEntity>(nIndex);
+        return CBaseEntity::FromIndex<CModelPointEntity>(iIndex);
     }
 
     static CModelPointEntity* FromIndex(CEntityIndex index)

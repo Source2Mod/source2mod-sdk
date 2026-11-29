@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CItemDogtags>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CItemDogtags* FromIndex(int nIndex)
+    static CItemDogtags* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CItemDogtags>(nIndex);
+        return CBaseEntity::FromIndex<CItemDogtags>(iIndex);
     }
 
     static CItemDogtags* FromIndex(CEntityIndex index)

@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CFlashbang>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFlashbang* FromIndex(int nIndex)
+    static CFlashbang* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFlashbang>(nIndex);
+        return CBaseEntity::FromIndex<CFlashbang>(iIndex);
     }
 
     static CFlashbang* FromIndex(CEntityIndex index)

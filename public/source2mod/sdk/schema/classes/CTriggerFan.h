@@ -106,9 +106,9 @@ public:
         return CBaseEntity::New<CTriggerFan>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerFan* FromIndex(int nIndex)
+    static CTriggerFan* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerFan>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerFan>(iIndex);
     }
 
     static CTriggerFan* FromIndex(CEntityIndex index)

@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CShower>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CShower* FromIndex(int nIndex)
+    static CShower* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CShower>(nIndex);
+        return CBaseEntity::FromIndex<CShower>(iIndex);
     }
 
     static CShower* FromIndex(CEntityIndex index)

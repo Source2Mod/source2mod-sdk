@@ -89,9 +89,9 @@ public:
         return CBaseEntity::New<CEnvDecal>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEnvDecal* FromIndex(int nIndex)
+    static CEnvDecal* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEnvDecal>(nIndex);
+        return CBaseEntity::FromIndex<CEnvDecal>(iIndex);
     }
 
     static CEnvDecal* FromIndex(CEntityIndex index)

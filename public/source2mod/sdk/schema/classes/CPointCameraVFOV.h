@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CPointCameraVFOV>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointCameraVFOV* FromIndex(int nIndex)
+    static CPointCameraVFOV* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointCameraVFOV>(nIndex);
+        return CBaseEntity::FromIndex<CPointCameraVFOV>(iIndex);
     }
 
     static CPointCameraVFOV* FromIndex(CEntityIndex index)

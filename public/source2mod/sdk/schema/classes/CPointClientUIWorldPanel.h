@@ -104,9 +104,9 @@ public:
         return CBaseEntity::New<CPointClientUIWorldPanel>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointClientUIWorldPanel* FromIndex(int nIndex)
+    static CPointClientUIWorldPanel* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointClientUIWorldPanel>(nIndex);
+        return CBaseEntity::FromIndex<CPointClientUIWorldPanel>(iIndex);
     }
 
     static CPointClientUIWorldPanel* FromIndex(CEntityIndex index)

@@ -91,9 +91,9 @@ public:
         return CBaseEntity::New<CFuncConveyor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CFuncConveyor* FromIndex(int nIndex)
+    static CFuncConveyor* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CFuncConveyor>(nIndex);
+        return CBaseEntity::FromIndex<CFuncConveyor>(iIndex);
     }
 
     static CFuncConveyor* FromIndex(CEntityIndex index)

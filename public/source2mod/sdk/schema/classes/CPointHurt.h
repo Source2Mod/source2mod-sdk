@@ -87,9 +87,9 @@ public:
         return CBaseEntity::New<CPointHurt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointHurt* FromIndex(int nIndex)
+    static CPointHurt* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointHurt>(nIndex);
+        return CBaseEntity::FromIndex<CPointHurt>(iIndex);
     }
 
     static CPointHurt* FromIndex(CEntityIndex index)

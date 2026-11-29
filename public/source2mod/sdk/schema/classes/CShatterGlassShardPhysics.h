@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CShatterGlassShardPhysics>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CShatterGlassShardPhysics* FromIndex(int nIndex)
+    static CShatterGlassShardPhysics* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CShatterGlassShardPhysics>(nIndex);
+        return CBaseEntity::FromIndex<CShatterGlassShardPhysics>(iIndex);
     }
 
     static CShatterGlassShardPhysics* FromIndex(CEntityIndex index)

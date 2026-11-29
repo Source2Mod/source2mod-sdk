@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CBaseGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CBaseGrenade* FromIndex(int nIndex)
+    static CBaseGrenade* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CBaseGrenade>(nIndex);
+        return CBaseEntity::FromIndex<CBaseGrenade>(iIndex);
     }
 
     static CBaseGrenade* FromIndex(CEntityIndex index)

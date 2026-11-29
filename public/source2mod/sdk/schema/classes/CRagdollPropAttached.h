@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CRagdollPropAttached>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CRagdollPropAttached* FromIndex(int nIndex)
+    static CRagdollPropAttached* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollPropAttached>(nIndex);
+        return CBaseEntity::FromIndex<CRagdollPropAttached>(iIndex);
     }
 
     static CRagdollPropAttached* FromIndex(CEntityIndex index)

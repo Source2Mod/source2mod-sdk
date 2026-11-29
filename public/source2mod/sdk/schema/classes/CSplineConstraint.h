@@ -96,9 +96,9 @@ public:
         return CBaseEntity::New<CSplineConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CSplineConstraint* FromIndex(int nIndex)
+    static CSplineConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CSplineConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CSplineConstraint>(iIndex);
     }
 
     static CSplineConstraint* FromIndex(CEntityIndex index)

@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CTriggerActiveWeaponDetect>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerActiveWeaponDetect* FromIndex(int nIndex)
+    static CTriggerActiveWeaponDetect* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerActiveWeaponDetect>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerActiveWeaponDetect>(iIndex);
     }
 
     static CTriggerActiveWeaponDetect* FromIndex(CEntityIndex index)

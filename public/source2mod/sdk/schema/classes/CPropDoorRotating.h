@@ -101,9 +101,9 @@ public:
         return CBaseEntity::New<CPropDoorRotating>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPropDoorRotating* FromIndex(int nIndex)
+    static CPropDoorRotating* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPropDoorRotating>(nIndex);
+        return CBaseEntity::FromIndex<CPropDoorRotating>(iIndex);
     }
 
     static CPropDoorRotating* FromIndex(CEntityIndex index)

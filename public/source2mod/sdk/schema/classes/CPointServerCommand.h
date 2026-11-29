@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CPointServerCommand>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointServerCommand* FromIndex(int nIndex)
+    static CPointServerCommand* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointServerCommand>(nIndex);
+        return CBaseEntity::FromIndex<CPointServerCommand>(iIndex);
     }
 
     static CPointServerCommand* FromIndex(CEntityIndex index)

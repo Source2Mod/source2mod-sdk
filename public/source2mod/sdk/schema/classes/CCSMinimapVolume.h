@@ -79,9 +79,9 @@ public:
         return CBaseEntity::New<CCSMinimapVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CCSMinimapVolume* FromIndex(int nIndex)
+    static CCSMinimapVolume* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CCSMinimapVolume>(nIndex);
+        return CBaseEntity::FromIndex<CCSMinimapVolume>(iIndex);
     }
 
     static CCSMinimapVolume* FromIndex(CEntityIndex index)

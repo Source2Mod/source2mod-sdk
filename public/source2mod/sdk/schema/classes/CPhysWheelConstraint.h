@@ -92,9 +92,9 @@ public:
         return CBaseEntity::New<CPhysWheelConstraint>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysWheelConstraint* FromIndex(int nIndex)
+    static CPhysWheelConstraint* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysWheelConstraint>(nIndex);
+        return CBaseEntity::FromIndex<CPhysWheelConstraint>(iIndex);
     }
 
     static CPhysWheelConstraint* FromIndex(CEntityIndex index)

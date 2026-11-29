@@ -81,9 +81,9 @@ public:
         return CBaseEntity::New<CLogicAutosave>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CLogicAutosave* FromIndex(int nIndex)
+    static CLogicAutosave* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAutosave>(nIndex);
+        return CBaseEntity::FromIndex<CLogicAutosave>(iIndex);
     }
 
     static CLogicAutosave* FromIndex(CEntityIndex index)

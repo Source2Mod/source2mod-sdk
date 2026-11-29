@@ -78,9 +78,9 @@ public:
         return CBaseEntity::New<CEntityBlocker>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CEntityBlocker* FromIndex(int nIndex)
+    static CEntityBlocker* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CEntityBlocker>(nIndex);
+        return CBaseEntity::FromIndex<CEntityBlocker>(iIndex);
     }
 
     static CEntityBlocker* FromIndex(CEntityIndex index)

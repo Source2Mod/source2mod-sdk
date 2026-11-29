@@ -107,9 +107,9 @@ namespace
         return flBottomA >= flTopB || flBottomB >= flTopA;
     }
 
-    CBaseEntity* EntityFromId(uint32 nHandle)
+    CBaseEntity* EntityFromId(uint32 uHandle)
     {
-        return nHandle == INVALID_EHANDLE_INDEX ? nullptr : CHandle<CBaseEntity>(nHandle).Get();
+        return uHandle == INVALID_EHANDLE_INDEX ? nullptr : CHandle<CBaseEntity>(uHandle).Get();
     }
 }
 
@@ -117,24 +117,24 @@ namespace
 CTraceFilterBase
 ========================= */
 
-CTraceFilterBase::CTraceFilterBase(uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilter(nInteractsWith, nCollisionGroup, false)
+CTraceFilterBase::CTraceFilterBase(uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilter(uInteractsWith, iCollisionGroup, false)
 {
 }
 
-void CTraceFilterBase::SetPassEntity(int nSlot, CBaseEntity* pEntity)
+void CTraceFilterBase::SetPassEntity(int iSlot, CBaseEntity* pEntity)
 {
-    if (nSlot < 0 || nSlot > 1)
+    if (iSlot < 0 || iSlot > 1)
         return;
 
-    m_nEntityIdsToIgnore[nSlot] = HandleOf(pEntity);
-    m_nHierarchyIds[nSlot] = HierarchyIdOf(pEntity);
+    m_nEntityIdsToIgnore[iSlot] = HandleOf(pEntity);
+    m_nHierarchyIds[iSlot] = HierarchyIdOf(pEntity);
 
     CCollisionProperty* pCollision = pEntity ? pEntity->m_pCollision() : nullptr;
     if (!pEntity || (pCollision && (pCollision->m_usSolidFlags() & FSOLID_NOT_SOLID)))
-        m_nOwnerIdsToIgnore[nSlot] = INVALID_EHANDLE_INDEX;
+        m_nOwnerIdsToIgnore[iSlot] = INVALID_EHANDLE_INDEX;
     else
-        m_nOwnerIdsToIgnore[nSlot] = HandleOf(pEntity->m_hOwnerEntity().Get());
+        m_nOwnerIdsToIgnore[iSlot] = HandleOf(pEntity->m_hOwnerEntity().Get());
 }
 
 void CTraceFilterBase::SetFromEntity(CBaseEntity* pEntity)
@@ -156,13 +156,13 @@ void CTraceFilterBase::SetFromEntity(CBaseEntity* pEntity)
 Plain filters
 ========================= */
 
-CTraceFilterSimple::CTraceFilterSimple(CBaseEntity* pPassEntity, uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterSimple::CTraceFilterSimple(CBaseEntity* pPassEntity, uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     SetPassEntity(0, pPassEntity);
 
     if (IsPlayerPawn(pPassEntity))
-        m_nInteractsExclude |= nInteractsWith & TEAM_LAYERS;
+        m_nInteractsExclude |= uInteractsWith & TEAM_LAYERS;
 }
 
 CTraceFilterSimple::CTraceFilterSimple()
@@ -170,8 +170,8 @@ CTraceFilterSimple::CTraceFilterSimple()
 {
 }
 
-CTraceFilterLOS::CTraceFilterLOS(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 nInteractsWith)
-    : CTraceFilterBase(nInteractsWith, COLLISION_GROUP_CONDITIONALLY_SOLID)
+CTraceFilterLOS::CTraceFilterLOS(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 uInteractsWith)
+    : CTraceFilterBase(uInteractsWith, COLLISION_GROUP_CONDITIONALLY_SOLID)
 {
     SetPassEntity(0, pPassEntity1);
     SetPassEntity(1, pPassEntity2);
@@ -182,8 +182,8 @@ CTraceFilterAsEntity::CTraceFilterAsEntity(CBaseEntity* pEntity)
     SetFromEntity(pEntity);
 }
 
-CTraceFilterHitEntitiesOnly::CTraceFilterHitEntitiesOnly(uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterHitEntitiesOnly::CTraceFilterHitEntitiesOnly(uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     m_nObjectSetMask = RNQUERY_OBJECTS_KEYFRAMED | RNQUERY_OBJECTS_DYNAMIC | RNQUERY_OBJECTS_LOCATABLE;
     m_bIterateEntities = true;
@@ -193,8 +193,8 @@ CTraceFilterHitEntitiesOnly::CTraceFilterHitEntitiesOnly(uint64 nInteractsWith, 
 Filters with a rule of their own
 ========================= */
 
-CTraceFilterList::CTraceFilterList(uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterList::CTraceFilterList(uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     m_bIterateEntities = true;
 }
@@ -204,10 +204,10 @@ bool CTraceFilterList::ShouldHitEntity(CEntityInstance* pEntity)
     return std::find(m_Ignore.begin(), m_Ignore.end(), pEntity) == m_Ignore.end();
 }
 
-CTraceFilterPlayerMovementCS::CTraceFilterPlayerMovementCS(CBaseEntity* pPawn, uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterPlayerMovementCS::CTraceFilterPlayerMovementCS(CBaseEntity* pPawn, uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
-    if (!nInteractsWith)
+    if (!uInteractsWith)
     {
         CCollisionProperty* pCollision = pPawn ? pPawn->m_pCollision() : nullptr;
         m_nInteractsWith = pCollision ? pCollision->m_collisionAttribute().m_nInteractsWith() : MASK_PLAYERSOLID;
@@ -246,8 +246,8 @@ bool CTraceFilterPlayerMovementCS::ShouldHitEntity(CEntityInstance* pEntity)
     return IsStacked(pOther, pPass);
 }
 
-CTraceFilterIgnoreTeammates::CTraceFilterIgnoreTeammates(CBaseEntity* pPassEntity, uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterIgnoreTeammates::CTraceFilterIgnoreTeammates(CBaseEntity* pPassEntity, uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     SetPassEntity(0, pPassEntity);
     m_bIterateEntities = true;
@@ -274,8 +274,8 @@ CTraceFilterTaserIgnoreTeammates::CTraceFilterTaserIgnoreTeammates(CBaseEntity* 
     m_bHitSolidRequiresGenerateContacts = true;
 }
 
-CTraceFilterSkipPlayersAndNPCs::CTraceFilterSkipPlayersAndNPCs(CBaseEntity* pPassEntity, uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterSkipPlayersAndNPCs::CTraceFilterSkipPlayersAndNPCs(CBaseEntity* pPassEntity, uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     SetPassEntity(0, pPassEntity);
     m_bIterateEntities = true;
@@ -297,8 +297,8 @@ bool CTraceFilterSkipPlayersAndNPCsAndChildren::ShouldHitEntity(CEntityInstance*
     return true;
 }
 
-CTraceFilterIgnoreGrenades::CTraceFilterIgnoreGrenades(CBaseEntity* pPassEntity, uint64 nInteractsWith, int nCollisionGroup)
-    : CTraceFilterBase(nInteractsWith, nCollisionGroup)
+CTraceFilterIgnoreGrenades::CTraceFilterIgnoreGrenades(CBaseEntity* pPassEntity, uint64 uInteractsWith, int iCollisionGroup)
+    : CTraceFilterBase(uInteractsWith, iCollisionGroup)
 {
     SetPassEntity(0, pPassEntity);
     m_bIterateEntities = true;
@@ -309,8 +309,8 @@ bool CTraceFilterIgnoreGrenades::ShouldHitEntity(CEntityInstance* pEntity)
     return !pEntity || !dynamic_cast<CBaseCSGrenadeProjectile*>(AsEntity(pEntity));
 }
 
-CTraceFilterNoPlayersAndFlashbangPassableAnims::CTraceFilterNoPlayersAndFlashbangPassableAnims(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 nInteractsWith)
-    : CTraceFilterBase(nInteractsWith, COLLISION_GROUP_DEFAULT)
+CTraceFilterNoPlayersAndFlashbangPassableAnims::CTraceFilterNoPlayersAndFlashbangPassableAnims(CBaseEntity* pPassEntity1, CBaseEntity* pPassEntity2, uint64 uInteractsWith)
+    : CTraceFilterBase(uInteractsWith, COLLISION_GROUP_DEFAULT)
 {
     SetPassEntity(0, pPassEntity1);
     SetPassEntity(1, pPassEntity2);

@@ -84,9 +84,9 @@ public:
         return CBaseEntity::New<CTriggerProximity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CTriggerProximity* FromIndex(int nIndex)
+    static CTriggerProximity* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerProximity>(nIndex);
+        return CBaseEntity::FromIndex<CTriggerProximity>(iIndex);
     }
 
     static CTriggerProximity* FromIndex(CEntityIndex index)

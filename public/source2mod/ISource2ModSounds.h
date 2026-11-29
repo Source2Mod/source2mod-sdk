@@ -171,7 +171,7 @@ public:
      */
     virtual const char* GetName() const = 0;
 
-    virtual void SetNameHash(uint32_t nHash) = 0;
+    virtual void SetNameHash(uint32_t uHash) = 0;
     virtual uint32_t GetNameHash() const = 0;
 
     /**
@@ -188,7 +188,7 @@ public:
      * @brief Entity index the sound plays from and follows, or
      *        SOUND_SOURCE_LISTENER (default) / SOUND_SOURCE_WORLD.
      */
-    virtual void SetSourceEntityIndex(int nIndex) = 0;
+    virtual void SetSourceEntityIndex(int iIndex) = 0;
     virtual int GetSourceEntityIndex() const = 0;
 
     /**
@@ -240,9 +240,9 @@ public:
     virtual void ClearParams() = 0;
 
     virtual void SetBool(const char* pszName, bool bValue) = 0;
-    virtual void SetInt32(const char* pszName, int32_t nValue) = 0;
-    virtual void SetUInt32(const char* pszName, uint32_t nValue) = 0;
-    virtual void SetUInt64(const char* pszName, uint64_t nValue) = 0;
+    virtual void SetInt32(const char* pszName, int32_t iValue) = 0;
+    virtual void SetUInt32(const char* pszName, uint32_t uValue) = 0;
+    virtual void SetUInt64(const char* pszName, uint64_t uValue) = 0;
     virtual void SetFloat(const char* pszName, float flValue) = 0;
     virtual void SetFloat3(const char* pszName, const Vector& vecValue) = 0;
 
@@ -251,9 +251,9 @@ public:
      *        of another type.
      */
     virtual bool GetBool(const char* pszName, bool bDef = false) const = 0;
-    virtual int32_t GetInt32(const char* pszName, int32_t nDef = 0) const = 0;
-    virtual uint32_t GetUInt32(const char* pszName, uint32_t nDef = 0) const = 0;
-    virtual uint64_t GetUInt64(const char* pszName, uint64_t nDef = 0) const = 0;
+    virtual int32_t GetInt32(const char* pszName, int32_t iDef = 0) const = 0;
+    virtual uint32_t GetUInt32(const char* pszName, uint32_t uDef = 0) const = 0;
+    virtual uint64_t GetUInt64(const char* pszName, uint64_t uDef = 0) const = 0;
     virtual float GetFloat(const char* pszName, float flDef = 0.0f) const = 0;
     virtual Vector GetFloat3(const char* pszName, const Vector& vecDef = Vector(0, 0, 0)) const = 0;
 
@@ -272,7 +272,7 @@ public:
     virtual void AddAllRecipients() = 0;
     virtual void ClearRecipients() = 0;
 
-    virtual void SetRecipients(SoundRecipients nMask) = 0;
+    virtual void SetRecipients(SoundRecipients uMask) = 0;
     virtual SoundRecipients GetRecipients() const = 0;
 
     /* =========================
@@ -371,7 +371,7 @@ public:
     /**
      * @brief Plays a sound for a set of players, at each listener.
      */
-    virtual SoundGuid EmitSoundToPlayers(SoundRecipients nRecipients, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, const char* pszChannel = nullptr) = 0;
+    virtual SoundGuid EmitSoundToPlayers(SoundRecipients uRecipients, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, const char* pszChannel = nullptr) = 0;
 
     /**
      * @brief Plays a sound for everybody, at each listener.
@@ -381,7 +381,7 @@ public:
     /**
      * @brief Plays a sound from an entity, for @p recipients (everybody by default).
      */
-    virtual SoundGuid EmitSoundFromEntity(CEntityInstance* pEntity, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, SoundRecipients nRecipients = ~SoundRecipients(0), const char* pszChannel = nullptr) = 0;
+    virtual SoundGuid EmitSoundFromEntity(CEntityInstance* pEntity, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, SoundRecipients uRecipients = ~SoundRecipients(0), const char* pszChannel = nullptr) = 0;
 
     /* =========================
     Stopping and changing a playing sound
@@ -390,27 +390,27 @@ public:
     /**
      * @brief Stops a sound at once, for everybody it was sent to.
      */
-    virtual void StopSound(SoundGuid nGuid) = 0;
+    virtual void StopSound(SoundGuid uGuid) = 0;
 
     /**
      * @brief Stops a sound for some of its recipients; it keeps playing for the rest.
      */
-    virtual void StopSoundForPlayers(SoundGuid nGuid, SoundRecipients nRecipients) = 0;
+    virtual void StopSoundForPlayers(SoundGuid uGuid, SoundRecipients uRecipients) = 0;
 
     /**
      * @brief Stops a sound by name, including one the game started.
      *
      * @param pszName              Sound event name
-     * @param nSourceEntityIndex Entity the sound plays from, SOUND_SOURCE_LISTENER
+     * @param iSourceEntityIndex Entity the sound plays from, SOUND_SOURCE_LISTENER
      *                          for sounds without one
-     * @param nRecipients        Who to stop it for, everybody by default
+     * @param uRecipients        Who to stop it for, everybody by default
      */
-    virtual void StopSoundByName(const char* pszName, int nSourceEntityIndex = SOUND_SOURCE_LISTENER, SoundRecipients nRecipients = ~SoundRecipients(0)) = 0;
+    virtual void StopSoundByName(const char* pszName, int iSourceEntityIndex = SOUND_SOURCE_LISTENER, SoundRecipients uRecipients = ~SoundRecipients(0)) = 0;
 
     /**
      * @brief Changes the volume of a playing sound. Channel volumes still apply.
      */
-    virtual void SetSoundVolume(SoundGuid nGuid, float flVolume) = 0;
+    virtual void SetSoundVolume(SoundGuid uGuid, float flVolume) = 0;
 
     /**
      * @brief Sends the parameters of @p params to a playing sound.
@@ -418,9 +418,9 @@ public:
      * Only the parameters set on @p params are sent; its name, source and
      * recipients are ignored.
      *
-     * @param nRecipients Who to send to, 0 for everybody the sound went to
+     * @param uRecipients Who to send to, 0 for everybody the sound went to
      */
-    virtual void UpdateSoundParams(SoundGuid nGuid, const ISource2ModSound* pParams, SoundRecipients nRecipients = SOUND_RECIPIENTS_NONE) = 0;
+    virtual void UpdateSoundParams(SoundGuid uGuid, const ISource2ModSound* pParams, SoundRecipients uRecipients = SOUND_RECIPIENTS_NONE) = 0;
 
     /* =========================
     Volume channels
@@ -465,7 +465,7 @@ public:
     /**
      * @brief Name for a hash, nullptr when Source2Mod has not seen it.
      */
-    virtual const char* LookupSoundName(uint32_t nHash) = 0;
+    virtual const char* LookupSoundName(uint32_t uHash) = 0;
 
     /* =========================
     Hooks
@@ -497,7 +497,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookSound(Source2ModSoundHookId nId) = 0;
+    virtual bool UnhookSound(Source2ModSoundHookId iId) = 0;
 };
 
 /* =========================

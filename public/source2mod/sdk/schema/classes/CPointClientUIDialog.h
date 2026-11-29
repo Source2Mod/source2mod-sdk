@@ -82,9 +82,9 @@ public:
         return CBaseEntity::New<CPointClientUIDialog>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointClientUIDialog* FromIndex(int nIndex)
+    static CPointClientUIDialog* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointClientUIDialog>(nIndex);
+        return CBaseEntity::FromIndex<CPointClientUIDialog>(iIndex);
     }
 
     static CPointClientUIDialog* FromIndex(CEntityIndex index)

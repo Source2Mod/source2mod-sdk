@@ -125,9 +125,9 @@ public:
         return CBaseEntity::New<CHostage>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CHostage* FromIndex(int nIndex)
+    static CHostage* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CHostage>(nIndex);
+        return CBaseEntity::FromIndex<CHostage>(iIndex);
     }
 
     static CHostage* FromIndex(CEntityIndex index)

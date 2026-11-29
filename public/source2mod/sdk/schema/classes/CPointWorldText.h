@@ -101,9 +101,9 @@ public:
         return CBaseEntity::New<CPointWorldText>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPointWorldText* FromIndex(int nIndex)
+    static CPointWorldText* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPointWorldText>(nIndex);
+        return CBaseEntity::FromIndex<CPointWorldText>(iIndex);
     }
 
     static CPointWorldText* FromIndex(CEntityIndex index)

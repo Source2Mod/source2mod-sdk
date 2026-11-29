@@ -83,9 +83,9 @@ public:
         return CBaseEntity::New<CPhysicsPropRespawnable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
     }
 
-    static CPhysicsPropRespawnable* FromIndex(int nIndex)
+    static CPhysicsPropRespawnable* FromIndex(int iIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropRespawnable>(nIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropRespawnable>(iIndex);
     }
 
     static CPhysicsPropRespawnable* FromIndex(CEntityIndex index)
