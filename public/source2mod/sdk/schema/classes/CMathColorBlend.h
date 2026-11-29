@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(Color, m_OutColor2);
 
 public:
-    static CMathColorBlend* New(const char* className)
+    static CMathColorBlend* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMathColorBlend>(className);
+        return CBaseEntity::New<CMathColorBlend>(pszClassName);
     }
 
-    static CMathColorBlend* FromIndex(int iIndex)
+    static CMathColorBlend* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMathColorBlend>(iIndex);
+        return CBaseEntity::FromIndex<CMathColorBlend>(nIndex);
     }
 
     static CMathColorBlend* FromIndex(CEntityIndex index)

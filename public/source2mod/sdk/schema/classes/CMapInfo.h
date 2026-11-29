@@ -81,14 +81,14 @@ public:
     SCHEMA_FIELD(bool, m_bFrostEnabled);
 
 public:
-    static CMapInfo* New(const char* className)
+    static CMapInfo* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMapInfo>(className);
+        return CBaseEntity::New<CMapInfo>(pszClassName);
     }
 
-    static CMapInfo* FromIndex(int iIndex)
+    static CMapInfo* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMapInfo>(iIndex);
+        return CBaseEntity::FromIndex<CMapInfo>(nIndex);
     }
 
     static CMapInfo* FromIndex(CEntityIndex index)

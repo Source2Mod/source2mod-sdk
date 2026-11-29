@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(CEconItemView, m_petItem);
 
 public:
-    static CCSGO_TeamPreviewCharacterPosition* New(const char* className)
+    static CCSGO_TeamPreviewCharacterPosition* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGO_TeamPreviewCharacterPosition>(className);
+        return CBaseEntity::New<CCSGO_TeamPreviewCharacterPosition>(pszClassName);
     }
 
-    static CCSGO_TeamPreviewCharacterPosition* FromIndex(int iIndex)
+    static CCSGO_TeamPreviewCharacterPosition* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_TeamPreviewCharacterPosition>(iIndex);
+        return CBaseEntity::FromIndex<CCSGO_TeamPreviewCharacterPosition>(nIndex);
     }
 
     static CCSGO_TeamPreviewCharacterPosition* FromIndex(CEntityIndex index)

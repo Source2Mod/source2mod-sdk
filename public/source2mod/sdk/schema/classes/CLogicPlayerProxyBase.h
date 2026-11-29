@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hPlayer);
 
 public:
-    static CLogicPlayerProxyBase* New(const char* className)
+    static CLogicPlayerProxyBase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicPlayerProxyBase>(className);
+        return CBaseEntity::New<CLogicPlayerProxyBase>(pszClassName);
     }
 
-    static CLogicPlayerProxyBase* FromIndex(int iIndex)
+    static CLogicPlayerProxyBase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicPlayerProxyBase>(iIndex);
+        return CBaseEntity::FromIndex<CLogicPlayerProxyBase>(nIndex);
     }
 
     static CLogicPlayerProxyBase* FromIndex(CEntityIndex index)

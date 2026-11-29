@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPrecipitation* New(const char* className)
+    static CPrecipitation* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPrecipitation>(className);
+        return CBaseEntity::New<CPrecipitation>(pszClassName);
     }
 
-    static CPrecipitation* FromIndex(int iIndex)
+    static CPrecipitation* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPrecipitation>(iIndex);
+        return CBaseEntity::FromIndex<CPrecipitation>(nIndex);
     }
 
     static CPrecipitation* FromIndex(CEntityIndex index)

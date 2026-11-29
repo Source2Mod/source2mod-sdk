@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLogicNPCCounterOBB* New(const char* className)
+    static CLogicNPCCounterOBB* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicNPCCounterOBB>(className);
+        return CBaseEntity::New<CLogicNPCCounterOBB>(pszClassName);
     }
 
-    static CLogicNPCCounterOBB* FromIndex(int iIndex)
+    static CLogicNPCCounterOBB* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNPCCounterOBB>(iIndex);
+        return CBaseEntity::FromIndex<CLogicNPCCounterOBB>(nIndex);
     }
 
     static CLogicNPCCounterOBB* FromIndex(CEntityIndex index)

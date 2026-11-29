@@ -102,24 +102,24 @@ public:
     /**
      * @brief The status of a native, capability, interface or library.
      *
-     * @param type What `name` names.
-     * @param name The native, capability, interface ("ISource2ModMenus006")
+     * @param eType What `name` names.
+     * @param pszName The native, capability, interface ("ISource2ModMenus006")
      *             or library name.
      */
-    virtual Source2ModFeatureStatus GetFeatureStatus(Source2ModFeatureType type, const char* name) = 0;
+    virtual Source2ModFeatureStatus GetFeatureStatus(Source2ModFeatureType eType, const char* pszName) = 0;
 
     /// GetFeatureStatus(SOURCE2MOD_FEATURE_NATIVE, name) == AVAILABLE.
-    virtual bool IsNativeAvailable(const char* name) = 0;
+    virtual bool IsNativeAvailable(const char* pszName) = 0;
 
     /// Whether Source2ModFactory() would hand this interface out right now.
     /// Unlike asking the factory, a miss is not logged.
-    virtual bool IsInterfaceAvailable(const char* iface) = 0;
+    virtual bool IsInterfaceAvailable(const char* pszIface) = 0;
 
     /// Whether some plugin registered this library and is still loaded.
-    virtual bool IsLibraryAvailable(const char* name) = 0;
+    virtual bool IsLibraryAvailable(const char* pszName) = 0;
 
     /// Whether a SOURCE2MOD_CAPABILITY_* is usable.
-    virtual bool HasCapability(const char* name) = 0;
+    virtual bool HasCapability(const char* pszName) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_FEATURES_H

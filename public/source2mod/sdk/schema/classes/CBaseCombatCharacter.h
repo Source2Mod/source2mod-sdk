@@ -80,14 +80,14 @@ public:
     SCHEMA_FIELD(CMovementStatsProperty, m_movementStats);
 
 public:
-    static CBaseCombatCharacter* New(const char* className)
+    static CBaseCombatCharacter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseCombatCharacter>(className);
+        return CBaseEntity::New<CBaseCombatCharacter>(pszClassName);
     }
 
-    static CBaseCombatCharacter* FromIndex(int iIndex)
+    static CBaseCombatCharacter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseCombatCharacter>(iIndex);
+        return CBaseEntity::FromIndex<CBaseCombatCharacter>(nIndex);
     }
 
     static CBaseCombatCharacter* FromIndex(CEntityIndex index)

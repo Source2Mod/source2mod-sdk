@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nGlowTeam);
 
 public:
-    static CDynamicProp* New(const char* className)
+    static CDynamicProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicProp>(className);
+        return CBaseEntity::New<CDynamicProp>(pszClassName);
     }
 
-    static CDynamicProp* FromIndex(int iIndex)
+    static CDynamicProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicProp>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicProp>(nIndex);
     }
 
     static CDynamicProp* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPointServerCommand* New(const char* className)
+    static CPointServerCommand* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointServerCommand>(className);
+        return CBaseEntity::New<CPointServerCommand>(pszClassName);
     }
 
-    static CPointServerCommand* FromIndex(int iIndex)
+    static CPointServerCommand* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointServerCommand>(iIndex);
+        return CBaseEntity::FromIndex<CPointServerCommand>(nIndex);
     }
 
     static CPointServerCommand* FromIndex(CEntityIndex index)

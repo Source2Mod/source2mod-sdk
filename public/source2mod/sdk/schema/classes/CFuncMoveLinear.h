@@ -81,14 +81,14 @@ public:
     SCHEMA_FIELD(bool, m_bCreateNavObstacle);
 
 public:
-    static CFuncMoveLinear* New(const char* className)
+    static CFuncMoveLinear* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncMoveLinear>(className);
+        return CBaseEntity::New<CFuncMoveLinear>(pszClassName);
     }
 
-    static CFuncMoveLinear* FromIndex(int iIndex)
+    static CFuncMoveLinear* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoveLinear>(iIndex);
+        return CBaseEntity::FromIndex<CFuncMoveLinear>(nIndex);
     }
 
     static CFuncMoveLinear* FromIndex(CEntityIndex index)

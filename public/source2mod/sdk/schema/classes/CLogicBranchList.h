@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnMixed);
 
 public:
-    static CLogicBranchList* New(const char* className)
+    static CLogicBranchList* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicBranchList>(className);
+        return CBaseEntity::New<CLogicBranchList>(pszClassName);
     }
 
-    static CLogicBranchList* FromIndex(int iIndex)
+    static CLogicBranchList* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicBranchList>(iIndex);
+        return CBaseEntity::FromIndex<CLogicBranchList>(nIndex);
     }
 
     static CLogicBranchList* FromIndex(CEntityIndex index)

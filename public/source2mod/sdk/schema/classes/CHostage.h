@@ -112,14 +112,14 @@ public:
     SCHEMA_FIELD(Vector, m_vecHostageResetPosition);
 
 public:
-    static CHostage* New(const char* className)
+    static CHostage* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostage>(className);
+        return CBaseEntity::New<CHostage>(pszClassName);
     }
 
-    static CHostage* FromIndex(int iIndex)
+    static CHostage* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostage>(iIndex);
+        return CBaseEntity::FromIndex<CHostage>(nIndex);
     }
 
     static CHostage* FromIndex(CEntityIndex index)

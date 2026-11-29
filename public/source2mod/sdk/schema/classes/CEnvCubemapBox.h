@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CEnvCubemapBox* New(const char* className)
+    static CEnvCubemapBox* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvCubemapBox>(className);
+        return CBaseEntity::New<CEnvCubemapBox>(pszClassName);
     }
 
-    static CEnvCubemapBox* FromIndex(int iIndex)
+    static CEnvCubemapBox* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCubemapBox>(iIndex);
+        return CBaseEntity::FromIndex<CEnvCubemapBox>(nIndex);
     }
 
     static CEnvCubemapBox* FromIndex(CEntityIndex index)

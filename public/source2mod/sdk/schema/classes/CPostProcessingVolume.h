@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(bool, m_bExposureControl);
 
 public:
-    static CPostProcessingVolume* New(const char* className)
+    static CPostProcessingVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPostProcessingVolume>(className);
+        return CBaseEntity::New<CPostProcessingVolume>(pszClassName);
     }
 
-    static CPostProcessingVolume* FromIndex(int iIndex)
+    static CPostProcessingVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPostProcessingVolume>(iIndex);
+        return CBaseEntity::FromIndex<CPostProcessingVolume>(nIndex);
     }
 
     static CPostProcessingVolume* FromIndex(CEntityIndex index)

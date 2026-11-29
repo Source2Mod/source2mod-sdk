@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CNullEntity* New(const char* className)
+    static CNullEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CNullEntity>(className);
+        return CBaseEntity::New<CNullEntity>(pszClassName);
     }
 
-    static CNullEntity* FromIndex(int iIndex)
+    static CNullEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CNullEntity>(iIndex);
+        return CBaseEntity::FromIndex<CNullEntity>(nIndex);
     }
 
     static CNullEntity* FromIndex(CEntityIndex index)

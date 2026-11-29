@@ -97,28 +97,28 @@ public:
 
     /// The entity's network class ("CCSPlayerPawn"); null for an entity that is
     /// not networked.
-    virtual const char* GetNetworkClassName(CEntityInstance* entity) = 0;
+    virtual const char* GetNetworkClassName(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Encodes the entity now and hands over every field that goes out.
      *
      * @return The number of fields, -1 when the entity cannot be encoded.
      */
-    virtual int GetFields(CEntityInstance* entity, SnapshotFieldCallback callback) = 0;
+    virtual int GetFields(CEntityInstance* pEntity, SnapshotFieldCallback callback) = 0;
 
     /**
      * @brief One field's encoded value by its network name (as GetFields() names it).
      *
      * @return false when the entity does not send that field now.
      */
-    virtual bool GetField(CEntityInstance* entity, const char* name, char* value, size_t maxlen) = 0;
+    virtual bool GetField(CEntityInstance* pEntity, const char* pszName, char* pszValue, size_t nMaxlen) = 0;
 
     /**
      * @brief The engine's own dump of the encoded entity, line by line.
      *
      * @return The number of lines, -1 when the entity cannot be encoded.
      */
-    virtual int Dump(CEntityInstance* entity, SnapshotLineCallback callback) = 0;
+    virtual int Dump(CEntityInstance* pEntity, SnapshotLineCallback callback) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_SNAPSHOTS_H

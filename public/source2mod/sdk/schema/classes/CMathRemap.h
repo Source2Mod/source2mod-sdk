@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnFellBelowMax);
 
 public:
-    static CMathRemap* New(const char* className)
+    static CMathRemap* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMathRemap>(className);
+        return CBaseEntity::New<CMathRemap>(pszClassName);
     }
 
-    static CMathRemap* FromIndex(int iIndex)
+    static CMathRemap* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMathRemap>(iIndex);
+        return CBaseEntity::FromIndex<CMathRemap>(nIndex);
     }
 
     static CMathRemap* FromIndex(CEntityIndex index)

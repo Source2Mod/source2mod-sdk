@@ -51,24 +51,24 @@ namespace
     class SchemaMethods final : public ISource2ModSchemaMethods
     {
     public:
-        void* Find(const char* key) override
+        void* Find(const char* pszKey) override
         {
-            if (!key)
+            if (!pszKey)
                 return nullptr;
             if (m_byKey.empty())
             {
                 for (size_t i = 0; i < g_Source2ModSchemaMethodCount; i++)
                     m_byKey.emplace(g_Source2ModSchemaMethodTable[i].key, g_Source2ModSchemaMethodTable[i].function);
             }
-            auto it = m_byKey.find(key);
+            auto it = m_byKey.find(pszKey);
             return it == m_byKey.end() ? nullptr : it->second;
         }
 
         int GetCount() override { return static_cast<int>(g_Source2ModSchemaMethodCount); }
 
-        const char* GetKey(int index) override
+        const char* GetKey(int nIndex) override
         {
-            return index >= 0 && static_cast<size_t>(index) < g_Source2ModSchemaMethodCount ? g_Source2ModSchemaMethodTable[index].key : nullptr;
+            return nIndex >= 0 && static_cast<size_t>(nIndex) < g_Source2ModSchemaMethodCount ? g_Source2ModSchemaMethodTable[nIndex].key : nullptr;
         }
 
     private:

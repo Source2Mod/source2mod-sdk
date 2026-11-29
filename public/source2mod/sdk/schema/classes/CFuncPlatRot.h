@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(QAngle, m_start);
 
 public:
-    static CFuncPlatRot* New(const char* className)
+    static CFuncPlatRot* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncPlatRot>(className);
+        return CBaseEntity::New<CFuncPlatRot>(pszClassName);
     }
 
-    static CFuncPlatRot* FromIndex(int iIndex)
+    static CFuncPlatRot* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncPlatRot>(iIndex);
+        return CBaseEntity::FromIndex<CFuncPlatRot>(nIndex);
     }
 
     static CFuncPlatRot* FromIndex(CEntityIndex index)

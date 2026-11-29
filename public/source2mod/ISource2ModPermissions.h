@@ -113,14 +113,14 @@ public:
      * @brief Whether this SteamID64 holds the permission, through any layer,
      * group or wildcard. 0 (an unknown player) has the "default" group only.
      */
-    virtual bool HasPermission(uint64 steamId, const char* permission) = 0;
+    virtual bool HasPermission(uint64 nSteamId, const char* pszPermission) = 0;
 
     /**
      * @brief Whether the player in this slot holds the permission, under the
      * SteamID they are checked by (see GetPlayerSteamID()). The server
      * console -- an invalid slot -- holds everything.
      */
-    virtual bool PlayerHasPermission(CPlayerSlot slot, const char* permission) = 0;
+    virtual bool PlayerHasPermission(CPlayerSlot slot, const char* pszPermission) = 0;
 
     /**
      * @brief SourceMod's CheckCommandAccess: a feature gate the owner can
@@ -130,13 +130,13 @@ public:
      * is one, otherwise `defaultPermission`. An empty permission lets
      * everybody through.
      */
-    virtual bool CheckAccess(CPlayerSlot slot, const char* name, const char* defaultPermission) = 0;
+    virtual bool CheckAccess(CPlayerSlot slot, const char* pszName, const char* pszDefaultPermission) = 0;
 
     /// Whether this SteamID64 is in the group, directly or by inheritance.
-    virtual bool InGroup(uint64 steamId, const char* group) = 0;
+    virtual bool InGroup(uint64 nSteamId, const char* pszGroup) = 0;
 
     /// The highest immunity among the player's own and their groups'.
-    virtual int GetImmunity(uint64 steamId) = 0;
+    virtual int GetImmunity(uint64 nSteamId) = 0;
 
     /**
      * @brief Whether `caller` may act on `target`: the server console and a
@@ -163,24 +163,24 @@ public:
      * @brief Grants a permission (wildcards allowed) to a SteamID64, in the
      * owner's layer. Gone when the owner unloads, or by RevokePermission().
      */
-    virtual void GrantPermission(uint64 steamId, const char* permission) = 0;
+    virtual void GrantPermission(uint64 nSteamId, const char* pszPermission) = 0;
 
     /// Takes back what GrantPermission() gave in the owner's layer; other
     /// layers are untouched.
-    virtual void RevokePermission(uint64 steamId, const char* permission) = 0;
+    virtual void RevokePermission(uint64 nSteamId, const char* pszPermission) = 0;
 
     /// Puts a SteamID64 in a group, in the owner's layer.
-    virtual void AddToGroup(uint64 steamId, const char* group) = 0;
+    virtual void AddToGroup(uint64 nSteamId, const char* pszGroup) = 0;
 
     /// Takes a SteamID64 out of a group in the owner's layer.
-    virtual void RemoveFromGroup(uint64 steamId, const char* group) = 0;
+    virtual void RemoveFromGroup(uint64 nSteamId, const char* pszGroup) = 0;
 
     /// The player's own immunity in the owner's layer; the highest of all
     /// layers and groups counts.
-    virtual void SetImmunity(uint64 steamId, int immunity) = 0;
+    virtual void SetImmunity(uint64 nSteamId, int nImmunity) = 0;
 
     /// Drops everything the owner's layer holds for this SteamID64.
-    virtual void ClearPlayer(uint64 steamId) = 0;
+    virtual void ClearPlayer(uint64 nSteamId) = 0;
 
     /* =========================
     Groups -- in the caller's layer
@@ -192,22 +192,22 @@ public:
      * plugin, two plugins) has all of their permissions and parents and the
      * highest immunity.
      */
-    virtual void CreateGroup(const char* group, int immunity) = 0;
+    virtual void CreateGroup(const char* pszGroup, int nImmunity) = 0;
 
     /// Drops the owner's definition of the group; other layers' stay.
-    virtual void DeleteGroup(const char* group) = 0;
+    virtual void DeleteGroup(const char* pszGroup) = 0;
 
     /// Adds a permission to the owner's definition of the group (made if missing).
-    virtual void AddGroupPermission(const char* group, const char* permission) = 0;
+    virtual void AddGroupPermission(const char* pszGroup, const char* pszPermission) = 0;
 
     /// Takes a permission back out of the owner's definition of the group.
-    virtual void RemoveGroupPermission(const char* group, const char* permission) = 0;
+    virtual void RemoveGroupPermission(const char* pszGroup, const char* pszPermission) = 0;
 
     /// Makes the group inherit everything `parent` has (made if missing).
-    virtual void AddGroupParent(const char* group, const char* parent) = 0;
+    virtual void AddGroupParent(const char* pszGroup, const char* pszParent) = 0;
 
     /// Undoes AddGroupParent() in the owner's layer.
-    virtual void RemoveGroupParent(const char* group, const char* parent) = 0;
+    virtual void RemoveGroupParent(const char* pszGroup, const char* pszParent) = 0;
 
     /* =========================
     Refused commands
@@ -229,7 +229,7 @@ public:
     virtual Source2ModAccessDeniedHandlerId SetAccessDeniedHandler(AccessDeniedHandler handler) = 0;
 
     /// Drops a handler SetAccessDeniedHandler() returned the id for.
-    virtual bool ClearAccessDeniedHandler(Source2ModAccessDeniedHandlerId id) = 0;
+    virtual bool ClearAccessDeniedHandler(Source2ModAccessDeniedHandlerId nId) = 0;
 };
 
 #define PERMISSIONS_HAS(steamId, permission)              g_pSource2ModPermissions->HasPermission(steamId, permission)

@@ -106,14 +106,14 @@ public:
     SCHEMA_FIELD(CUtlVector<INavObstacle*>, m_vecNavObstacles);
 
 public:
-    static CRagdollProp* New(const char* className)
+    static CRagdollProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollProp>(className);
+        return CBaseEntity::New<CRagdollProp>(pszClassName);
     }
 
-    static CRagdollProp* FromIndex(int iIndex)
+    static CRagdollProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollProp>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollProp>(nIndex);
     }
 
     static CRagdollProp* FromIndex(CEntityIndex index)

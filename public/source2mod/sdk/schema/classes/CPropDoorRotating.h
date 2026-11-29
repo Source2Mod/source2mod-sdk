@@ -88,14 +88,14 @@ public:
     SCHEMA_FIELD(CHandle<CEntityBlocker>, m_hEntityBlocker);
 
 public:
-    static CPropDoorRotating* New(const char* className)
+    static CPropDoorRotating* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPropDoorRotating>(className);
+        return CBaseEntity::New<CPropDoorRotating>(pszClassName);
     }
 
-    static CPropDoorRotating* FromIndex(int iIndex)
+    static CPropDoorRotating* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPropDoorRotating>(iIndex);
+        return CBaseEntity::FromIndex<CPropDoorRotating>(nIndex);
     }
 
     static CPropDoorRotating* FromIndex(CEntityIndex index)

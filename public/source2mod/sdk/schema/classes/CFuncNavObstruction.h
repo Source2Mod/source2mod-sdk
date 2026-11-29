@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(bool, m_bUseAsyncObstacleUpdate);
 
 public:
-    static CFuncNavObstruction* New(const char* className)
+    static CFuncNavObstruction* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncNavObstruction>(className);
+        return CBaseEntity::New<CFuncNavObstruction>(pszClassName);
     }
 
-    static CFuncNavObstruction* FromIndex(int iIndex)
+    static CFuncNavObstruction* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncNavObstruction>(iIndex);
+        return CBaseEntity::FromIndex<CFuncNavObstruction>(nIndex);
     }
 
     static CFuncNavObstruction* FromIndex(CEntityIndex index)

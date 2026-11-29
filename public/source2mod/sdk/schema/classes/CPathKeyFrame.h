@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(float, m_flMoveSpeed);
 
 public:
-    static CPathKeyFrame* New(const char* className)
+    static CPathKeyFrame* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathKeyFrame>(className);
+        return CBaseEntity::New<CPathKeyFrame>(pszClassName);
     }
 
-    static CPathKeyFrame* FromIndex(int iIndex)
+    static CPathKeyFrame* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathKeyFrame>(iIndex);
+        return CBaseEntity::FromIndex<CPathKeyFrame>(nIndex);
     }
 
     static CPathKeyFrame* FromIndex(CEntityIndex index)

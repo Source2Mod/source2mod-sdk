@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(CHandle<CCSPlayerPawn>, m_hOriginalThrower);
 
 public:
-    static CBaseGrenade* New(const char* className)
+    static CBaseGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseGrenade>(className);
+        return CBaseEntity::New<CBaseGrenade>(pszClassName);
     }
 
-    static CBaseGrenade* FromIndex(int iIndex)
+    static CBaseGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CBaseGrenade>(nIndex);
     }
 
     static CBaseGrenade* FromIndex(CEntityIndex index)

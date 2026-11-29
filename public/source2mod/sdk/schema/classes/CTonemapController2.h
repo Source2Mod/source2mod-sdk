@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_flTonemapEVSmoothingRange);
 
 public:
-    static CTonemapController2* New(const char* className)
+    static CTonemapController2* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTonemapController2>(className);
+        return CBaseEntity::New<CTonemapController2>(pszClassName);
     }
 
-    static CTonemapController2* FromIndex(int iIndex)
+    static CTonemapController2* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapController2>(iIndex);
+        return CBaseEntity::FromIndex<CTonemapController2>(nIndex);
     }
 
     static CTonemapController2* FromIndex(CEntityIndex index)

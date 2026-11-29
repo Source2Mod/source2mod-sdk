@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoSpawnGroupLandmark* New(const char* className)
+    static CInfoSpawnGroupLandmark* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoSpawnGroupLandmark>(className);
+        return CBaseEntity::New<CInfoSpawnGroupLandmark>(pszClassName);
     }
 
-    static CInfoSpawnGroupLandmark* FromIndex(int iIndex)
+    static CInfoSpawnGroupLandmark* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoSpawnGroupLandmark>(iIndex);
+        return CBaseEntity::FromIndex<CInfoSpawnGroupLandmark>(nIndex);
     }
 
     static CInfoSpawnGroupLandmark* FromIndex(CEntityIndex index)

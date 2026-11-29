@@ -75,14 +75,14 @@ public:
     static CFlashbangProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain = HookChain::Run);
 
 public:
-    static CFlashbangProjectile* New(const char* className)
+    static CFlashbangProjectile* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFlashbangProjectile>(className);
+        return CBaseEntity::New<CFlashbangProjectile>(pszClassName);
     }
 
-    static CFlashbangProjectile* FromIndex(int iIndex)
+    static CFlashbangProjectile* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFlashbangProjectile>(iIndex);
+        return CBaseEntity::FromIndex<CFlashbangProjectile>(nIndex);
     }
 
     static CFlashbangProjectile* FromIndex(CEntityIndex index)

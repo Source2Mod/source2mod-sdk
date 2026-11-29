@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSSprite* New(const char* className)
+    static CCSSprite* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSSprite>(className);
+        return CBaseEntity::New<CCSSprite>(pszClassName);
     }
 
-    static CCSSprite* FromIndex(int iIndex)
+    static CCSSprite* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSSprite>(iIndex);
+        return CBaseEntity::FromIndex<CCSSprite>(nIndex);
     }
 
     static CCSSprite* FromIndex(CEntityIndex index)

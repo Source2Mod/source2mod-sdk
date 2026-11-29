@@ -97,8 +97,8 @@ public:
 
     * @brief Constructs a timer.
       */
-    Timer(PluginId owner, float interval, double execTime, TimerCallback callback, int flags)
-        : Owner(owner), Interval(interval), ExecTime(execTime), Callback(std::move(callback)), Flags(flags)
+    Timer(PluginId nOwner, float flInterval, double flExecTime, TimerCallback callback, int nFlags)
+        : Owner(nOwner), Interval(flInterval), ExecTime(flExecTime), Callback(std::move(callback)), Flags(nFlags)
     {
     }
 
@@ -159,23 +159,23 @@ public:
 
     * @brief Adds a timer.
     *
-    * @param interval Time in seconds between executions
+    * @param flInterval Time in seconds between executions
     * @param callback Function to execute
-    * @param flags Timer behavior flags
+    * @param nFlags Timer behavior flags
     *
     * @return Pointer to created Timer
     *
     * @note Killed automatically when the owning plugin unloads
       */
-    virtual Timer* AddTimer(float interval, TimerCallback callback, int flags = 0) = 0;
+    virtual Timer* AddTimer(float flInterval, TimerCallback callback, int nFlags = 0) = 0;
 
     /**
 
     * @brief Removes a timer.
     *
-    * @param timer Timer instance
+    * @param pTimer Timer instance
       */
-    virtual void KillTimer(Timer* timer) = 0;
+    virtual void KillTimer(Timer* pTimer) = 0;
 };
 
 #define NEXT_FRAME(task)                g_pSource2ModScheduler->NextFrame(task)

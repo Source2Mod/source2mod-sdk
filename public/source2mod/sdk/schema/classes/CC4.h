@@ -77,14 +77,14 @@ public:
     SCHEMA_FIELD(bool, m_bBombPlanted);
 
 public:
-    static CC4* New(const char* className)
+    static CC4* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CC4>(className);
+        return CBaseEntity::New<CC4>(pszClassName);
     }
 
-    static CC4* FromIndex(int iIndex)
+    static CC4* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CC4>(iIndex);
+        return CBaseEntity::FromIndex<CC4>(nIndex);
     }
 
     static CC4* FromIndex(CEntityIndex index)

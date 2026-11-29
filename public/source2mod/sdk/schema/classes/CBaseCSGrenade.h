@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(CHandle<CCSWeaponBase>, m_hSwitchToWeaponAfterThrow);
 
 public:
-    static CBaseCSGrenade* New(const char* className)
+    static CBaseCSGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseCSGrenade>(className);
+        return CBaseEntity::New<CBaseCSGrenade>(pszClassName);
     }
 
-    static CBaseCSGrenade* FromIndex(int iIndex)
+    static CBaseCSGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseCSGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CBaseCSGrenade>(nIndex);
     }
 
     static CBaseCSGrenade* FromIndex(CEntityIndex index)

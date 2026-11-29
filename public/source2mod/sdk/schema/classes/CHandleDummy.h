@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CHandleDummy* New(const char* className)
+    static CHandleDummy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHandleDummy>(className);
+        return CBaseEntity::New<CHandleDummy>(pszClassName);
     }
 
-    static CHandleDummy* FromIndex(int iIndex)
+    static CHandleDummy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHandleDummy>(iIndex);
+        return CBaseEntity::FromIndex<CHandleDummy>(nIndex);
     }
 
     static CHandleDummy* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* New(const char* className)
+    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(className);
+        return CBaseEntity::New<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(pszClassName);
     }
 
-    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(int iIndex)
+    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(iIndex);
+        return CBaseEntity::FromIndex<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(nIndex);
     }
 
     static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(CEntityIndex index)

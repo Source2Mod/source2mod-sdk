@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnChangedFromMax);
 
 public:
-    static CMathCounter* New(const char* className)
+    static CMathCounter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMathCounter>(className);
+        return CBaseEntity::New<CMathCounter>(pszClassName);
     }
 
-    static CMathCounter* FromIndex(int iIndex)
+    static CMathCounter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMathCounter>(iIndex);
+        return CBaseEntity::FromIndex<CMathCounter>(nIndex);
     }
 
     static CMathCounter* FromIndex(CEntityIndex index)

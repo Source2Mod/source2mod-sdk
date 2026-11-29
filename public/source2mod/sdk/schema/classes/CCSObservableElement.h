@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_nTeamFilter);
 
 public:
-    static CCSObservableElement* New(const char* className)
+    static CCSObservableElement* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSObservableElement>(className);
+        return CBaseEntity::New<CCSObservableElement>(pszClassName);
     }
 
-    static CCSObservableElement* FromIndex(int iIndex)
+    static CCSObservableElement* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSObservableElement>(iIndex);
+        return CBaseEntity::FromIndex<CCSObservableElement>(nIndex);
     }
 
     static CCSObservableElement* FromIndex(CEntityIndex index)

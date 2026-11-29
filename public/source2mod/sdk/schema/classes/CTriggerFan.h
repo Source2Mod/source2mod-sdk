@@ -93,14 +93,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nManagerFanIdx);
 
 public:
-    static CTriggerFan* New(const char* className)
+    static CTriggerFan* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerFan>(className);
+        return CBaseEntity::New<CTriggerFan>(pszClassName);
     }
 
-    static CTriggerFan* FromIndex(int iIndex)
+    static CTriggerFan* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerFan>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerFan>(nIndex);
     }
 
     static CTriggerFan* FromIndex(CEntityIndex index)

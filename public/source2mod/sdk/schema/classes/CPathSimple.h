@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(bool, m_bClosedLoop);
 
 public:
-    static CPathSimple* New(const char* className)
+    static CPathSimple* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathSimple>(className);
+        return CBaseEntity::New<CPathSimple>(pszClassName);
     }
 
-    static CPathSimple* FromIndex(int iIndex)
+    static CPathSimple* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathSimple>(iIndex);
+        return CBaseEntity::FromIndex<CPathSimple>(nIndex);
     }
 
     static CPathSimple* FromIndex(CEntityIndex index)

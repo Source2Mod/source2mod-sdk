@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(float, m_flDepthSortBias);
 
 public:
-    static CEnvDecal* New(const char* className)
+    static CEnvDecal* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvDecal>(className);
+        return CBaseEntity::New<CEnvDecal>(pszClassName);
     }
 
-    static CEnvDecal* FromIndex(int iIndex)
+    static CEnvDecal* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvDecal>(iIndex);
+        return CBaseEntity::FromIndex<CEnvDecal>(nIndex);
     }
 
     static CEnvDecal* FromIndex(CEntityIndex index)

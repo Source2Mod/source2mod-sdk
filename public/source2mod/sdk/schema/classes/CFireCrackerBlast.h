@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFireCrackerBlast* New(const char* className)
+    static CFireCrackerBlast* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFireCrackerBlast>(className);
+        return CBaseEntity::New<CFireCrackerBlast>(pszClassName);
     }
 
-    static CFireCrackerBlast* FromIndex(int iIndex)
+    static CFireCrackerBlast* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFireCrackerBlast>(iIndex);
+        return CBaseEntity::FromIndex<CFireCrackerBlast>(nIndex);
     }
 
     static CFireCrackerBlast* FromIndex(CEntityIndex index)

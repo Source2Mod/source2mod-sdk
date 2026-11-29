@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CCSPetPlacement* New(const char* className)
+    static CCSPetPlacement* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSPetPlacement>(className);
+        return CBaseEntity::New<CCSPetPlacement>(pszClassName);
     }
 
-    static CCSPetPlacement* FromIndex(int iIndex)
+    static CCSPetPlacement* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSPetPlacement>(iIndex);
+        return CBaseEntity::FromIndex<CCSPetPlacement>(nIndex);
     }
 
     static CCSPetPlacement* FromIndex(CEntityIndex index)

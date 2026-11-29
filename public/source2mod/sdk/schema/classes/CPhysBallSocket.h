@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(float, m_flMaxTwistAngle);
 
 public:
-    static CPhysBallSocket* New(const char* className)
+    static CPhysBallSocket* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysBallSocket>(className);
+        return CBaseEntity::New<CPhysBallSocket>(pszClassName);
     }
 
-    static CPhysBallSocket* FromIndex(int iIndex)
+    static CPhysBallSocket* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysBallSocket>(iIndex);
+        return CBaseEntity::FromIndex<CPhysBallSocket>(nIndex);
     }
 
     static CPhysBallSocket* FromIndex(CEntityIndex index)

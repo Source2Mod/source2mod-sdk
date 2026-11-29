@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_gearRatio);
 
 public:
-    static CPhysPulley* New(const char* className)
+    static CPhysPulley* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysPulley>(className);
+        return CBaseEntity::New<CPhysPulley>(pszClassName);
     }
 
-    static CPhysPulley* FromIndex(int iIndex)
+    static CPhysPulley* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysPulley>(iIndex);
+        return CBaseEntity::FromIndex<CPhysPulley>(nIndex);
     }
 
     static CPhysPulley* FromIndex(CEntityIndex index)

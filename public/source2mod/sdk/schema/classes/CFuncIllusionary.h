@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncIllusionary* New(const char* className)
+    static CFuncIllusionary* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncIllusionary>(className);
+        return CBaseEntity::New<CFuncIllusionary>(pszClassName);
     }
 
-    static CFuncIllusionary* FromIndex(int iIndex)
+    static CFuncIllusionary* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncIllusionary>(iIndex);
+        return CBaseEntity::FromIndex<CFuncIllusionary>(nIndex);
     }
 
     static CFuncIllusionary* FromIndex(CEntityIndex index)

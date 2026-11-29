@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CIncendiaryGrenade* New(const char* className)
+    static CIncendiaryGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CIncendiaryGrenade>(className);
+        return CBaseEntity::New<CIncendiaryGrenade>(pszClassName);
     }
 
-    static CIncendiaryGrenade* FromIndex(int iIndex)
+    static CIncendiaryGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CIncendiaryGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CIncendiaryGrenade>(nIndex);
     }
 
     static CIncendiaryGrenade* FromIndex(CEntityIndex index)

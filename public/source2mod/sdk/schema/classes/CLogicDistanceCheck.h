@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_InZone3);
 
 public:
-    static CLogicDistanceCheck* New(const char* className)
+    static CLogicDistanceCheck* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicDistanceCheck>(className);
+        return CBaseEntity::New<CLogicDistanceCheck>(pszClassName);
     }
 
-    static CLogicDistanceCheck* FromIndex(int iIndex)
+    static CLogicDistanceCheck* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicDistanceCheck>(iIndex);
+        return CBaseEntity::FromIndex<CLogicDistanceCheck>(nIndex);
     }
 
     static CLogicDistanceCheck* FromIndex(CEntityIndex index)

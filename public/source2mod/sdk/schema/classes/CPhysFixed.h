@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_sBoneName2);
 
 public:
-    static CPhysFixed* New(const char* className)
+    static CPhysFixed* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysFixed>(className);
+        return CBaseEntity::New<CPhysFixed>(pszClassName);
     }
 
-    static CPhysFixed* FromIndex(int iIndex)
+    static CPhysFixed* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysFixed>(iIndex);
+        return CBaseEntity::FromIndex<CPhysFixed>(nIndex);
     }
 
     static CPhysFixed* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszStackName);
 
 public:
-    static CSoundStackSave* New(const char* className)
+    static CSoundStackSave* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundStackSave>(className);
+        return CBaseEntity::New<CSoundStackSave>(pszClassName);
     }
 
-    static CSoundStackSave* FromIndex(int iIndex)
+    static CSoundStackSave* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundStackSave>(iIndex);
+        return CBaseEntity::FromIndex<CSoundStackSave>(nIndex);
     }
 
     static CSoundStackSave* FromIndex(CEntityIndex index)

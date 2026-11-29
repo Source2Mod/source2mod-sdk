@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWeaponSSG08* New(const char* className)
+    static CWeaponSSG08* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponSSG08>(className);
+        return CBaseEntity::New<CWeaponSSG08>(pszClassName);
     }
 
-    static CWeaponSSG08* FromIndex(int iIndex)
+    static CWeaponSSG08* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponSSG08>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponSSG08>(nIndex);
     }
 
     static CWeaponSSG08* FromIndex(CEntityIndex index)

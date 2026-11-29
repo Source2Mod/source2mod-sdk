@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(bool, m_bEnabled);
 
 public:
-    static CInfoVisibilityBox* New(const char* className)
+    static CInfoVisibilityBox* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoVisibilityBox>(className);
+        return CBaseEntity::New<CInfoVisibilityBox>(pszClassName);
     }
 
-    static CInfoVisibilityBox* FromIndex(int iIndex)
+    static CInfoVisibilityBox* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoVisibilityBox>(iIndex);
+        return CBaseEntity::FromIndex<CInfoVisibilityBox>(nIndex);
     }
 
     static CInfoVisibilityBox* FromIndex(CEntityIndex index)

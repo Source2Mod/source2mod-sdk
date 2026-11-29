@@ -98,14 +98,14 @@ public:
     SCHEMA_FIELD(bool, m_bListenedTo);
 
 public:
-    static CPointCommentaryNode* New(const char* className)
+    static CPointCommentaryNode* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointCommentaryNode>(className);
+        return CBaseEntity::New<CPointCommentaryNode>(pszClassName);
     }
 
-    static CPointCommentaryNode* FromIndex(int iIndex)
+    static CPointCommentaryNode* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointCommentaryNode>(iIndex);
+        return CBaseEntity::FromIndex<CPointCommentaryNode>(nIndex);
     }
 
     static CPointCommentaryNode* FromIndex(CEntityIndex index)

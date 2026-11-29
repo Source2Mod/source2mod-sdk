@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CEntityBlocker* New(const char* className)
+    static CEntityBlocker* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEntityBlocker>(className);
+        return CBaseEntity::New<CEntityBlocker>(pszClassName);
     }
 
-    static CEntityBlocker* FromIndex(int iIndex)
+    static CEntityBlocker* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEntityBlocker>(iIndex);
+        return CBaseEntity::FromIndex<CEntityBlocker>(nIndex);
     }
 
     static CEntityBlocker* FromIndex(CEntityIndex index)

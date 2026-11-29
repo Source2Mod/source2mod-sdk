@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CEntityHandle, m_hTonemapController);
 
 public:
-    static CTonemapTrigger* New(const char* className)
+    static CTonemapTrigger* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTonemapTrigger>(className);
+        return CBaseEntity::New<CTonemapTrigger>(pszClassName);
     }
 
-    static CTonemapTrigger* FromIndex(int iIndex)
+    static CTonemapTrigger* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapTrigger>(iIndex);
+        return CBaseEntity::FromIndex<CTonemapTrigger>(nIndex);
     }
 
     static CTonemapTrigger* FromIndex(CEntityIndex index)

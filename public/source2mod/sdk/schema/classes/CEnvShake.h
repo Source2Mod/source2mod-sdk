@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(CPhysicsShake, m_shakeCallback);
 
 public:
-    static CEnvShake* New(const char* className)
+    static CEnvShake* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvShake>(className);
+        return CBaseEntity::New<CEnvShake>(pszClassName);
     }
 
-    static CEnvShake* FromIndex(int iIndex)
+    static CEnvShake* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvShake>(iIndex);
+        return CBaseEntity::FromIndex<CEnvShake>(nIndex);
     }
 
     static CEnvShake* FromIndex(CEntityIndex index)

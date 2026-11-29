@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPhysicalButton* New(const char* className)
+    static CPhysicalButton* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicalButton>(className);
+        return CBaseEntity::New<CPhysicalButton>(pszClassName);
     }
 
-    static CPhysicalButton* FromIndex(int iIndex)
+    static CPhysicalButton* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicalButton>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicalButton>(nIndex);
     }
 
     static CPhysicalButton* FromIndex(CEntityIndex index)

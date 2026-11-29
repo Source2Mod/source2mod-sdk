@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CServerRagdollTrigger* New(const char* className)
+    static CServerRagdollTrigger* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CServerRagdollTrigger>(className);
+        return CBaseEntity::New<CServerRagdollTrigger>(pszClassName);
     }
 
-    static CServerRagdollTrigger* FromIndex(int iIndex)
+    static CServerRagdollTrigger* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CServerRagdollTrigger>(iIndex);
+        return CBaseEntity::FromIndex<CServerRagdollTrigger>(nIndex);
     }
 
     static CServerRagdollTrigger* FromIndex(CEntityIndex index)

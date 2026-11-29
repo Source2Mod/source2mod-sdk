@@ -65,14 +65,14 @@ public:
     SCHEMA_FIELD(float, m_flLifetime);
 
 public:
-    static CEnvEntityIgniter* New(const char* className)
+    static CEnvEntityIgniter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvEntityIgniter>(className);
+        return CBaseEntity::New<CEnvEntityIgniter>(pszClassName);
     }
 
-    static CEnvEntityIgniter* FromIndex(int iIndex)
+    static CEnvEntityIgniter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvEntityIgniter>(iIndex);
+        return CBaseEntity::FromIndex<CEnvEntityIgniter>(nIndex);
     }
 
     static CEnvEntityIgniter* FromIndex(CEntityIndex index)

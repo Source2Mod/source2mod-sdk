@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseFilter>, m_hFilter);
 
 public:
-    static CPointPush* New(const char* className)
+    static CPointPush* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointPush>(className);
+        return CBaseEntity::New<CPointPush>(pszClassName);
     }
 
-    static CPointPush* FromIndex(int iIndex)
+    static CPointPush* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointPush>(iIndex);
+        return CBaseEntity::FromIndex<CPointPush>(nIndex);
     }
 
     static CPointPush* FromIndex(CEntityIndex index)

@@ -116,14 +116,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_NotifyForceReachedZ);
 
 public:
-    static CGenericConstraint* New(const char* className)
+    static CGenericConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGenericConstraint>(className);
+        return CBaseEntity::New<CGenericConstraint>(pszClassName);
     }
 
-    static CGenericConstraint* FromIndex(int iIndex)
+    static CGenericConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGenericConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CGenericConstraint>(nIndex);
     }
 
     static CGenericConstraint* FromIndex(CEntityIndex index)

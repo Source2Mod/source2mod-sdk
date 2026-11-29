@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_targetEntityName);
 
 public:
-    static CTankTrainAI* New(const char* className)
+    static CTankTrainAI* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTankTrainAI>(className);
+        return CBaseEntity::New<CTankTrainAI>(pszClassName);
     }
 
-    static CTankTrainAI* FromIndex(int iIndex)
+    static CTankTrainAI* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTankTrainAI>(iIndex);
+        return CBaseEntity::FromIndex<CTankTrainAI>(nIndex);
     }
 
     static CTankTrainAI* FromIndex(CEntityIndex index)

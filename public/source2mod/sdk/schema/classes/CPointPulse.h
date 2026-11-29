@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CPointPulse* New(const char* className)
+    static CPointPulse* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointPulse>(className);
+        return CBaseEntity::New<CPointPulse>(pszClassName);
     }
 
-    static CPointPulse* FromIndex(int iIndex)
+    static CPointPulse* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointPulse>(iIndex);
+        return CBaseEntity::FromIndex<CPointPulse>(nIndex);
     }
 
     static CPointPulse* FromIndex(CEntityIndex index)

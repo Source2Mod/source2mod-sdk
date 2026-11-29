@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CEntityHandle>, m_SpawnedEntityHandles);
 
 public:
-    static CPointTemplate* New(const char* className)
+    static CPointTemplate* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointTemplate>(className);
+        return CBaseEntity::New<CPointTemplate>(pszClassName);
     }
 
-    static CPointTemplate* FromIndex(int iIndex)
+    static CPointTemplate* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointTemplate>(iIndex);
+        return CBaseEntity::FromIndex<CPointTemplate>(nIndex);
     }
 
     static CPointTemplate* FromIndex(CEntityIndex index)

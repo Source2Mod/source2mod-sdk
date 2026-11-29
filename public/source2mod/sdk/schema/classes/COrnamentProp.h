@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_initialOwner);
 
 public:
-    static COrnamentProp* New(const char* className)
+    static COrnamentProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<COrnamentProp>(className);
+        return CBaseEntity::New<COrnamentProp>(pszClassName);
     }
 
-    static COrnamentProp* FromIndex(int iIndex)
+    static COrnamentProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<COrnamentProp>(iIndex);
+        return CBaseEntity::FromIndex<COrnamentProp>(nIndex);
     }
 
     static COrnamentProp* FromIndex(CEntityIndex index)

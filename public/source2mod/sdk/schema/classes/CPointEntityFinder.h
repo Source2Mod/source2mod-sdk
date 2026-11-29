@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnFoundEntity);
 
 public:
-    static CPointEntityFinder* New(const char* className)
+    static CPointEntityFinder* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointEntityFinder>(className);
+        return CBaseEntity::New<CPointEntityFinder>(pszClassName);
     }
 
-    static CPointEntityFinder* FromIndex(int iIndex)
+    static CPointEntityFinder* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointEntityFinder>(iIndex);
+        return CBaseEntity::FromIndex<CPointEntityFinder>(nIndex);
     }
 
     static CPointEntityFinder* FromIndex(CEntityIndex index)

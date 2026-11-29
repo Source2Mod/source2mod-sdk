@@ -80,14 +80,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnPlayerGotOffLadder);
 
 public:
-    static CFuncLadder* New(const char* className)
+    static CFuncLadder* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncLadder>(className);
+        return CBaseEntity::New<CFuncLadder>(pszClassName);
     }
 
-    static CFuncLadder* FromIndex(int iIndex)
+    static CFuncLadder* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncLadder>(iIndex);
+        return CBaseEntity::FromIndex<CFuncLadder>(nIndex);
     }
 
     static CFuncLadder* FromIndex(CEntityIndex index)

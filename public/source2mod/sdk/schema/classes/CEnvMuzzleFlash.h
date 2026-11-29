@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszParentAttachment);
 
 public:
-    static CEnvMuzzleFlash* New(const char* className)
+    static CEnvMuzzleFlash* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvMuzzleFlash>(className);
+        return CBaseEntity::New<CEnvMuzzleFlash>(pszClassName);
     }
 
-    static CEnvMuzzleFlash* FromIndex(int iIndex)
+    static CEnvMuzzleFlash* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvMuzzleFlash>(iIndex);
+        return CBaseEntity::FromIndex<CEnvMuzzleFlash>(nIndex);
     }
 
     static CEnvMuzzleFlash* FromIndex(CEntityIndex index)

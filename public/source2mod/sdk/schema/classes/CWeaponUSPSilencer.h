@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWeaponUSPSilencer* New(const char* className)
+    static CWeaponUSPSilencer* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponUSPSilencer>(className);
+        return CBaseEntity::New<CWeaponUSPSilencer>(pszClassName);
     }
 
-    static CWeaponUSPSilencer* FromIndex(int iIndex)
+    static CWeaponUSPSilencer* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponUSPSilencer>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponUSPSilencer>(nIndex);
     }
 
     static CWeaponUSPSilencer* FromIndex(CEntityIndex index)

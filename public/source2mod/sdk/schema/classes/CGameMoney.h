@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CUtlString, m_strAwardText);
 
 public:
-    static CGameMoney* New(const char* className)
+    static CGameMoney* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGameMoney>(className);
+        return CBaseEntity::New<CGameMoney>(pszClassName);
     }
 
-    static CGameMoney* FromIndex(int iIndex)
+    static CGameMoney* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGameMoney>(iIndex);
+        return CBaseEntity::FromIndex<CGameMoney>(nIndex);
     }
 
     static CGameMoney* FromIndex(CEntityIndex index)

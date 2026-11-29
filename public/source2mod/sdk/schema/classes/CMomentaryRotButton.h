@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(float, m_flStartPosition);
 
 public:
-    static CMomentaryRotButton* New(const char* className)
+    static CMomentaryRotButton* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMomentaryRotButton>(className);
+        return CBaseEntity::New<CMomentaryRotButton>(pszClassName);
     }
 
-    static CMomentaryRotButton* FromIndex(int iIndex)
+    static CMomentaryRotButton* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMomentaryRotButton>(iIndex);
+        return CBaseEntity::FromIndex<CMomentaryRotButton>(nIndex);
     }
 
     static CMomentaryRotButton* FromIndex(CEntityIndex index)

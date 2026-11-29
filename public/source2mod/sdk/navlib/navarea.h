@@ -101,7 +101,7 @@ public:
 	static CCSNavArea* GetClosestNavArea(const Vector& vecPosition, float flMaximumDistance = -1.0f);
 
 	/// <summary>As above, and writes the distance it found to pflDistanceOut.</summary>
-	static CCSNavArea* GetClosestNavArea(const Vector& vecPosition, float* pflDistanceOut,
+	static CCSNavArea* GetClosestNavArea(const Vector& vecPosition, float* pPflDistanceOut,
 										 float flMaximumDistance = -1.0f);
 
 	/// <summary>Whether the game has a nav mesh loaded.</summary>

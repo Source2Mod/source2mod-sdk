@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iDontMessageParent);
 
 public:
-    static CTriggerBrush* New(const char* className)
+    static CTriggerBrush* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerBrush>(className);
+        return CBaseEntity::New<CTriggerBrush>(pszClassName);
     }
 
-    static CTriggerBrush* FromIndex(int iIndex)
+    static CTriggerBrush* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBrush>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerBrush>(nIndex);
     }
 
     static CTriggerBrush* FromIndex(CEntityIndex index)

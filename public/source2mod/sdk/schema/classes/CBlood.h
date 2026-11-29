@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(BloodType, m_Color);
 
 public:
-    static CBlood* New(const char* className)
+    static CBlood* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBlood>(className);
+        return CBaseEntity::New<CBlood>(pszClassName);
     }
 
-    static CBlood* FromIndex(int iIndex)
+    static CBlood* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBlood>(iIndex);
+        return CBaseEntity::FromIndex<CBlood>(nIndex);
     }
 
     static CBlood* FromIndex(CEntityIndex index)

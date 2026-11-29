@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_teleportTick);
 
 public:
-    static CPhysicsSpring* New(const char* className)
+    static CPhysicsSpring* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsSpring>(className);
+        return CBaseEntity::New<CPhysicsSpring>(pszClassName);
     }
 
-    static CPhysicsSpring* FromIndex(int iIndex)
+    static CPhysicsSpring* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsSpring>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsSpring>(nIndex);
     }
 
     static CPhysicsSpring* FromIndex(CEntityIndex index)

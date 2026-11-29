@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnEndLook);
 
 public:
-    static CTriggerLook* New(const char* className)
+    static CTriggerLook* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerLook>(className);
+        return CBaseEntity::New<CTriggerLook>(pszClassName);
     }
 
-    static CTriggerLook* FromIndex(int iIndex)
+    static CTriggerLook* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerLook>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerLook>(nIndex);
     }
 
     static CTriggerLook* FromIndex(CEntityIndex index)

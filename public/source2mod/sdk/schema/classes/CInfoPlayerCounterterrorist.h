@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoPlayerCounterterrorist* New(const char* className)
+    static CInfoPlayerCounterterrorist* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoPlayerCounterterrorist>(className);
+        return CBaseEntity::New<CInfoPlayerCounterterrorist>(pszClassName);
     }
 
-    static CInfoPlayerCounterterrorist* FromIndex(int iIndex)
+    static CInfoPlayerCounterterrorist* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoPlayerCounterterrorist>(iIndex);
+        return CBaseEntity::FromIndex<CInfoPlayerCounterterrorist>(nIndex);
     }
 
     static CInfoPlayerCounterterrorist* FromIndex(CEntityIndex index)

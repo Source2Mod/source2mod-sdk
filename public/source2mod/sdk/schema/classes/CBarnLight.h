@@ -145,14 +145,14 @@ public:
     SCHEMA_FIELD(CUtlVector<uint16_t>, m_VisClusters);
 
 public:
-    static CBarnLight* New(const char* className)
+    static CBarnLight* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBarnLight>(className);
+        return CBaseEntity::New<CBarnLight>(pszClassName);
     }
 
-    static CBarnLight* FromIndex(int iIndex)
+    static CBarnLight* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBarnLight>(iIndex);
+        return CBaseEntity::FromIndex<CBarnLight>(nIndex);
     }
 
     static CBarnLight* FromIndex(CEntityIndex index)

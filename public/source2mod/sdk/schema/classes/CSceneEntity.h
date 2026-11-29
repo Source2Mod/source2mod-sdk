@@ -145,14 +145,14 @@ public:
     SCHEMA_FIELD(SceneOnPlayerDeath_t, m_iPlayerDeathBehavior);
 
 public:
-    static CSceneEntity* New(const char* className)
+    static CSceneEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSceneEntity>(className);
+        return CBaseEntity::New<CSceneEntity>(pszClassName);
     }
 
-    static CSceneEntity* FromIndex(int iIndex)
+    static CSceneEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSceneEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSceneEntity>(nIndex);
     }
 
     static CSceneEntity* FromIndex(CEntityIndex index)

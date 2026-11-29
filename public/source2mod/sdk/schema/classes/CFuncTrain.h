@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(float, m_flSpeed);
 
 public:
-    static CFuncTrain* New(const char* className)
+    static CFuncTrain* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTrain>(className);
+        return CBaseEntity::New<CFuncTrain>(pszClassName);
     }
 
-    static CFuncTrain* FromIndex(int iIndex)
+    static CFuncTrain* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrain>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTrain>(nIndex);
     }
 
     static CFuncTrain* FromIndex(CEntityIndex index)

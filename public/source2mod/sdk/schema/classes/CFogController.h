@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iChangedVariables);
 
 public:
-    static CFogController* New(const char* className)
+    static CFogController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFogController>(className);
+        return CBaseEntity::New<CFogController>(pszClassName);
     }
 
-    static CFogController* FromIndex(int iIndex)
+    static CFogController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFogController>(iIndex);
+        return CBaseEntity::FromIndex<CFogController>(nIndex);
     }
 
     static CFogController* FromIndex(CEntityIndex index)

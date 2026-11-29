@@ -65,14 +65,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nNpcEvents);
 
 public:
-    static CDebugHistory* New(const char* className)
+    static CDebugHistory* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDebugHistory>(className);
+        return CBaseEntity::New<CDebugHistory>(pszClassName);
     }
 
-    static CDebugHistory* FromIndex(int iIndex)
+    static CDebugHistory* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDebugHistory>(iIndex);
+        return CBaseEntity::FromIndex<CDebugHistory>(nIndex);
     }
 
     static CDebugHistory* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_targetMapName);
 
 public:
-    static CMapSharedEnvironment* New(const char* className)
+    static CMapSharedEnvironment* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMapSharedEnvironment>(className);
+        return CBaseEntity::New<CMapSharedEnvironment>(pszClassName);
     }
 
-    static CMapSharedEnvironment* FromIndex(int iIndex)
+    static CMapSharedEnvironment* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMapSharedEnvironment>(iIndex);
+        return CBaseEntity::FromIndex<CMapSharedEnvironment>(nIndex);
     }
 
     static CMapSharedEnvironment* FromIndex(CEntityIndex index)

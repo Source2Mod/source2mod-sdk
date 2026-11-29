@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(bool, m_bDampAllRotation);
 
 public:
-    static CKeepUpright* New(const char* className)
+    static CKeepUpright* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CKeepUpright>(className);
+        return CBaseEntity::New<CKeepUpright>(pszClassName);
     }
 
-    static CKeepUpright* FromIndex(int iIndex)
+    static CKeepUpright* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CKeepUpright>(iIndex);
+        return CBaseEntity::FromIndex<CKeepUpright>(nIndex);
     }
 
     static CKeepUpright* FromIndex(CEntityIndex index)

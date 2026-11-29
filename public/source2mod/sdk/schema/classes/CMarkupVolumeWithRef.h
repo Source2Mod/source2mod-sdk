@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_flRefDot);
 
 public:
-    static CMarkupVolumeWithRef* New(const char* className)
+    static CMarkupVolumeWithRef* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMarkupVolumeWithRef>(className);
+        return CBaseEntity::New<CMarkupVolumeWithRef>(pszClassName);
     }
 
-    static CMarkupVolumeWithRef* FromIndex(int iIndex)
+    static CMarkupVolumeWithRef* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeWithRef>(iIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeWithRef>(nIndex);
     }
 
     static CMarkupVolumeWithRef* FromIndex(CEntityIndex index)

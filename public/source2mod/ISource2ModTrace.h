@@ -253,22 +253,22 @@ public:
 
     * @brief Returns the contents bitmask at a world position.
       */
-    virtual uint64 PointContents(const Vector* const vTestPos,
+    virtual uint64 PointContents(const Vector* const pTestPos,
                                  uint64 nContentsMask) = 0;
 
     /**
 
     * @brief Checks whether a nav area overlaps with an entity.
       */
-    virtual bool CheckAreaOverlappingEntity(const CCSNavArea* const rArea,
-                                            const CBaseEntity* const rEntity,
+    virtual bool CheckAreaOverlappingEntity(const CCSNavArea* const pRArea,
+                                            const CBaseEntity* const pREntity,
                                             bool bExtrudeHullHeight) = 0;
 
     /**
 
     * @brief Retrieves the world-space AABB of an entity.
       */
-    virtual void GetEntityWorldSpaceAABB(const CBaseEntity* const rEntity,
+    virtual void GetEntityWorldSpaceAABB(const CBaseEntity* const pREntity,
                                          Vector* pMinsOut,
                                          Vector* pMaxsOut) = 0;
 };

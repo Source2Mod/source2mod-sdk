@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CDynamicPropAlias_dynamic_prop* New(const char* className)
+    static CDynamicPropAlias_dynamic_prop* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicPropAlias_dynamic_prop>(className);
+        return CBaseEntity::New<CDynamicPropAlias_dynamic_prop>(pszClassName);
     }
 
-    static CDynamicPropAlias_dynamic_prop* FromIndex(int iIndex)
+    static CDynamicPropAlias_dynamic_prop* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_dynamic_prop>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_dynamic_prop>(nIndex);
     }
 
     static CDynamicPropAlias_dynamic_prop* FromIndex(CEntityIndex index)

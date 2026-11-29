@@ -116,14 +116,14 @@ public:
     CCSPlayerController* GetDefaultController();
 
 public:
-    static CBasePlayerPawn* New(const char* className)
+    static CBasePlayerPawn* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBasePlayerPawn>(className);
+        return CBaseEntity::New<CBasePlayerPawn>(pszClassName);
     }
 
-    static CBasePlayerPawn* FromIndex(int iIndex)
+    static CBasePlayerPawn* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlayerPawn>(iIndex);
+        return CBaseEntity::FromIndex<CBasePlayerPawn>(nIndex);
     }
 
     static CBasePlayerPawn* FromIndex(CEntityIndex index)

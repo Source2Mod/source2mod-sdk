@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CServerOnlyEntity* New(const char* className)
+    static CServerOnlyEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CServerOnlyEntity>(className);
+        return CBaseEntity::New<CServerOnlyEntity>(pszClassName);
     }
 
-    static CServerOnlyEntity* FromIndex(int iIndex)
+    static CServerOnlyEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CServerOnlyEntity>(iIndex);
+        return CBaseEntity::FromIndex<CServerOnlyEntity>(nIndex);
     }
 
     static CServerOnlyEntity* FromIndex(CEntityIndex index)

@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(bool, m_bHasEverHitEnemy);
 
 public:
-    static CBaseCSGrenadeProjectile* New(const char* className)
+    static CBaseCSGrenadeProjectile* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseCSGrenadeProjectile>(className);
+        return CBaseEntity::New<CBaseCSGrenadeProjectile>(pszClassName);
     }
 
-    static CBaseCSGrenadeProjectile* FromIndex(int iIndex)
+    static CBaseCSGrenadeProjectile* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseCSGrenadeProjectile>(iIndex);
+        return CBaseEntity::FromIndex<CBaseCSGrenadeProjectile>(nIndex);
     }
 
     static CBaseCSGrenadeProjectile* FromIndex(CEntityIndex index)

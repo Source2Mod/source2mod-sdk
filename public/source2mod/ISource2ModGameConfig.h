@@ -73,46 +73,46 @@ public:
 
     * @brief Gets library/module name.
     *
-    * @param pchName Config entry name
+    * @param pszName Config entry name
     * @return Library name
       */
-    virtual const char* GetLibrary(const char* pchName) = 0;
+    virtual const char* GetLibrary(const char* pszName) = 0;
 
     /**
 
     * @brief Gets signature (pattern).
     *
-    * @param pchName Config entry name
+    * @param pszName Config entry name
     * @return Pattern string
       */
-    virtual const char* GetSignature(const char* pchName) = 0;
+    virtual const char* GetSignature(const char* pszName) = 0;
 
     /**
 
     * @brief Gets symbol name.
     *
-    * @param pchName Config entry name
+    * @param pszName Config entry name
     * @return Symbol string
       */
-    virtual const char* GetSymbol(const char* pchName) = 0;
+    virtual const char* GetSymbol(const char* pszName) = 0;
 
     /**
 
     * @brief Gets patch definition.
     *
-    * @param pchName Config entry name
+    * @param pszName Config entry name
     * @return Patch data
       */
-    virtual const char* GetPatch(const char* pchName) = 0;
+    virtual const char* GetPatch(const char* pszName) = 0;
 
     /**
 
     * @brief Gets integer offset.
     *
-    * @param pchName Config entry name
+    * @param pszName Config entry name
     * @return Offset value
       */
-    virtual int GetOffset(const char* pchName) = 0;
+    virtual int GetOffset(const char* pszName) = 0;
 
     /**
 
@@ -120,7 +120,7 @@ public:
     *
     * Symbol entries are written into the signature field with a leading "@".
       */
-    virtual bool IsSymbol(const char* pchName) = 0;
+    virtual bool IsSymbol(const char* pszName) = 0;
 
     /**
 
@@ -131,12 +131,12 @@ public:
     * is "@"-prefixed, or by pattern scan otherwise. Saves a plugin repeating
     * the module lookup and the symbol/pattern branch for every signature.
     *
-    * @param pchName Gamedata entry name.
+    * @param pszName Gamedata entry name.
     * @return The address, or a null ISource2ModMemory when the module, symbol or
     *         pattern is missing. Converts to void* on its own; use RCast<T>()
     *         for a typed function pointer.
       */
-    virtual ISource2ModMemory ResolveSignature(const char* pchName) = 0;
+    virtual ISource2ModMemory ResolveSignature(const char* pszName) = 0;
 };
 
 #define GAMECONFIG_LIBRARY(name)    g_pSource2ModGameConfig->GetLibrary(name)

@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD_POINTER(char, m_szPlaceName);
 
 public:
-    static CPlayerPing* New(const char* className)
+    static CPlayerPing* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPlayerPing>(className);
+        return CBaseEntity::New<CPlayerPing>(pszClassName);
     }
 
-    static CPlayerPing* FromIndex(int iIndex)
+    static CPlayerPing* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerPing>(iIndex);
+        return CBaseEntity::FromIndex<CPlayerPing>(nIndex);
     }
 
     static CPlayerPing* FromIndex(CEntityIndex index)

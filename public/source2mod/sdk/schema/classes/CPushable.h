@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPushable* New(const char* className)
+    static CPushable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPushable>(className);
+        return CBaseEntity::New<CPushable>(pszClassName);
     }
 
-    static CPushable* FromIndex(int iIndex)
+    static CPushable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPushable>(iIndex);
+        return CBaseEntity::FromIndex<CPushable>(nIndex);
     }
 
     static CPushable* FromIndex(CEntityIndex index)

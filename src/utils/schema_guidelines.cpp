@@ -8,7 +8,7 @@ SOURCE2MOD_GLOBALVARS();
 
 namespace schema
 {
-    bool IsGuidelineField(const char* memberName)
+    bool IsGuidelineField(const char* pszMemberName)
     {
         // What SourceMod and CounterStrikeSharp refuse under the same option.
         static const char* const kFields[] = {
@@ -22,17 +22,17 @@ namespace schema
         };
         for (const char* field : kFields)
         {
-            if (!strcmp(field, memberName))
+            if (!strcmp(field, pszMemberName))
                 return true;
         }
         return false;
     }
 
-    bool GuidelinesBlockWrite(const char* className, const char* memberName)
+    bool GuidelinesBlockWrite(const char* pszClassName, const char* pszMemberName)
     {
         if (!g_pSource2ModAPI || !g_pSource2ModAPI->FollowsServerGuidelines())
             return false;
-        g_pSource2ModAPI->Log("Cannot set %s::%s with \"FollowCS2ServerGuidelines\" enabled.\n", className, memberName);
+        g_pSource2ModAPI->Log("Cannot set %s::%s with \"FollowCS2ServerGuidelines\" enabled.\n", pszClassName, pszMemberName);
         return true;
     }
 }

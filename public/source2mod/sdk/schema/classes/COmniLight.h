@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(bool, m_bShowLight);
 
 public:
-    static COmniLight* New(const char* className)
+    static COmniLight* New(const char* pszClassName)
     {
-        return CBaseEntity::New<COmniLight>(className);
+        return CBaseEntity::New<COmniLight>(pszClassName);
     }
 
-    static COmniLight* FromIndex(int iIndex)
+    static COmniLight* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<COmniLight>(iIndex);
+        return CBaseEntity::FromIndex<COmniLight>(nIndex);
     }
 
     static COmniLight* FromIndex(CEntityIndex index)

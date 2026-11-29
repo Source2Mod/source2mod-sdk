@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CTransform, m_mPreferredCatchTransform);
 
 public:
-    static CBaseProp* New(const char* className)
+    static CBaseProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseProp>(className);
+        return CBaseEntity::New<CBaseProp>(pszClassName);
     }
 
-    static CBaseProp* FromIndex(int iIndex)
+    static CBaseProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseProp>(iIndex);
+        return CBaseEntity::FromIndex<CBaseProp>(nIndex);
     }
 
     static CBaseProp* FromIndex(CEntityIndex index)

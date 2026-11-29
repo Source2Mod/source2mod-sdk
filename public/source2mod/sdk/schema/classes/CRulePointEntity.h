@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_Score);
 
 public:
-    static CRulePointEntity* New(const char* className)
+    static CRulePointEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRulePointEntity>(className);
+        return CBaseEntity::New<CRulePointEntity>(pszClassName);
     }
 
-    static CRulePointEntity* FromIndex(int iIndex)
+    static CRulePointEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRulePointEntity>(iIndex);
+        return CBaseEntity::FromIndex<CRulePointEntity>(nIndex);
     }
 
     static CRulePointEntity* FromIndex(CEntityIndex index)

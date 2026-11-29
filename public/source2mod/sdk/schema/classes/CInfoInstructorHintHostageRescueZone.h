@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoInstructorHintHostageRescueZone* New(const char* className)
+    static CInfoInstructorHintHostageRescueZone* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoInstructorHintHostageRescueZone>(className);
+        return CBaseEntity::New<CInfoInstructorHintHostageRescueZone>(pszClassName);
     }
 
-    static CInfoInstructorHintHostageRescueZone* FromIndex(int iIndex)
+    static CInfoInstructorHintHostageRescueZone* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoInstructorHintHostageRescueZone>(iIndex);
+        return CBaseEntity::FromIndex<CInfoInstructorHintHostageRescueZone>(nIndex);
     }
 
     static CInfoInstructorHintHostageRescueZone* FromIndex(CEntityIndex index)

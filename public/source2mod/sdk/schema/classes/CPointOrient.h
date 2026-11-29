@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(float, m_flLastGameTime);
 
 public:
-    static CPointOrient* New(const char* className)
+    static CPointOrient* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointOrient>(className);
+        return CBaseEntity::New<CPointOrient>(pszClassName);
     }
 
-    static CPointOrient* FromIndex(int iIndex)
+    static CPointOrient* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointOrient>(iIndex);
+        return CBaseEntity::FromIndex<CPointOrient>(nIndex);
     }
 
     static CPointOrient* FromIndex(CEntityIndex index)

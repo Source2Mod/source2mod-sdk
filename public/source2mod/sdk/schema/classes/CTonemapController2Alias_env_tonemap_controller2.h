@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CTonemapController2Alias_env_tonemap_controller2* New(const char* className)
+    static CTonemapController2Alias_env_tonemap_controller2* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTonemapController2Alias_env_tonemap_controller2>(className);
+        return CBaseEntity::New<CTonemapController2Alias_env_tonemap_controller2>(pszClassName);
     }
 
-    static CTonemapController2Alias_env_tonemap_controller2* FromIndex(int iIndex)
+    static CTonemapController2Alias_env_tonemap_controller2* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTonemapController2Alias_env_tonemap_controller2>(iIndex);
+        return CBaseEntity::FromIndex<CTonemapController2Alias_env_tonemap_controller2>(nIndex);
     }
 
     static CTonemapController2Alias_env_tonemap_controller2* FromIndex(CEntityIndex index)

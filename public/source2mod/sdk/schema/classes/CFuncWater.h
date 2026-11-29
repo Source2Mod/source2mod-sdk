@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CBuoyancyHelper, m_BuoyancyHelper);
 
 public:
-    static CFuncWater* New(const char* className)
+    static CFuncWater* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncWater>(className);
+        return CBaseEntity::New<CFuncWater>(pszClassName);
     }
 
-    static CFuncWater* FromIndex(int iIndex)
+    static CFuncWater* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWater>(iIndex);
+        return CBaseEntity::FromIndex<CFuncWater>(nIndex);
     }
 
     static CFuncWater* FromIndex(CEntityIndex index)

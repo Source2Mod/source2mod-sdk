@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWeaponNOVA* New(const char* className)
+    static CWeaponNOVA* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponNOVA>(className);
+        return CBaseEntity::New<CWeaponNOVA>(pszClassName);
     }
 
-    static CWeaponNOVA* FromIndex(int iIndex)
+    static CWeaponNOVA* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponNOVA>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponNOVA>(nIndex);
     }
 
     static CWeaponNOVA* FromIndex(CEntityIndex index)

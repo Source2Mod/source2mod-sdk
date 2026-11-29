@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(Vector, m_vMaxs);
 
 public:
-    static CSoundEventBoxHelper* New(const char* className)
+    static CSoundEventBoxHelper* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventBoxHelper>(className);
+        return CBaseEntity::New<CSoundEventBoxHelper>(pszClassName);
     }
 
-    static CSoundEventBoxHelper* FromIndex(int iIndex)
+    static CSoundEventBoxHelper* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventBoxHelper>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventBoxHelper>(nIndex);
     }
 
     static CSoundEventBoxHelper* FromIndex(CEntityIndex index)

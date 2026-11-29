@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(bool, m_bEnabled);
 
 public:
-    static CEnvSky* New(const char* className)
+    static CEnvSky* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSky>(className);
+        return CBaseEntity::New<CEnvSky>(pszClassName);
     }
 
-    static CEnvSky* FromIndex(int iIndex)
+    static CEnvSky* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSky>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSky>(nIndex);
     }
 
     static CEnvSky* FromIndex(CEntityIndex index)

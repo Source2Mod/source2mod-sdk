@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(bool, m_foundGoalPositions);
 
 public:
-    static CCSPlayerResource* New(const char* className)
+    static CCSPlayerResource* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSPlayerResource>(className);
+        return CBaseEntity::New<CCSPlayerResource>(pszClassName);
     }
 
-    static CCSPlayerResource* FromIndex(int iIndex)
+    static CCSPlayerResource* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerResource>(iIndex);
+        return CBaseEntity::FromIndex<CCSPlayerResource>(nIndex);
     }
 
     static CCSPlayerResource* FromIndex(CEntityIndex index)

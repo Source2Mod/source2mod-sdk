@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flSpeed);
 
 public:
-    static CShower* New(const char* className)
+    static CShower* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CShower>(className);
+        return CBaseEntity::New<CShower>(pszClassName);
     }
 
-    static CShower* FromIndex(int iIndex)
+    static CShower* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CShower>(iIndex);
+        return CBaseEntity::FromIndex<CShower>(nIndex);
     }
 
     static CShower* FromIndex(CEntityIndex index)

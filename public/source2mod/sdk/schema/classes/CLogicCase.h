@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD_POINTER(CEntityIOOutput, m_OnCase);
 
 public:
-    static CLogicCase* New(const char* className)
+    static CLogicCase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicCase>(className);
+        return CBaseEntity::New<CLogicCase>(pszClassName);
     }
 
-    static CLogicCase* FromIndex(int iIndex)
+    static CLogicCase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCase>(iIndex);
+        return CBaseEntity::FromIndex<CLogicCase>(nIndex);
     }
 
     static CLogicCase* FromIndex(CEntityIndex index)

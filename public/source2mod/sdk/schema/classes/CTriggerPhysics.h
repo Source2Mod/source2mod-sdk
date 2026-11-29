@@ -82,14 +82,14 @@ public:
     SCHEMA_FIELD(bool, m_bConvertToDebrisWhenPossible);
 
 public:
-    static CTriggerPhysics* New(const char* className)
+    static CTriggerPhysics* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerPhysics>(className);
+        return CBaseEntity::New<CTriggerPhysics>(pszClassName);
     }
 
-    static CTriggerPhysics* FromIndex(int iIndex)
+    static CTriggerPhysics* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerPhysics>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerPhysics>(nIndex);
     }
 
     static CTriggerPhysics* FromIndex(CEntityIndex index)

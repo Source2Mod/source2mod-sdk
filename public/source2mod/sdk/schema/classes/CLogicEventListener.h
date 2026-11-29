@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nTeam);
 
 public:
-    static CLogicEventListener* New(const char* className)
+    static CLogicEventListener* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicEventListener>(className);
+        return CBaseEntity::New<CLogicEventListener>(pszClassName);
     }
 
-    static CLogicEventListener* FromIndex(int iIndex)
+    static CLogicEventListener* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicEventListener>(iIndex);
+        return CBaseEntity::FromIndex<CLogicEventListener>(nIndex);
     }
 
     static CLogicEventListener* FromIndex(CEntityIndex index)

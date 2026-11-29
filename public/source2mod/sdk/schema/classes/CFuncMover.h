@@ -185,14 +185,14 @@ public:
     SCHEMA_FIELD(Vector, m_vOffsetFromPath);
 
 public:
-    static CFuncMover* New(const char* className)
+    static CFuncMover* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncMover>(className);
+        return CBaseEntity::New<CFuncMover>(pszClassName);
     }
 
-    static CFuncMover* FromIndex(int iIndex)
+    static CFuncMover* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMover>(iIndex);
+        return CBaseEntity::FromIndex<CFuncMover>(nIndex);
     }
 
     static CFuncMover* FromIndex(CEntityIndex index)

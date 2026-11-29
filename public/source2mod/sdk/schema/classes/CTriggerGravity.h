@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CTriggerGravity* New(const char* className)
+    static CTriggerGravity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerGravity>(className);
+        return CBaseEntity::New<CTriggerGravity>(pszClassName);
     }
 
-    static CTriggerGravity* FromIndex(int iIndex)
+    static CTriggerGravity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerGravity>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerGravity>(nIndex);
     }
 
     static CTriggerGravity* FromIndex(CEntityIndex index)

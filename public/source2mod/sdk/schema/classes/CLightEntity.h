@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CLightComponent*, m_CLightComponent);
 
 public:
-    static CLightEntity* New(const char* className)
+    static CLightEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLightEntity>(className);
+        return CBaseEntity::New<CLightEntity>(pszClassName);
     }
 
-    static CLightEntity* FromIndex(int iIndex)
+    static CLightEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLightEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLightEntity>(nIndex);
     }
 
     static CLightEntity* FromIndex(CEntityIndex index)

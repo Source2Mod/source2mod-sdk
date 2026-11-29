@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDeath);
 
 public:
-    static CFuncTankTrain* New(const char* className)
+    static CFuncTankTrain* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTankTrain>(className);
+        return CBaseEntity::New<CFuncTankTrain>(pszClassName);
     }
 
-    static CFuncTankTrain* FromIndex(int iIndex)
+    static CFuncTankTrain* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTankTrain>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTankTrain>(nIndex);
     }
 
     static CFuncTankTrain* FromIndex(CEntityIndex index)

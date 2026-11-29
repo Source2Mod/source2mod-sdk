@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCommentaryViewPosition* New(const char* className)
+    static CCommentaryViewPosition* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCommentaryViewPosition>(className);
+        return CBaseEntity::New<CCommentaryViewPosition>(pszClassName);
     }
 
-    static CCommentaryViewPosition* FromIndex(int iIndex)
+    static CCommentaryViewPosition* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCommentaryViewPosition>(iIndex);
+        return CBaseEntity::FromIndex<CCommentaryViewPosition>(nIndex);
     }
 
     static CCommentaryViewPosition* FromIndex(CEntityIndex index)

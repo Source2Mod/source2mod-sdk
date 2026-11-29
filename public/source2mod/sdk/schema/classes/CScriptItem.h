@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(MoveType_t, m_MoveTypeOverride);
 
 public:
-    static CScriptItem* New(const char* className)
+    static CScriptItem* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CScriptItem>(className);
+        return CBaseEntity::New<CScriptItem>(pszClassName);
     }
 
-    static CScriptItem* FromIndex(int iIndex)
+    static CScriptItem* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CScriptItem>(iIndex);
+        return CBaseEntity::FromIndex<CScriptItem>(nIndex);
     }
 
     static CScriptItem* FromIndex(CEntityIndex index)

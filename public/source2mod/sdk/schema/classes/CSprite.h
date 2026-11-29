@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(float, m_flSpeed);
 
 public:
-    static CSprite* New(const char* className)
+    static CSprite* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSprite>(className);
+        return CBaseEntity::New<CSprite>(pszClassName);
     }
 
-    static CSprite* FromIndex(int iIndex)
+    static CSprite* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSprite>(iIndex);
+        return CBaseEntity::FromIndex<CSprite>(nIndex);
     }
 
     static CSprite* FromIndex(CEntityIndex index)

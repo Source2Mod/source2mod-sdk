@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(int32_t, m_use);
 
 public:
-    static CFuncTrackChange* New(const char* className)
+    static CFuncTrackChange* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTrackChange>(className);
+        return CBaseEntity::New<CFuncTrackChange>(pszClassName);
     }
 
-    static CFuncTrackChange* FromIndex(int iIndex)
+    static CFuncTrackChange* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrackChange>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTrackChange>(nIndex);
     }
 
     static CFuncTrackChange* FromIndex(CEntityIndex index)

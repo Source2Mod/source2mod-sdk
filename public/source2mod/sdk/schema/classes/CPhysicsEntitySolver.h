@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(float, m_cancelTime);
 
 public:
-    static CPhysicsEntitySolver* New(const char* className)
+    static CPhysicsEntitySolver* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsEntitySolver>(className);
+        return CBaseEntity::New<CPhysicsEntitySolver>(pszClassName);
     }
 
-    static CPhysicsEntitySolver* FromIndex(int iIndex)
+    static CPhysicsEntitySolver* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsEntitySolver>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsEntitySolver>(nIndex);
     }
 
     static CPhysicsEntitySolver* FromIndex(CEntityIndex index)

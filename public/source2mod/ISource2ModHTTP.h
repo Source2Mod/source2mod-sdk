@@ -68,8 +68,8 @@
 struct Source2ModHTTPHeader
 {
     Source2ModHTTPHeader() = default;
-    Source2ModHTTPHeader(std::string name, std::string value)
-        : m_sName(std::move(name)), m_sValue(std::move(value))
+    Source2ModHTTPHeader(std::string strName, std::string strValue)
+        : m_sName(std::move(strName)), m_sValue(std::move(strValue))
     {
     }
 
@@ -176,7 +176,7 @@ public:
     *
     * The plugin the callback's code lies in owns the request.
     *
-    * @param method HTTP method
+    * @param eMethod HTTP method
     * @param pszUrl Absolute URL
     * @param pszBody Request body, or nullptr for methods that take none
     * @param callback Called once the request completes; may be null
@@ -185,7 +185,7 @@ public:
     * @note Cancelled, callback and all, if the owning plugin unloads first --
     *       the callback holds code inside that plugin's library.
       */
-    virtual void Request(ESource2ModHTTPMethod method,
+    virtual void Request(ESource2ModHTTPMethod eMethod,
                          const char* pszUrl,
                          const char* pszBody,
                          Source2ModHTTPCallback callback,

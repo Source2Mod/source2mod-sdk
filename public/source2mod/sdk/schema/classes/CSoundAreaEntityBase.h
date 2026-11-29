@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(Vector, m_vPos);
 
 public:
-    static CSoundAreaEntityBase* New(const char* className)
+    static CSoundAreaEntityBase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundAreaEntityBase>(className);
+        return CBaseEntity::New<CSoundAreaEntityBase>(pszClassName);
     }
 
-    static CSoundAreaEntityBase* FromIndex(int iIndex)
+    static CSoundAreaEntityBase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundAreaEntityBase>(iIndex);
+        return CBaseEntity::FromIndex<CSoundAreaEntityBase>(nIndex);
     }
 
     static CSoundAreaEntityBase* FromIndex(CEntityIndex index)

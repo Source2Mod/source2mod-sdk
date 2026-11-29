@@ -87,14 +87,14 @@ public:
     SCHEMA_FIELD(CTransform, m_xParentedRagdollRootInEntitySpace);
 
 public:
-    static CBaseAnimGraph* New(const char* className)
+    static CBaseAnimGraph* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseAnimGraph>(className);
+        return CBaseEntity::New<CBaseAnimGraph>(pszClassName);
     }
 
-    static CBaseAnimGraph* FromIndex(int iIndex)
+    static CBaseAnimGraph* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseAnimGraph>(iIndex);
+        return CBaseEntity::FromIndex<CBaseAnimGraph>(nIndex);
     }
 
     static CBaseAnimGraph* FromIndex(CEntityIndex index)

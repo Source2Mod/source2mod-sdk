@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CBaseEntity>>, m_ProceduralRelaySources);
 
 public:
-    static CPointPrefab* New(const char* className)
+    static CPointPrefab* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointPrefab>(className);
+        return CBaseEntity::New<CPointPrefab>(pszClassName);
     }
 
-    static CPointPrefab* FromIndex(int iIndex)
+    static CPointPrefab* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointPrefab>(iIndex);
+        return CBaseEntity::FromIndex<CPointPrefab>(nIndex);
     }
 
     static CPointPrefab* FromIndex(CEntityIndex index)

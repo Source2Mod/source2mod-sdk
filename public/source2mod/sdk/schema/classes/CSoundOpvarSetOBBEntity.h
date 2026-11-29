@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSoundOpvarSetOBBEntity* New(const char* className)
+    static CSoundOpvarSetOBBEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetOBBEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetOBBEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetOBBEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetOBBEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetOBBEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetOBBEntity>(nIndex);
     }
 
     static CSoundOpvarSetOBBEntity* FromIndex(CEntityIndex index)

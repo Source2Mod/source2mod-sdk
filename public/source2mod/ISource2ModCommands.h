@@ -95,8 +95,8 @@ enum class Source2ModCommandSource : uint8_t
 class Source2ModCommandContext
 {
 public:
-    Source2ModCommandContext(CPlayerSlot slot, int target, Source2ModCommandSource source = Source2ModCommandSource::Console)
-        : m_slot(slot), m_target(target), m_source(source) {}
+    Source2ModCommandContext(CPlayerSlot slot, int nTarget, Source2ModCommandSource eSource = Source2ModCommandSource::Console)
+        : m_slot(slot), m_target(nTarget), m_source(eSource) {}
 
     /// The player who issued the command; invalid for the server console.
     CPlayerSlot GetPlayerSlot() const { return m_slot; }
@@ -128,11 +128,11 @@ public:
 
     Source2ModCommandArgs() = default;
 
-    Source2ModCommandArgs(int argc, const char* const* argv, const char* argS, const char* command)
-        : m_argc(argc < kMaxArgs ? argc : kMaxArgs), m_argS(argS ? argS : ""), m_command(command ? command : "")
+    Source2ModCommandArgs(int nArgc, const char* const* ppszArgv, const char* pszArgS, const char* pszCommand)
+        : m_argc(nArgc < kMaxArgs ? nArgc : kMaxArgs), m_argS(pszArgS ? pszArgS : ""), m_command(pszCommand ? pszCommand : "")
     {
         for (int i = 0; i < m_argc; i++)
-            m_argv[i] = argv[i] ? argv[i] : "";
+            m_argv[i] = ppszArgv[i] ? ppszArgv[i] : "";
     }
 
     /// Number of arguments, the command name included.
@@ -205,14 +205,14 @@ public:
      * Whose it is, the core reads off the handler (see Source2ModCallback); what
      * a plugin still holds at unload the core drops for it.
      *
-     * @param pchName Command name without a trigger (e.g. "kick")
+     * @param pszName Command name without a trigger (e.g. "kick")
      * @param handler A function, an object and a method, or a lambda
-     * @param pchPermission What a player needs to run it (see
+     * @param pszPermission What a player needs to run it (see
      *        ISource2ModPermissions); nullptr or "" for everybody. A player
      *        without it gets the access-denied answer instead.
      * @return The id UnregisterChatListener(id) takes
      */
-    virtual Source2ModChatListenerId RegisterChatListener(const char* pchName, ChatHandler handler, const char* pchPermission = nullptr) = 0;
+    virtual Source2ModChatListenerId RegisterChatListener(const char* pszName, ChatHandler handler, const char* pszPermission = nullptr) = 0;
 
     /**
      * @brief Drops the chat command with this handler -- a function or an
@@ -220,14 +220,14 @@ public:
      *
      * @return true when one was found
      */
-    virtual bool UnregisterChatListener(const char* pchName, const ChatHandler& handler) = 0;
+    virtual bool UnregisterChatListener(const char* pszName, const ChatHandler& handler) = 0;
 
     /**
      * @brief Drops the chat command RegisterChatListener() returned the id for.
      *
      * @return true when it was still there
      */
-    virtual bool UnregisterChatListener(Source2ModChatListenerId id) = 0;
+    virtual bool UnregisterChatListener(Source2ModChatListenerId nId) = 0;
 
     /**
      * @brief Registers a console command, reachable from chat as "!name" and
@@ -244,15 +244,15 @@ public:
      * Whose it is, the core reads off the handler (see Source2ModCallback); what
      * a plugin still holds at unload the core drops for it.
      *
-     * @param pchName Command name (e.g. "sv_test")
+     * @param pszName Command name (e.g. "sv_test")
      * @param handler A function, an object and a method, or a lambda
-     * @param pchPermission What a player needs to run it (see
+     * @param pszPermission What a player needs to run it (see
      *        ISource2ModPermissions); nullptr or "" for everybody. The server
      *        console always may. The owner can re-assign it under
      *        "Overrides" in permissions.json.
      * @return The id UnregisterConCommand(id) takes
      */
-    virtual Source2ModCommandId RegisterConCommand(const char* pchName, ChatHandler handler, const char* pchPermission = nullptr) = 0;
+    virtual Source2ModCommandId RegisterConCommand(const char* pszName, ChatHandler handler, const char* pszPermission = nullptr) = 0;
 
     /**
      * @brief Drops the console command handler -- a function or an object and
@@ -261,14 +261,14 @@ public:
      *
      * @return true when one was found
      */
-    virtual bool UnregisterConCommand(const char* pchName, const ChatHandler& handler) = 0;
+    virtual bool UnregisterConCommand(const char* pszName, const ChatHandler& handler) = 0;
 
     /**
      * @brief Drops the console command handler RegisterConCommand() returned the id for.
      *
      * @return true when it was still there
      */
-    virtual bool UnregisterConCommand(Source2ModCommandId id) = 0;
+    virtual bool UnregisterConCommand(Source2ModCommandId nId) = 0;
 
     /**
      * @brief Registers a listener on an existing console command.
@@ -284,12 +284,12 @@ public:
      * Whose it is, the core reads off the handler (see Source2ModCallback); what
      * a plugin still holds at unload the core drops for it.
      *
-     * @param pchName Existing command name to listen for
+     * @param pszName Existing command name to listen for
      * @param handler A function, an object and a method, or a lambda
-     * @param post false to run before the original, true to run after
+     * @param bPost false to run before the original, true to run after
      * @return The id UnhookConCommand(id) takes
      */
-    virtual Source2ModCommandHookId HookConCommand(const char* pchName, CommandHandler handler, bool post) = 0;
+    virtual Source2ModCommandHookId HookConCommand(const char* pszName, CommandHandler handler, bool bPost) = 0;
 
     /**
      * @brief Drops the console listener with this handler -- a function or an
@@ -297,14 +297,14 @@ public:
      *
      * @return true when one was found
      */
-    virtual bool UnhookConCommand(const char* pchName, const CommandHandler& handler, bool post) = 0;
+    virtual bool UnhookConCommand(const char* pszName, const CommandHandler& handler, bool bPost) = 0;
 
     /**
      * @brief Drops the console listener HookConCommand() returned the id for.
      *
      * @return true when it was still there
      */
-    virtual bool UnhookConCommand(Source2ModCommandHookId id) = 0;
+    virtual bool UnhookConCommand(Source2ModCommandHookId nId) = 0;
 
     /**
      * @brief Answers a command where it was typed: to the player's chat when
@@ -316,11 +316,11 @@ public:
 
     /// ISource2ModClients::ExecuteClientCommand: runs a command on the
     /// client's own console, as if typed there.
-    virtual void ExecuteClientCommand(CPlayerSlot slot, const char* command) = 0;
+    virtual void ExecuteClientCommand(CPlayerSlot slot, const char* pszCommand) = 0;
     /// ISource2ModClients::ExecuteClientCommandFromServer: runs a server
     /// ConCommand on the client's behalf (its slot as the command context);
     /// nothing goes over the wire.
-    virtual void ExecuteClientCommandFromServer(CPlayerSlot slot, const char* command) = 0;
+    virtual void ExecuteClientCommandFromServer(CPlayerSlot slot, const char* pszCommand) = 0;
 };
 
 /// RegisterConCommand(name, handler) or RegisterConCommand(name, handler, permission).

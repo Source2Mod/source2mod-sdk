@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLightDirectionalEntity* New(const char* className)
+    static CLightDirectionalEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLightDirectionalEntity>(className);
+        return CBaseEntity::New<CLightDirectionalEntity>(pszClassName);
     }
 
-    static CLightDirectionalEntity* FromIndex(int iIndex)
+    static CLightDirectionalEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLightDirectionalEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLightDirectionalEntity>(nIndex);
     }
 
     static CLightDirectionalEntity* FromIndex(CEntityIndex index)

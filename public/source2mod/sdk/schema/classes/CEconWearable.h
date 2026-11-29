@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(bool, m_bAlwaysAllow);
 
 public:
-    static CEconWearable* New(const char* className)
+    static CEconWearable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEconWearable>(className);
+        return CBaseEntity::New<CEconWearable>(pszClassName);
     }
 
-    static CEconWearable* FromIndex(int iIndex)
+    static CEconWearable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEconWearable>(iIndex);
+        return CBaseEntity::FromIndex<CEconWearable>(nIndex);
     }
 
     static CEconWearable* FromIndex(CEntityIndex index)

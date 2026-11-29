@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPointBroadcastClientCommand* New(const char* className)
+    static CPointBroadcastClientCommand* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointBroadcastClientCommand>(className);
+        return CBaseEntity::New<CPointBroadcastClientCommand>(pszClassName);
     }
 
-    static CPointBroadcastClientCommand* FromIndex(int iIndex)
+    static CPointBroadcastClientCommand* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointBroadcastClientCommand>(iIndex);
+        return CBaseEntity::FromIndex<CPointBroadcastClientCommand>(nIndex);
     }
 
     static CPointBroadcastClientCommand* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iDamageType);
 
 public:
-    static FilterDamageType* New(const char* className)
+    static FilterDamageType* New(const char* pszClassName)
     {
-        return CBaseEntity::New<FilterDamageType>(className);
+        return CBaseEntity::New<FilterDamageType>(pszClassName);
     }
 
-    static FilterDamageType* FromIndex(int iIndex)
+    static FilterDamageType* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<FilterDamageType>(iIndex);
+        return CBaseEntity::FromIndex<FilterDamageType>(nIndex);
     }
 
     static FilterDamageType* FromIndex(CEntityIndex index)

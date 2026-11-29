@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(Vector, m_vSpotlightOrg);
 
 public:
-    static CSpotlightEnd* New(const char* className)
+    static CSpotlightEnd* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSpotlightEnd>(className);
+        return CBaseEntity::New<CSpotlightEnd>(pszClassName);
     }
 
-    static CSpotlightEnd* FromIndex(int iIndex)
+    static CSpotlightEnd* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSpotlightEnd>(iIndex);
+        return CBaseEntity::FromIndex<CSpotlightEnd>(nIndex);
     }
 
     static CSpotlightEnd* FromIndex(CEntityIndex index)

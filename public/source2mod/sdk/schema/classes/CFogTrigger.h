@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(fogparams_t, m_fog);
 
 public:
-    static CFogTrigger* New(const char* className)
+    static CFogTrigger* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFogTrigger>(className);
+        return CBaseEntity::New<CFogTrigger>(pszClassName);
     }
 
-    static CFogTrigger* FromIndex(int iIndex)
+    static CFogTrigger* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFogTrigger>(iIndex);
+        return CBaseEntity::FromIndex<CFogTrigger>(nIndex);
     }
 
     static CFogTrigger* FromIndex(CEntityIndex index)

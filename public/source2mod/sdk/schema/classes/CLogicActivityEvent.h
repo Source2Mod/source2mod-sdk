@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CEntityHandle, m_hSource);
 
 public:
-    static CLogicActivityEvent* New(const char* className)
+    static CLogicActivityEvent* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicActivityEvent>(className);
+        return CBaseEntity::New<CLogicActivityEvent>(pszClassName);
     }
 
-    static CLogicActivityEvent* FromIndex(int iIndex)
+    static CLogicActivityEvent* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicActivityEvent>(iIndex);
+        return CBaseEntity::FromIndex<CLogicActivityEvent>(nIndex);
     }
 
     static CLogicActivityEvent* FromIndex(CEntityIndex index)

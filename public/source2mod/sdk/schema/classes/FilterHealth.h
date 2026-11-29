@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iHealthMax);
 
 public:
-    static FilterHealth* New(const char* className)
+    static FilterHealth* New(const char* pszClassName)
     {
-        return CBaseEntity::New<FilterHealth>(className);
+        return CBaseEntity::New<FilterHealth>(pszClassName);
     }
 
-    static FilterHealth* FromIndex(int iIndex)
+    static FilterHealth* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<FilterHealth>(iIndex);
+        return CBaseEntity::FromIndex<FilterHealth>(nIndex);
     }
 
     static FilterHealth* FromIndex(CEntityIndex index)

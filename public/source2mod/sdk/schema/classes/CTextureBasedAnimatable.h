@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(float, m_flStartFrame);
 
 public:
-    static CTextureBasedAnimatable* New(const char* className)
+    static CTextureBasedAnimatable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTextureBasedAnimatable>(className);
+        return CBaseEntity::New<CTextureBasedAnimatable>(pszClassName);
     }
 
-    static CTextureBasedAnimatable* FromIndex(int iIndex)
+    static CTextureBasedAnimatable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTextureBasedAnimatable>(iIndex);
+        return CBaseEntity::FromIndex<CTextureBasedAnimatable>(nIndex);
     }
 
     static CTextureBasedAnimatable* FromIndex(CEntityIndex index)

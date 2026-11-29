@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(Vector, m_vOuterMaxs);
 
 public:
-    static CLogicNPCCounterAABB* New(const char* className)
+    static CLogicNPCCounterAABB* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicNPCCounterAABB>(className);
+        return CBaseEntity::New<CLogicNPCCounterAABB>(pszClassName);
     }
 
-    static CLogicNPCCounterAABB* FromIndex(int iIndex)
+    static CLogicNPCCounterAABB* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNPCCounterAABB>(iIndex);
+        return CBaseEntity::FromIndex<CLogicNPCCounterAABB>(nIndex);
     }
 
     static CLogicNPCCounterAABB* FromIndex(CEntityIndex index)

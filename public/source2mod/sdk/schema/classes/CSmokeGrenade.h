@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSmokeGrenade* New(const char* className)
+    static CSmokeGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSmokeGrenade>(className);
+        return CBaseEntity::New<CSmokeGrenade>(pszClassName);
     }
 
-    static CSmokeGrenade* FromIndex(int iIndex)
+    static CSmokeGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSmokeGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CSmokeGrenade>(nIndex);
     }
 
     static CSmokeGrenade* FromIndex(CEntityIndex index)

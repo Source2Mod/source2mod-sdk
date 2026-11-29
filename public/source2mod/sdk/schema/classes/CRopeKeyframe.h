@@ -87,14 +87,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hEndPoint);
 
 public:
-    static CRopeKeyframe* New(const char* className)
+    static CRopeKeyframe* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRopeKeyframe>(className);
+        return CBaseEntity::New<CRopeKeyframe>(pszClassName);
     }
 
-    static CRopeKeyframe* FromIndex(int iIndex)
+    static CRopeKeyframe* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRopeKeyframe>(iIndex);
+        return CBaseEntity::FromIndex<CRopeKeyframe>(nIndex);
     }
 
     static CRopeKeyframe* FromIndex(CEntityIndex index)

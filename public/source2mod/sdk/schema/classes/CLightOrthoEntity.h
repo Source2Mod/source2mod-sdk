@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLightOrthoEntity* New(const char* className)
+    static CLightOrthoEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLightOrthoEntity>(className);
+        return CBaseEntity::New<CLightOrthoEntity>(pszClassName);
     }
 
-    static CLightOrthoEntity* FromIndex(int iIndex)
+    static CLightOrthoEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLightOrthoEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLightOrthoEntity>(nIndex);
     }
 
     static CLightOrthoEntity* FromIndex(CEntityIndex index)

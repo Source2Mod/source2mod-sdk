@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_directionEntityName);
 
 public:
-    static CPhysImpact* New(const char* className)
+    static CPhysImpact* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysImpact>(className);
+        return CBaseEntity::New<CPhysImpact>(pszClassName);
     }
 
-    static CPhysImpact* FromIndex(int iIndex)
+    static CPhysImpact* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysImpact>(iIndex);
+        return CBaseEntity::FromIndex<CPhysImpact>(nIndex);
     }
 
     static CPhysImpact* FromIndex(CEntityIndex index)

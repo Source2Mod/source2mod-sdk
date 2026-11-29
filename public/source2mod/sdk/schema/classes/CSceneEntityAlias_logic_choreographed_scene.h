@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSceneEntityAlias_logic_choreographed_scene* New(const char* className)
+    static CSceneEntityAlias_logic_choreographed_scene* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSceneEntityAlias_logic_choreographed_scene>(className);
+        return CBaseEntity::New<CSceneEntityAlias_logic_choreographed_scene>(pszClassName);
     }
 
-    static CSceneEntityAlias_logic_choreographed_scene* FromIndex(int iIndex)
+    static CSceneEntityAlias_logic_choreographed_scene* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSceneEntityAlias_logic_choreographed_scene>(iIndex);
+        return CBaseEntity::FromIndex<CSceneEntityAlias_logic_choreographed_scene>(nIndex);
     }
 
     static CSceneEntityAlias_logic_choreographed_scene* FromIndex(CEntityIndex index)

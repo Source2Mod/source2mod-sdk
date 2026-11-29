@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeIMaterial2>, m_hSkyMaterial);
 
 public:
-    static CSkyCameraVolumeTarget* New(const char* className)
+    static CSkyCameraVolumeTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSkyCameraVolumeTarget>(className);
+        return CBaseEntity::New<CSkyCameraVolumeTarget>(pszClassName);
     }
 
-    static CSkyCameraVolumeTarget* FromIndex(int iIndex)
+    static CSkyCameraVolumeTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSkyCameraVolumeTarget>(iIndex);
+        return CBaseEntity::FromIndex<CSkyCameraVolumeTarget>(nIndex);
     }
 
     static CSkyCameraVolumeTarget* FromIndex(CEntityIndex index)

@@ -76,17 +76,17 @@ public:
 
     /// The core's thunk for a function by its signature key; null when this
     /// core does not have it.
-    virtual void* Find(const char* key) = 0;
+    virtual void* Find(const char* pszKey) = 0;
 
     virtual int GetCount() = 0;
-    virtual const char* GetKey(int index) = 0;
+    virtual const char* GetKey(int nIndex) = 0;
 };
 
 /// Plugin side: Find() through g_pSource2ModSchemaMethods (src/forward).
 /// @p resolved becomes true once the answer is final -- the interface is
 /// there, whether or not it has the key (a missing one is warned about then);
 /// before SOURCE2MOD_SAVEVARS() it stays false and the caller asks again.
-void* Source2ModSchemaMethod(const char* key, bool& resolved);
+void* Source2ModSchemaMethod(const char* pszKey, bool& bResolved);
 
 /// What a forwarder returns when the core does not have the function.
 template <typename R>

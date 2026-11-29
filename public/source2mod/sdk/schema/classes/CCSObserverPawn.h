@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSObserverPawn* New(const char* className)
+    static CCSObserverPawn* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSObserverPawn>(className);
+        return CBaseEntity::New<CCSObserverPawn>(pszClassName);
     }
 
-    static CCSObserverPawn* FromIndex(int iIndex)
+    static CCSObserverPawn* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSObserverPawn>(iIndex);
+        return CBaseEntity::FromIndex<CCSObserverPawn>(nIndex);
     }
 
     static CCSObserverPawn* FromIndex(CEntityIndex index)

@@ -81,14 +81,14 @@ public:
     SCHEMA_FIELD(CUtlVector<char*>, m_VoteOptions);
 
 public:
-    static CVoteController* New(const char* className)
+    static CVoteController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CVoteController>(className);
+        return CBaseEntity::New<CVoteController>(pszClassName);
     }
 
-    static CVoteController* FromIndex(int iIndex)
+    static CVoteController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CVoteController>(iIndex);
+        return CBaseEntity::FromIndex<CVoteController>(nIndex);
     }
 
     static CVoteController* FromIndex(CEntityIndex index)

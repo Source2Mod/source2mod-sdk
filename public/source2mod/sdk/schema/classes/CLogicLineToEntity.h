@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_EndEntity);
 
 public:
-    static CLogicLineToEntity* New(const char* className)
+    static CLogicLineToEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicLineToEntity>(className);
+        return CBaseEntity::New<CLogicLineToEntity>(pszClassName);
     }
 
-    static CLogicLineToEntity* FromIndex(int iIndex)
+    static CLogicLineToEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicLineToEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLogicLineToEntity>(nIndex);
     }
 
     static CLogicLineToEntity* FromIndex(CEntityIndex index)

@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CFuncPropRespawnZone* New(const char* className)
+    static CFuncPropRespawnZone* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncPropRespawnZone>(className);
+        return CBaseEntity::New<CFuncPropRespawnZone>(pszClassName);
     }
 
-    static CFuncPropRespawnZone* FromIndex(int iIndex)
+    static CFuncPropRespawnZone* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncPropRespawnZone>(iIndex);
+        return CBaseEntity::FromIndex<CFuncPropRespawnZone>(nIndex);
     }
 
     static CFuncPropRespawnZone* FromIndex(CEntityIndex index)

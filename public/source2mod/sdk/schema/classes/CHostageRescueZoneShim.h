@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CHostageRescueZoneShim* New(const char* className)
+    static CHostageRescueZoneShim* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostageRescueZoneShim>(className);
+        return CBaseEntity::New<CHostageRescueZoneShim>(pszClassName);
     }
 
-    static CHostageRescueZoneShim* FromIndex(int iIndex)
+    static CHostageRescueZoneShim* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostageRescueZoneShim>(iIndex);
+        return CBaseEntity::FromIndex<CHostageRescueZoneShim>(nIndex);
     }
 
     static CHostageRescueZoneShim* FromIndex(CEntityIndex index)

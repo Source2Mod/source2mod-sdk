@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSGO_RushIntroCounterTerroristPosition* New(const char* className)
+    static CCSGO_RushIntroCounterTerroristPosition* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGO_RushIntroCounterTerroristPosition>(className);
+        return CBaseEntity::New<CCSGO_RushIntroCounterTerroristPosition>(pszClassName);
     }
 
-    static CCSGO_RushIntroCounterTerroristPosition* FromIndex(int iIndex)
+    static CCSGO_RushIntroCounterTerroristPosition* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_RushIntroCounterTerroristPosition>(iIndex);
+        return CBaseEntity::FromIndex<CCSGO_RushIntroCounterTerroristPosition>(nIndex);
     }
 
     static CCSGO_RushIntroCounterTerroristPosition* FromIndex(CEntityIndex index)

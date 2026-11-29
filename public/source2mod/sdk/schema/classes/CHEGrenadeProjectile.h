@@ -72,14 +72,14 @@ public:
     static CHEGrenadeProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain = HookChain::Run);
 
 public:
-    static CHEGrenadeProjectile* New(const char* className)
+    static CHEGrenadeProjectile* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHEGrenadeProjectile>(className);
+        return CBaseEntity::New<CHEGrenadeProjectile>(pszClassName);
     }
 
-    static CHEGrenadeProjectile* FromIndex(int iIndex)
+    static CHEGrenadeProjectile* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHEGrenadeProjectile>(iIndex);
+        return CBaseEntity::FromIndex<CHEGrenadeProjectile>(nIndex);
     }
 
     static CHEGrenadeProjectile* FromIndex(CEntityIndex index)

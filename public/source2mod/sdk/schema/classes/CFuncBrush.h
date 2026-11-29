@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(bool, m_bScriptedMovement);
 
 public:
-    static CFuncBrush* New(const char* className)
+    static CFuncBrush* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncBrush>(className);
+        return CBaseEntity::New<CFuncBrush>(pszClassName);
     }
 
-    static CFuncBrush* FromIndex(int iIndex)
+    static CFuncBrush* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncBrush>(iIndex);
+        return CBaseEntity::FromIndex<CFuncBrush>(nIndex);
     }
 
     static CFuncBrush* FromIndex(CEntityIndex index)

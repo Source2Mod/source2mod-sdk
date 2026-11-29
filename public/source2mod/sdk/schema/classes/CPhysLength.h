@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(float, m_totalLength);
 
 public:
-    static CPhysLength* New(const char* className)
+    static CPhysLength* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysLength>(className);
+        return CBaseEntity::New<CPhysLength>(pszClassName);
     }
 
-    static CPhysLength* FromIndex(int iIndex)
+    static CPhysLength* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysLength>(iIndex);
+        return CBaseEntity::FromIndex<CPhysLength>(nIndex);
     }
 
     static CPhysLength* FromIndex(CEntityIndex index)

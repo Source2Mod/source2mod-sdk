@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CBasePlayerPawn>>, m_spectators);
 
 public:
-    static CTriggerSoundscape* New(const char* className)
+    static CTriggerSoundscape* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerSoundscape>(className);
+        return CBaseEntity::New<CTriggerSoundscape>(pszClassName);
     }
 
-    static CTriggerSoundscape* FromIndex(int iIndex)
+    static CTriggerSoundscape* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSoundscape>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerSoundscape>(nIndex);
     }
 
     static CTriggerSoundscape* FromIndex(CEntityIndex index)

@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_flLogoLength);
 
 public:
-    static CCredits* New(const char* className)
+    static CCredits* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCredits>(className);
+        return CBaseEntity::New<CCredits>(pszClassName);
     }
 
-    static CCredits* FromIndex(int iIndex)
+    static CCredits* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCredits>(iIndex);
+        return CBaseEntity::FromIndex<CCredits>(nIndex);
     }
 
     static CCredits* FromIndex(CEntityIndex index)

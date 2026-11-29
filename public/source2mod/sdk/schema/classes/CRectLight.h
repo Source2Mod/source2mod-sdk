@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bShowLight);
 
 public:
-    static CRectLight* New(const char* className)
+    static CRectLight* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRectLight>(className);
+        return CBaseEntity::New<CRectLight>(pszClassName);
     }
 
-    static CRectLight* FromIndex(int iIndex)
+    static CRectLight* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRectLight>(iIndex);
+        return CBaseEntity::FromIndex<CRectLight>(nIndex);
     }
 
     static CRectLight* FromIndex(CEntityIndex index)

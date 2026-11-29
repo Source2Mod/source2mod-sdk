@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(float, m_flCameraOffsetReturnStrength);
 
 public:
-    static CCSCustomPlayerCamera* New(const char* className)
+    static CCSCustomPlayerCamera* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSCustomPlayerCamera>(className);
+        return CBaseEntity::New<CCSCustomPlayerCamera>(pszClassName);
     }
 
-    static CCSCustomPlayerCamera* FromIndex(int iIndex)
+    static CCSCustomPlayerCamera* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSCustomPlayerCamera>(iIndex);
+        return CBaseEntity::FromIndex<CCSCustomPlayerCamera>(nIndex);
     }
 
     static CCSCustomPlayerCamera* FromIndex(CEntityIndex index)

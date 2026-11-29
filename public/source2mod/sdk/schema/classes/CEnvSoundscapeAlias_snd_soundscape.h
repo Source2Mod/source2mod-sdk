@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CEnvSoundscapeAlias_snd_soundscape* New(const char* className)
+    static CEnvSoundscapeAlias_snd_soundscape* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSoundscapeAlias_snd_soundscape>(className);
+        return CBaseEntity::New<CEnvSoundscapeAlias_snd_soundscape>(pszClassName);
     }
 
-    static CEnvSoundscapeAlias_snd_soundscape* FromIndex(int iIndex)
+    static CEnvSoundscapeAlias_snd_soundscape* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscapeAlias_snd_soundscape>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscapeAlias_snd_soundscape>(nIndex);
     }
 
     static CEnvSoundscapeAlias_snd_soundscape* FromIndex(CEntityIndex index)

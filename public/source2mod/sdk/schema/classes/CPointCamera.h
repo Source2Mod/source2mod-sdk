@@ -90,14 +90,14 @@ public:
     SCHEMA_FIELD(CPointCamera*, m_pNext);
 
 public:
-    static CPointCamera* New(const char* className)
+    static CPointCamera* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointCamera>(className);
+        return CBaseEntity::New<CPointCamera>(pszClassName);
     }
 
-    static CPointCamera* FromIndex(int iIndex)
+    static CPointCamera* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointCamera>(iIndex);
+        return CBaseEntity::FromIndex<CPointCamera>(nIndex);
     }
 
     static CPointCamera* FromIndex(CEntityIndex index)

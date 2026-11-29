@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(bool, m_bCheckDestIfClearForPlayer);
 
 public:
-    static CTriggerTeleport* New(const char* className)
+    static CTriggerTeleport* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerTeleport>(className);
+        return CBaseEntity::New<CTriggerTeleport>(pszClassName);
     }
 
-    static CTriggerTeleport* FromIndex(int iIndex)
+    static CTriggerTeleport* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerTeleport>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerTeleport>(nIndex);
     }
 
     static CTriggerTeleport* FromIndex(CEntityIndex index)

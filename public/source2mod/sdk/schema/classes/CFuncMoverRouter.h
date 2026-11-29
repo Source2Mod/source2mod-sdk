@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszPathMoverName);
 
 public:
-    static CFuncMoverRouter* New(const char* className)
+    static CFuncMoverRouter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncMoverRouter>(className);
+        return CBaseEntity::New<CFuncMoverRouter>(pszClassName);
     }
 
-    static CFuncMoverRouter* FromIndex(int iIndex)
+    static CFuncMoverRouter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoverRouter>(iIndex);
+        return CBaseEntity::FromIndex<CFuncMoverRouter>(nIndex);
     }
 
     static CFuncMoverRouter* FromIndex(CEntityIndex index)

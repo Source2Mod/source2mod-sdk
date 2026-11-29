@@ -90,14 +90,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nPathingSourceIndex);
 
 public:
-    static CSoundOpvarSetPointEntity* New(const char* className)
+    static CSoundOpvarSetPointEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetPointEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetPointEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetPointEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetPointEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetPointEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetPointEntity>(nIndex);
     }
 
     static CSoundOpvarSetPointEntity* FromIndex(CEntityIndex index)

@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(float, m_flStartFrame);
 
 public:
-    static CEnvLaser* New(const char* className)
+    static CEnvLaser* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvLaser>(className);
+        return CBaseEntity::New<CEnvLaser>(pszClassName);
     }
 
-    static CEnvLaser* FromIndex(int iIndex)
+    static CEnvLaser* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvLaser>(iIndex);
+        return CBaseEntity::FromIndex<CEnvLaser>(nIndex);
     }
 
     static CEnvLaser* FromIndex(CEntityIndex index)

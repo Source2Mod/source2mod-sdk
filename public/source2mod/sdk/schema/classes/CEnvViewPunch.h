@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(QAngle, m_angViewPunch);
 
 public:
-    static CEnvViewPunch* New(const char* className)
+    static CEnvViewPunch* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvViewPunch>(className);
+        return CBaseEntity::New<CEnvViewPunch>(pszClassName);
     }
 
-    static CEnvViewPunch* FromIndex(int iIndex)
+    static CEnvViewPunch* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvViewPunch>(iIndex);
+        return CBaseEntity::FromIndex<CEnvViewPunch>(nIndex);
     }
 
     static CEnvViewPunch* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CMolotovGrenade* New(const char* className)
+    static CMolotovGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMolotovGrenade>(className);
+        return CBaseEntity::New<CMolotovGrenade>(pszClassName);
     }
 
-    static CMolotovGrenade* FromIndex(int iIndex)
+    static CMolotovGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMolotovGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CMolotovGrenade>(nIndex);
     }
 
     static CMolotovGrenade* FromIndex(CEntityIndex index)

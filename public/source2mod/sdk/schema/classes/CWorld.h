@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWorld* New(const char* className)
+    static CWorld* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWorld>(className);
+        return CBaseEntity::New<CWorld>(pszClassName);
     }
 
-    static CWorld* FromIndex(int iIndex)
+    static CWorld* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWorld>(iIndex);
+        return CBaseEntity::FromIndex<CWorld>(nIndex);
     }
 
     static CWorld* FromIndex(CEntityIndex index)

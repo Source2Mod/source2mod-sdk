@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(float, m_flFluidDensity);
 
 public:
-    static CTriggerBuoyancy* New(const char* className)
+    static CTriggerBuoyancy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerBuoyancy>(className);
+        return CBaseEntity::New<CTriggerBuoyancy>(pszClassName);
     }
 
-    static CTriggerBuoyancy* FromIndex(int iIndex)
+    static CTriggerBuoyancy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBuoyancy>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerBuoyancy>(nIndex);
     }
 
     static CTriggerBuoyancy* FromIndex(CEntityIndex index)

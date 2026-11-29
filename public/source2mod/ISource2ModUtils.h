@@ -72,17 +72,17 @@ public:
      * @brief Finds the first match at or after @p offset.
      * @return Substrings of the match (the whole match + its captures); 0 for no match.
      */
-    virtual int Match(const char* text, size_t offset = 0) = 0;
+    virtual int Match(const char* pszText, size_t nOffset = 0) = 0;
     /// Finds every match. @return How many.
-    virtual int MatchAll(const char* text) = 0;
+    virtual int MatchAll(const char* pszText) = 0;
     /// Matches found by the last Match / MatchAll.
     virtual int MatchCount() = 0;
     /// Substrings of a match (the whole match + its captures).
-    virtual int CaptureCount(int match = 0) = 0;
+    virtual int CaptureCount(int nMatch = 0) = 0;
     /// Substring @p index of a match (0 = the whole match); nullptr when out of range.
-    virtual const char* GetSubString(int index, int match = 0) = 0;
+    virtual const char* GetSubString(int nIndex, int nMatch = 0) = 0;
     /// Where a match ends in the text.
-    virtual size_t MatchEnd(int match = 0) = 0;
+    virtual size_t MatchEnd(int nMatch = 0) = 0;
     virtual void Release() = 0;
 
 protected:
@@ -103,31 +103,31 @@ public:
     /* -------- text -------- */
 
     /// Splits on @p separator (not on an empty one); @p maxParts > 0 caps the parts, the last keeps the rest.
-    virtual std::vector<std::string> Explode(const char* text, const char* separator, int maxParts = 0) = 0;
-    virtual std::string Implode(const std::vector<std::string>& parts, const char* separator) = 0;
+    virtual std::vector<std::string> Explode(const char* pszText, const char* pszSeparator, int nMaxParts = 0) = 0;
+    virtual std::string Implode(const std::vector<std::string>& parts, const char* pszSeparator) = 0;
     /// Replaces every @p search. @return How many.
-    virtual int Replace(std::string& text, const char* search, const char* replace, bool caseSensitive = true) = 0;
+    virtual int Replace(std::string& strText, const char* pszSearch, const char* pszReplace, bool bCaseSensitive = true) = 0;
     /// Without the whitespace at both ends.
-    virtual std::string Trim(const char* text) = 0;
+    virtual std::string Trim(const char* pszText) = 0;
     /// Where @p search starts in @p text; -1 when it is not there.
-    virtual int Find(const char* text, const char* search, bool caseSensitive = true) = 0;
-    virtual bool StrEqual(const char* a, const char* b, bool caseSensitive = true) = 0;
+    virtual int Find(const char* pszText, const char* pszSearch, bool bCaseSensitive = true) = 0;
+    virtual bool StrEqual(const char* a, const char* b, bool bCaseSensitive = true) = 0;
 
     /* -------- time -------- */
 
     /// Seconds since 1970.
     virtual int64_t GetTime() = 0;
     /// strftime in the server's local time; @p stamp -1 is now.
-    virtual std::string FormatTime(const char* format, int64_t stamp = -1) = 0;
+    virtual std::string FormatTime(const char* pszFormat, int64_t nStamp = -1) = 0;
     /// The opposite, as local time. @return -1 when @p text does not fit @p format.
-    virtual int64_t ParseTime(const char* text, const char* format) = 0;
+    virtual int64_t ParseTime(const char* pszText, const char* pszFormat) = 0;
     /// Milliseconds on a steady clock (only differences mean anything).
     virtual int64_t GetTickCount() = 0;
 
     /* -------- regex -------- */
 
     /// nullptr (and why in @p error) for a bad pattern; Release() it.
-    virtual ISource2ModRegex* CompileRegex(const char* pattern, int flags = 0, std::string* error = nullptr) = 0;
+    virtual ISource2ModRegex* CompileRegex(const char* pszPattern, int nFlags = 0, std::string* pError = nullptr) = 0;
 
     /* -------- logging -------- */
 
@@ -136,7 +136,7 @@ public:
      *        (under the game folder unless absolute); 0 for @p owner leaves the
      *        plugin out. Missing folders are made.
      */
-    virtual bool LogToFile(const char* path, const char* message) = 0;
+    virtual bool LogToFile(const char* pszPath, const char* pszMessage) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_UTILS_H

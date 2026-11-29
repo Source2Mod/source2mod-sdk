@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(Vector, m_vMax);
 
 public:
-    static CSoundAreaEntityOrientedBox* New(const char* className)
+    static CSoundAreaEntityOrientedBox* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundAreaEntityOrientedBox>(className);
+        return CBaseEntity::New<CSoundAreaEntityOrientedBox>(pszClassName);
     }
 
-    static CSoundAreaEntityOrientedBox* FromIndex(int iIndex)
+    static CSoundAreaEntityOrientedBox* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundAreaEntityOrientedBox>(iIndex);
+        return CBaseEntity::FromIndex<CSoundAreaEntityOrientedBox>(nIndex);
     }
 
     static CSoundAreaEntityOrientedBox* FromIndex(CEntityIndex index)

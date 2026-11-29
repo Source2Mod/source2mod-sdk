@@ -191,19 +191,19 @@ public:
     /**
      * @brief Converts a field name into a column index.
      *
-     * @param name Field name to search for.
-     * @param columnId Output column index.
+     * @param pszName Field name to search for.
+     * @param pColumnId Output column index.
      * @return True if the field exists, false otherwise.
      */
-    virtual bool FieldNameToNum(const char* name, unsigned int* columnId) = 0;
+    virtual bool FieldNameToNum(const char* pszName, unsigned int* pColumnId) = 0;
 
     /**
      * @brief Returns the field name for a column index.
      *
-     * @param colId Column index.
+     * @param nColId Column index.
      * @return Field name string.
      */
-    virtual const char* FieldNumToName(unsigned int colId) = 0;
+    virtual const char* FieldNumToName(unsigned int nColId) = 0;
 
     /**
      * @brief Checks whether additional rows are available.
@@ -236,59 +236,59 @@ public:
     /**
      * @brief Returns the field type of a column (ESource2ModSQLType numbering).
      *
-     * @param field Column index.
+     * @param nField Column index.
      * @return Field type identifier.
      */
-    virtual int GetFieldType(unsigned int field) = 0;
+    virtual int GetFieldType(unsigned int nField) = 0;
 
     /**
      * @brief Retrieves a string value from a column.
      *
-     * @param columnId Column index.
-     * @param length Optional output string length.
+     * @param nColumnId Column index.
+     * @param pLength Optional output string length.
      * @return Pointer to string data.
      */
-    virtual const char* GetString(unsigned int columnId, size_t* length = nullptr) = 0;
+    virtual const char* GetString(unsigned int nColumnId, size_t* pLength = nullptr) = 0;
 
     /**
      * @brief Returns the raw data size of a column value.
      *
-     * @param columnId Column index.
+     * @param nColumnId Column index.
      * @return Size in bytes.
      */
-    virtual size_t GetDataSize(unsigned int columnId) = 0;
+    virtual size_t GetDataSize(unsigned int nColumnId) = 0;
 
     /**
      * @brief Retrieves a floating-point value from a column.
      *
-     * @param columnId Column index.
+     * @param nColumnId Column index.
      * @return Float value.
      */
-    virtual float GetFloat(unsigned int columnId) = 0;
+    virtual float GetFloat(unsigned int nColumnId) = 0;
 
     /**
      * @brief Retrieves an integer value from a column.
      *
-     * @param columnId Column index.
+     * @param nColumnId Column index.
      * @return Integer value.
      */
-    virtual int GetInt(unsigned int columnId) = 0;
+    virtual int GetInt(unsigned int nColumnId) = 0;
 
     /**
      * @brief Retrieves a 64-bit integer value from a column.
      *
-     * @param columnId Column index.
+     * @param nColumnId Column index.
      * @return 64-bit integer value.
      */
-    virtual int64_t GetInt64(unsigned int columnId) = 0;
+    virtual int64_t GetInt64(unsigned int nColumnId) = 0;
 
     /**
      * @brief Checks whether a column contains a NULL value.
      *
-     * @param columnId Column index.
+     * @param nColumnId Column index.
      * @return True if the value is NULL.
      */
-    virtual bool IsNull(unsigned int columnId) = 0;
+    virtual bool IsNull(unsigned int nColumnId) = 0;
 };
 
 /* =========================
@@ -348,7 +348,7 @@ public:
     /**
      * @brief Executes a raw SQL query.
      *
-     * @param query SQL query string.
+     * @param pszQuery SQL query string.
      * @param callback Callback invoked with query result, on the main thread.
      *
      * @note The callback always runs, once. On success it gets the query,
@@ -358,18 +358,18 @@ public:
      *       reported true yet, or it failed) or the server rejected the
      *       query. The reason is written to the server log.
      */
-    virtual void Query(char* query, Source2ModSQLQueryCallbackFunc callback) = 0;
+    virtual void Query(char* pszQuery, Source2ModSQLQueryCallbackFunc callback) = 0;
 
     /**
      * @brief Executes a formatted SQL query.
      *
-     * @param query SQL format string.
+     * @param pszQuery SQL format string.
      * @param callback Callback invoked with query result, on the main thread.
      *
      * @note Same callback contract as the overload above: nullptr on failure,
      *       otherwise a source2mod-owned query valid only during the callback.
      */
-    virtual void Query(const char* query, Source2ModSQLQueryCallbackFunc callback, ...) = 0;
+    virtual void Query(const char* pszQuery, Source2ModSQLQueryCallbackFunc callback, ...) = 0;
 
     /**
      * @brief Executes multiple queries as a transaction.
@@ -402,18 +402,18 @@ public:
     /**
      * @brief Escapes a mutable string for safe SQL usage.
      *
-     * @param string Input string.
+     * @param pszString Input string.
      * @return Escaped string.
      */
-    virtual std::string Escape(char* string) = 0;
+    virtual std::string Escape(char* pszString) = 0;
 
     /**
      * @brief Escapes a constant string for safe SQL usage.
      *
-     * @param string Input string.
+     * @param pszString Input string.
      * @return Escaped string.
      */
-    virtual std::string Escape(const char* string) = 0;
+    virtual std::string Escape(const char* pszString) = 0;
 };
 
 /* =========================
@@ -489,10 +489,10 @@ public:
     /**
      * @brief Runs one query on a connection of its own.
      *
-     * @param query SQL to run.
+     * @param pszQuery SQL to run.
      * @param callback Callback invoked with the result, on the main thread.
      */
-    virtual void Query(const char* query, Source2ModSQLServerlessCallbackFunc callback) = 0;
+    virtual void Query(const char* pszQuery, Source2ModSQLServerlessCallbackFunc callback) = 0;
 
     /**
      * @brief Runs one parameterised query on a connection of its own.
@@ -503,11 +503,11 @@ public:
      * inside a string literal is left alone, and a placeholder count that does
      * not match @p params fails the query instead of running it.
      *
-     * @param query SQL to run, with `?` / `??` placeholders.
+     * @param pszQuery SQL to run, with `?` / `??` placeholders.
      * @param params Values for the placeholders, in order.
      * @param callback Callback invoked with the result, on the main thread.
      */
-    virtual void Query(const char* query, std::vector<std::string> params,
+    virtual void Query(const char* pszQuery, std::vector<std::string> params,
                        Source2ModSQLServerlessCallbackFunc callback) = 0;
 
     /**
@@ -566,7 +566,7 @@ public:
      *             config is read again (map change).
      * @return false when there is no such entry.
      */
-    virtual bool GetNamedConnection(const char* name, Source2ModSQLConnectionInfo& info) = 0;
+    virtual bool GetNamedConnection(const char* pszName, Source2ModSQLConnectionInfo& info) = 0;
 };
 
 #define SQL_CREATE_CONNECTION(info)    g_pSource2ModSQL->CreateConnection(info)

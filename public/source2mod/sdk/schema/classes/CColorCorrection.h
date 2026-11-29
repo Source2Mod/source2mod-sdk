@@ -81,14 +81,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_lookupFilename);
 
 public:
-    static CColorCorrection* New(const char* className)
+    static CColorCorrection* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CColorCorrection>(className);
+        return CBaseEntity::New<CColorCorrection>(pszClassName);
     }
 
-    static CColorCorrection* FromIndex(int iIndex)
+    static CColorCorrection* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CColorCorrection>(iIndex);
+        return CBaseEntity::FromIndex<CColorCorrection>(nIndex);
     }
 
     static CColorCorrection* FromIndex(CEntityIndex index)

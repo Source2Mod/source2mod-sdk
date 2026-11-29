@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSGO_WingmanIntroCharacterPosition* New(const char* className)
+    static CCSGO_WingmanIntroCharacterPosition* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGO_WingmanIntroCharacterPosition>(className);
+        return CBaseEntity::New<CCSGO_WingmanIntroCharacterPosition>(pszClassName);
     }
 
-    static CCSGO_WingmanIntroCharacterPosition* FromIndex(int iIndex)
+    static CCSGO_WingmanIntroCharacterPosition* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_WingmanIntroCharacterPosition>(iIndex);
+        return CBaseEntity::FromIndex<CCSGO_WingmanIntroCharacterPosition>(nIndex);
     }
 
     static CCSGO_WingmanIntroCharacterPosition* FromIndex(CEntityIndex index)

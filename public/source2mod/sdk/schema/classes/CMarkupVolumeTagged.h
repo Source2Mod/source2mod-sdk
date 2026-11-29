@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(bool, m_bIsInGroup);
 
 public:
-    static CMarkupVolumeTagged* New(const char* className)
+    static CMarkupVolumeTagged* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMarkupVolumeTagged>(className);
+        return CBaseEntity::New<CMarkupVolumeTagged>(pszClassName);
     }
 
-    static CMarkupVolumeTagged* FromIndex(int iIndex)
+    static CMarkupVolumeTagged* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeTagged>(iIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeTagged>(nIndex);
     }
 
     static CMarkupVolumeTagged* FromIndex(CEntityIndex index)

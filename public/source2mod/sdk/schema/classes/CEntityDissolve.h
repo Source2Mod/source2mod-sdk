@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_nMagnitude);
 
 public:
-    static CEntityDissolve* New(const char* className)
+    static CEntityDissolve* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEntityDissolve>(className);
+        return CBaseEntity::New<CEntityDissolve>(pszClassName);
     }
 
-    static CEntityDissolve* FromIndex(int iIndex)
+    static CEntityDissolve* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEntityDissolve>(iIndex);
+        return CBaseEntity::FromIndex<CEntityDissolve>(nIndex);
     }
 
     static CEntityDissolve* FromIndex(CEntityIndex index)

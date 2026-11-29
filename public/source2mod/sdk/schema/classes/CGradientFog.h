@@ -82,14 +82,14 @@ public:
     SCHEMA_FIELD(bool, m_bGradientFogNeedsTextures);
 
 public:
-    static CGradientFog* New(const char* className)
+    static CGradientFog* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGradientFog>(className);
+        return CBaseEntity::New<CGradientFog>(pszClassName);
     }
 
-    static CGradientFog* FromIndex(int iIndex)
+    static CGradientFog* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGradientFog>(iIndex);
+        return CBaseEntity::FromIndex<CGradientFog>(nIndex);
     }
 
     static CGradientFog* FromIndex(CEntityIndex index)

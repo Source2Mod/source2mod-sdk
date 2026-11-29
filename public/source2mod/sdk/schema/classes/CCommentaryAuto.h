@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnCommentaryMultiplayerSpawn);
 
 public:
-    static CCommentaryAuto* New(const char* className)
+    static CCommentaryAuto* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCommentaryAuto>(className);
+        return CBaseEntity::New<CCommentaryAuto>(pszClassName);
     }
 
-    static CCommentaryAuto* FromIndex(int iIndex)
+    static CCommentaryAuto* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCommentaryAuto>(iIndex);
+        return CBaseEntity::FromIndex<CCommentaryAuto>(nIndex);
     }
 
     static CCommentaryAuto* FromIndex(CEntityIndex index)

@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CBaseModelEntity>>, m_AdditionalTargetEntities);
 
 public:
-    static CInfoOffscreenPanoramaTexture* New(const char* className)
+    static CInfoOffscreenPanoramaTexture* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoOffscreenPanoramaTexture>(className);
+        return CBaseEntity::New<CInfoOffscreenPanoramaTexture>(pszClassName);
     }
 
-    static CInfoOffscreenPanoramaTexture* FromIndex(int iIndex)
+    static CInfoOffscreenPanoramaTexture* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoOffscreenPanoramaTexture>(iIndex);
+        return CBaseEntity::FromIndex<CInfoOffscreenPanoramaTexture>(nIndex);
     }
 
     static CInfoOffscreenPanoramaTexture* FromIndex(CEntityIndex index)

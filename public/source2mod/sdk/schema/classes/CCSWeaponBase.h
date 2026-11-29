@@ -129,14 +129,14 @@ public:
     SCHEMA_FIELD(float, m_flLastShakeTime);
 
 public:
-    static CCSWeaponBase* New(const char* className)
+    static CCSWeaponBase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSWeaponBase>(className);
+        return CBaseEntity::New<CCSWeaponBase>(pszClassName);
     }
 
-    static CCSWeaponBase* FromIndex(int iIndex)
+    static CCSWeaponBase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSWeaponBase>(iIndex);
+        return CBaseEntity::FromIndex<CCSWeaponBase>(nIndex);
     }
 
     static CCSWeaponBase* FromIndex(CEntityIndex index)

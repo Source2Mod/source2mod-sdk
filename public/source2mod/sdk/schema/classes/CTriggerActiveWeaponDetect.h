@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszWeaponClassName);
 
 public:
-    static CTriggerActiveWeaponDetect* New(const char* className)
+    static CTriggerActiveWeaponDetect* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerActiveWeaponDetect>(className);
+        return CBaseEntity::New<CTriggerActiveWeaponDetect>(pszClassName);
     }
 
-    static CTriggerActiveWeaponDetect* FromIndex(int iIndex)
+    static CTriggerActiveWeaponDetect* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerActiveWeaponDetect>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerActiveWeaponDetect>(nIndex);
     }
 
     static CTriggerActiveWeaponDetect* FromIndex(CEntityIndex index)

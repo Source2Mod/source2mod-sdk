@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bDisabled);
 
 public:
-    static CMarkupVolume* New(const char* className)
+    static CMarkupVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMarkupVolume>(className);
+        return CBaseEntity::New<CMarkupVolume>(pszClassName);
     }
 
-    static CMarkupVolume* FromIndex(int iIndex)
+    static CMarkupVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolume>(iIndex);
+        return CBaseEntity::FromIndex<CMarkupVolume>(nIndex);
     }
 
     static CMarkupVolume* FromIndex(CEntityIndex index)

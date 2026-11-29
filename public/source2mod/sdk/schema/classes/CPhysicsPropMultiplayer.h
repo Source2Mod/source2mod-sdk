@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPhysicsPropMultiplayer* New(const char* className)
+    static CPhysicsPropMultiplayer* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsPropMultiplayer>(className);
+        return CBaseEntity::New<CPhysicsPropMultiplayer>(pszClassName);
     }
 
-    static CPhysicsPropMultiplayer* FromIndex(int iIndex)
+    static CPhysicsPropMultiplayer* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropMultiplayer>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropMultiplayer>(nIndex);
     }
 
     static CPhysicsPropMultiplayer* FromIndex(CEntityIndex index)

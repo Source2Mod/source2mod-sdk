@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszPlayerName);
 
 public:
-    static CFilterEnemy* New(const char* className)
+    static CFilterEnemy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterEnemy>(className);
+        return CBaseEntity::New<CFilterEnemy>(pszClassName);
     }
 
-    static CFilterEnemy* FromIndex(int iIndex)
+    static CFilterEnemy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterEnemy>(iIndex);
+        return CBaseEntity::FromIndex<CFilterEnemy>(nIndex);
     }
 
     static CFilterEnemy* FromIndex(CEntityIndex index)

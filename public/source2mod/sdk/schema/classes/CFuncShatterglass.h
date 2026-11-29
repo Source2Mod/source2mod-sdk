@@ -94,14 +94,14 @@ public:
     SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeIMaterial2>, m_hMaterialDamageBase);
 
 public:
-    static CFuncShatterglass* New(const char* className)
+    static CFuncShatterglass* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncShatterglass>(className);
+        return CBaseEntity::New<CFuncShatterglass>(pszClassName);
     }
 
-    static CFuncShatterglass* FromIndex(int iIndex)
+    static CFuncShatterglass* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncShatterglass>(iIndex);
+        return CBaseEntity::FromIndex<CFuncShatterglass>(nIndex);
     }
 
     static CFuncShatterglass* FromIndex(CEntityIndex index)

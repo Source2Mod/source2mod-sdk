@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(float, m_flRange);
 
 public:
-    static CInfoGameEventProxy* New(const char* className)
+    static CInfoGameEventProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoGameEventProxy>(className);
+        return CBaseEntity::New<CInfoGameEventProxy>(pszClassName);
     }
 
-    static CInfoGameEventProxy* FromIndex(int iIndex)
+    static CInfoGameEventProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoGameEventProxy>(iIndex);
+        return CBaseEntity::FromIndex<CInfoGameEventProxy>(nIndex);
     }
 
     static CInfoGameEventProxy* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncVehicleClip* New(const char* className)
+    static CFuncVehicleClip* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncVehicleClip>(className);
+        return CBaseEntity::New<CFuncVehicleClip>(pszClassName);
     }
 
-    static CFuncVehicleClip* FromIndex(int iIndex)
+    static CFuncVehicleClip* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncVehicleClip>(iIndex);
+        return CBaseEntity::FromIndex<CFuncVehicleClip>(nIndex);
     }
 
     static CFuncVehicleClip* FromIndex(CEntityIndex index)

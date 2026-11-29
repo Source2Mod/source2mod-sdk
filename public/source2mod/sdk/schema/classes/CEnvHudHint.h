@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszMessage);
 
 public:
-    static CEnvHudHint* New(const char* className)
+    static CEnvHudHint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvHudHint>(className);
+        return CBaseEntity::New<CEnvHudHint>(pszClassName);
     }
 
-    static CEnvHudHint* FromIndex(int iIndex)
+    static CEnvHudHint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvHudHint>(iIndex);
+        return CBaseEntity::FromIndex<CEnvHudHint>(nIndex);
     }
 
     static CEnvHudHint* FromIndex(CEntityIndex index)

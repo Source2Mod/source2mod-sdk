@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flRadius);
 
 public:
-    static CSoundAreaEntitySphere* New(const char* className)
+    static CSoundAreaEntitySphere* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundAreaEntitySphere>(className);
+        return CBaseEntity::New<CSoundAreaEntitySphere>(pszClassName);
     }
 
-    static CSoundAreaEntitySphere* FromIndex(int iIndex)
+    static CSoundAreaEntitySphere* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundAreaEntitySphere>(iIndex);
+        return CBaseEntity::FromIndex<CSoundAreaEntitySphere>(nIndex);
     }
 
     static CSoundAreaEntitySphere* FromIndex(CEntityIndex index)

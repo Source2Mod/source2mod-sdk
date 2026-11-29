@@ -98,26 +98,26 @@ public:
     /// callable as this one (a game hook handler may answer a bare Action).
     template <typename FR, typename... FA,
               typename = std::enable_if_t<std::is_invocable_r_v<R, FR (*)(FA...), A...>>>
-    Source2ModCallback(FR (*fn)(FA...))
-        : m_fn(fn)
+    Source2ModCallback(FR (*pfnFn)(FA...))
+        : m_fn(pfnFn)
     {
-        if (fn)
-            Key(nullptr, &fn, sizeof(fn));
+        if (pfnFn)
+            Key(nullptr, &pfnFn, sizeof(pfnFn));
     }
 
     /// An object and one of its methods.
     template <typename C, typename MR, typename... MA>
-    Source2ModCallback(C* object, MR (C::*method)(MA...))
-        : m_fn([object, method](A... args) -> R { return (object->*method)(std::forward<A>(args)...); })
+    Source2ModCallback(C* pObject, MR (C::*method)(MA...))
+        : m_fn([pObject, method](A... args) -> R { return (pObject->*method)(std::forward<A>(args)...); })
     {
-        Key(object, &method, sizeof(method));
+        Key(pObject, &method, sizeof(method));
     }
 
     template <typename C, typename MR, typename... MA>
-    Source2ModCallback(const C* object, MR (C::*method)(MA...) const)
-        : m_fn([object, method](A... args) -> R { return (object->*method)(std::forward<A>(args)...); })
+    Source2ModCallback(const C* pObject, MR (C::*method)(MA...) const)
+        : m_fn([pObject, method](A... args) -> R { return (pObject->*method)(std::forward<A>(args)...); })
     {
-        Key(object, &method, sizeof(method));
+        Key(pObject, &method, sizeof(method));
     }
 
     /// A lambda or any other callable.
@@ -146,11 +146,11 @@ public:
     }
 
 private:
-    void Key(const void* object, const void* bytes, std::size_t size)
+    void Key(const void* pObject, const void* pBytes, std::size_t nSize)
     {
         static_assert(sizeof(void (Source2ModCallback::*)()) <= sizeof(m_key), "member pointer too large");
-        m_object = object;
-        std::memcpy(m_key, bytes, size < sizeof(m_key) ? size : sizeof(m_key));
+        m_object = pObject;
+        std::memcpy(m_key, pBytes, nSize < sizeof(m_key) ? nSize : sizeof(m_key));
         m_keyed = true;
     }
 

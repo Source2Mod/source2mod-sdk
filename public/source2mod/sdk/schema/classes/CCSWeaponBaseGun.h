@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(bool, m_bSkillBoltLiftedFireKey);
 
 public:
-    static CCSWeaponBaseGun* New(const char* className)
+    static CCSWeaponBaseGun* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSWeaponBaseGun>(className);
+        return CBaseEntity::New<CCSWeaponBaseGun>(pszClassName);
     }
 
-    static CCSWeaponBaseGun* FromIndex(int iIndex)
+    static CCSWeaponBaseGun* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSWeaponBaseGun>(iIndex);
+        return CBaseEntity::FromIndex<CCSWeaponBaseGun>(nIndex);
     }
 
     static CCSWeaponBaseGun* FromIndex(CEntityIndex index)

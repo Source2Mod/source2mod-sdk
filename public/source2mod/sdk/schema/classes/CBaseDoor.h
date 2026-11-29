@@ -97,14 +97,14 @@ public:
     SCHEMA_FIELD(bool, m_bIsUsable);
 
 public:
-    static CBaseDoor* New(const char* className)
+    static CBaseDoor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseDoor>(className);
+        return CBaseEntity::New<CBaseDoor>(pszClassName);
     }
 
-    static CBaseDoor* FromIndex(int iIndex)
+    static CBaseDoor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseDoor>(iIndex);
+        return CBaseEntity::FromIndex<CBaseDoor>(nIndex);
     }
 
     static CBaseDoor* FromIndex(CEntityIndex index)

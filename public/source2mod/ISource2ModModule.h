@@ -91,22 +91,22 @@ public:
      *
      * Pattern format: "AB CD ?? EF" (space-separated hex bytes, ?? = wildcard).
      *
-     * @param pattern      IDA-style pattern string.
+     * @param pszPattern      IDA-style pattern string.
      * @param startAddress Optional address to start scanning from.
      * @return Address of the first match, or an invalid (null) ISource2ModMemory.
      */
-    [[nodiscard]] virtual ISource2ModMemory FindPattern(const char* pattern,
+    [[nodiscard]] virtual ISource2ModMemory FindPattern(const char* pszPattern,
                                                      ISource2ModMemory startAddress = ISource2ModMemory()) const = 0;
 
     /**
      * @brief Scans a named section for a byte-string pattern.
      *
-     * @param pattern      IDA-style pattern string.
-     * @param section      Section name, e.g. ".text" or ".rdata".
+     * @param pszPattern      IDA-style pattern string.
+     * @param pszSection      Section name, e.g. ".text" or ".rdata".
      * @param startAddress Optional address to start scanning from.
      * @return Address of the first match, or an invalid (null) ISource2ModMemory.
      */
-    [[nodiscard]] virtual ISource2ModMemory FindPatternInSection(const char* pattern, const char* section,
+    [[nodiscard]] virtual ISource2ModMemory FindPatternInSection(const char* pszPattern, const char* pszSection,
                                                               ISource2ModMemory startAddress = ISource2ModMemory()) const = 0;
 
     /* =========================
@@ -116,15 +116,15 @@ public:
     /**
      * @brief Returns the address of a virtual table by mangled class name.
      *
-     * @param name      Class name (undecorated unless decorated is true).
-     * @param decorated Pass true when name is already a decorated symbol.
+     * @param pszName      Class name (undecorated unless decorated is true).
+     * @param bDecorated Pass true when name is already a decorated symbol.
      */
-    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByName(const char* name, bool decorated = false) const = 0;
+    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByName(const char* pszName, bool bDecorated = false) const = 0;
 
     /**
      * @brief Returns the address of an exported symbol by name.
      */
-    [[nodiscard]] virtual ISource2ModMemory GetFunctionByName(const char* name) const = 0;
+    [[nodiscard]] virtual ISource2ModMemory GetFunctionByName(const char* pszName) const = 0;
 
     /* =========================
     Module inspection
@@ -133,7 +133,7 @@ public:
     /**
      * @brief Returns information about a named section.
      */
-    [[nodiscard]] virtual SectionInfo GetSectionByName(const char* name) const = 0;
+    [[nodiscard]] virtual SectionInfo GetSectionByName(const char* pszName) const = 0;
 
     /**
      * @brief Returns the OS-native module handle (HMODULE / void*).
@@ -173,11 +173,11 @@ public:
      * offset 0 is the primary table, the one GetVirtualTableByName returns. The
      * offset moves whenever the class is laid out anew -- prefer GetVirtualTableByBase.
      *
-     * @param name      Class name (undecorated unless decorated is true).
-     * @param offset    Offset of the sub-object in bytes.
-     * @param decorated Pass true when name is already a decorated symbol.
+     * @param pszName      Class name (undecorated unless decorated is true).
+     * @param nOffset    Offset of the sub-object in bytes.
+     * @param bDecorated Pass true when name is already a decorated symbol.
      */
-    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByOffset(const char* name, std::ptrdiff_t offset, bool decorated = false) const = 0;
+    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByOffset(const char* pszName, std::ptrdiff_t nOffset, bool bDecorated = false) const = 0;
 
     /**
      * @brief Returns the virtual table of a base class sub-object, located through the RTTI.
@@ -185,11 +185,11 @@ public:
      * For an interface that is not a class's first base, whose table
      * GetVirtualTableByName cannot reach. Non-virtual bases only.
      *
-     * @param name      Class name (undecorated unless decorated is true).
-     * @param baseName  Base class name.
-     * @param decorated Pass true when both names are already decorated symbols.
+     * @param pszName      Class name (undecorated unless decorated is true).
+     * @param pszBaseName  Base class name.
+     * @param bDecorated Pass true when both names are already decorated symbols.
      */
-    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByBase(const char* name, const char* baseName, bool decorated = false) const = 0;
+    [[nodiscard]] virtual ISource2ModMemory GetVirtualTableByBase(const char* pszName, const char* pszBaseName, bool bDecorated = false) const = 0;
 
 };
 

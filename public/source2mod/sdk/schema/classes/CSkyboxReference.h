@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CHandle<CSkyCamera>, m_hSkyCamera);
 
 public:
-    static CSkyboxReference* New(const char* className)
+    static CSkyboxReference* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSkyboxReference>(className);
+        return CBaseEntity::New<CSkyboxReference>(pszClassName);
     }
 
-    static CSkyboxReference* FromIndex(int iIndex)
+    static CSkyboxReference* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSkyboxReference>(iIndex);
+        return CBaseEntity::FromIndex<CSkyboxReference>(nIndex);
     }
 
     static CSkyboxReference* FromIndex(CEntityIndex index)

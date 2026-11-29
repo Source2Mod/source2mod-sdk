@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CGenericLogicPlayerProxy* New(const char* className)
+    static CGenericLogicPlayerProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGenericLogicPlayerProxy>(className);
+        return CBaseEntity::New<CGenericLogicPlayerProxy>(pszClassName);
     }
 
-    static CGenericLogicPlayerProxy* FromIndex(int iIndex)
+    static CGenericLogicPlayerProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGenericLogicPlayerProxy>(iIndex);
+        return CBaseEntity::FromIndex<CGenericLogicPlayerProxy>(nIndex);
     }
 
     static CGenericLogicPlayerProxy* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bSendHandle);
 
 public:
-    static CHandleTest* New(const char* className)
+    static CHandleTest* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHandleTest>(className);
+        return CBaseEntity::New<CHandleTest>(pszClassName);
     }
 
-    static CHandleTest* FromIndex(int iIndex)
+    static CHandleTest* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHandleTest>(iIndex);
+        return CBaseEntity::FromIndex<CHandleTest>(nIndex);
     }
 
     static CHandleTest* FromIndex(CEntityIndex index)

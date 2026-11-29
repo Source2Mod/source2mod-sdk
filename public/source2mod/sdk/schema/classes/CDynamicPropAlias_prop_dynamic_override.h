@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CDynamicPropAlias_prop_dynamic_override* New(const char* className)
+    static CDynamicPropAlias_prop_dynamic_override* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicPropAlias_prop_dynamic_override>(className);
+        return CBaseEntity::New<CDynamicPropAlias_prop_dynamic_override>(pszClassName);
     }
 
-    static CDynamicPropAlias_prop_dynamic_override* FromIndex(int iIndex)
+    static CDynamicPropAlias_prop_dynamic_override* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_prop_dynamic_override>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_prop_dynamic_override>(nIndex);
     }
 
     static CDynamicPropAlias_prop_dynamic_override* FromIndex(CEntityIndex index)

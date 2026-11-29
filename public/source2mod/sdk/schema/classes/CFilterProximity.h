@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flRadius);
 
 public:
-    static CFilterProximity* New(const char* className)
+    static CFilterProximity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterProximity>(className);
+        return CBaseEntity::New<CFilterProximity>(pszClassName);
     }
 
-    static CFilterProximity* FromIndex(int iIndex)
+    static CFilterProximity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterProximity>(iIndex);
+        return CBaseEntity::FromIndex<CFilterProximity>(nIndex);
     }
 
     static CFilterProximity* FromIndex(CEntityIndex index)

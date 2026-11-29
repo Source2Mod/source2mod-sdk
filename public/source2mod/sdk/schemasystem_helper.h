@@ -215,9 +215,9 @@ public:
 Network state helpers
 ========================= */
 
-void EntityNetworkStateChanged(uintptr_t pEntity, uint nOffset);
-void ChainNetworkStateChanged(uintptr_t pNetworkVarChainer, uint nOffset);
-void NetworkVarStateChanged(uintptr_t pNetworkVar, uint32_t nOffset, uint32 nNetworkStateChangedOffset);
+void EntityNetworkStateChanged(uintptr_t nEntity, uint nOffset);
+void ChainNetworkStateChanged(uintptr_t nNetworkVarChainer, uint nOffset);
+void NetworkVarStateChanged(uintptr_t nNetworkVar, uint32_t nOffset, uint32 nNetworkStateChangedOffset);
 
 namespace schema
 {
@@ -249,11 +249,11 @@ namespace schema
     inline constexpr ClassNsc CLASS_NSC_VIRTUAL = 1u << 17;
     inline constexpr ClassNsc CLASS_NSC_KNOWN = 1u << 18;
 
-    ClassNsc GetClassNsc(const char* className, uint32_t classNameHash);
+    ClassNsc GetClassNsc(const char* pszClassName, uint32_t nClassNameHash);
 
     /// Through the StateChanged slot of the NetworkVar wrapper `object` is
     /// embedded in; false when its vtable has no such slot.
-    bool NetworkVarStateChanged(uintptr_t object, uint32_t offset);
+    bool NetworkVarStateChanged(uintptr_t object, uint32_t nOffset);
 
     /// The object a field accessor handed out last on this thread, and where it
     /// sits: `pawn->m_vecViewOffset()` records the pawn, so the following
@@ -274,39 +274,39 @@ namespace schema
     template <typename T>
     struct is_schema_class<T, std::void_t<decltype(&T::SchemaCreate)>> : std::true_type {};
 
-    inline void RecordInlineOwner(uintptr_t object, uintptr_t owner, ClassNsc ownerNsc, uint32_t offset)
+    inline void RecordInlineOwner(uintptr_t nObject, uintptr_t nOwner, ClassNsc nOwnerNsc, uint32_t nOffset)
     {
-        t_inlineOwner = { object, owner, ownerNsc, offset };
+        t_inlineOwner = { nObject, nOwner, nOwnerNsc, nOffset };
     }
 
     /// The class's ClassNsc, asked again until the schema has the class.
-    inline ClassNsc CachedClassNsc(ClassNsc& cache, const char* className, uint32_t classNameHash)
+    inline ClassNsc CachedClassNsc(ClassNsc& nCache, const char* pszClassName, uint32_t nClassNameHash)
     {
-        if (!(cache & CLASS_NSC_KNOWN))
-            cache = GetClassNsc(className, classNameHash);
-        return cache;
+        if (!(nCache & CLASS_NSC_KNOWN))
+            nCache = GetClassNsc(pszClassName, nClassNameHash);
+        return nCache;
     }
 
     /// The change of the field at `offset` in `object`, of a class whose way to
     /// the network is `nsc`.
-    inline void FieldStateChanged(uintptr_t object, ClassNsc nsc, uint32_t offset)
+    inline void FieldStateChanged(uintptr_t nObject, ClassNsc nNsc, uint32_t nOffset)
     {
-        if (const int16_t chain = static_cast<int16_t>(nsc & 0xFFFF))
+        if (const int16_t chain = static_cast<int16_t>(nNsc & 0xFFFF))
         {
-            ChainNetworkStateChanged(object + chain, offset);
+            ChainNetworkStateChanged(nObject + chain, nOffset);
             return;
         }
-        if (nsc & CLASS_NSC_ENTITY)
+        if (nNsc & CLASS_NSC_ENTITY)
         {
-            EntityNetworkStateChanged(object, offset);
+            EntityNetworkStateChanged(nObject, nOffset);
             return;
         }
-        if ((nsc & CLASS_NSC_VIRTUAL) && NetworkVarStateChanged(object, offset))
+        if ((nNsc & CLASS_NSC_VIRTUAL) && NetworkVarStateChanged(nObject, nOffset))
             return;
 
         // A plain struct (or one in no wrapper): the owner's whole field.
         const InlineOwner o = t_inlineOwner;
-        if (o.object != object || !o.owner || o.owner == object)
+        if (o.object != nObject || !o.owner || o.owner == nObject)
             return;
         if (const int16_t chain = static_cast<int16_t>(o.ownerNsc & 0xFFFF))
             ChainNetworkStateChanged(o.owner + chain, o.offset);
@@ -326,26 +326,26 @@ namespace schema
     /**
     * @brief Finds chain offset for a class.
     */
-    int16_t FindChainOffset(const char* className, uint32_t classNameHash);
+    int16_t FindChainOffset(const char* pszClassName, uint32_t nClassNameHash);
 
-    int16_t FindChainOffset(const char* className);
+    int16_t FindChainOffset(const char* pszClassName);
 
     /**
      * @brief Gets schema offset for a field.
      */
     /// The fields whose value is known to get a server's GSLTs banned when set.
-    bool IsGuidelineField(const char* memberName);
+    bool IsGuidelineField(const char* pszMemberName);
     /// Whether setting this field is refused now; says so on the console.
-    bool GuidelinesBlockWrite(const char* className, const char* memberName);
+    bool GuidelinesBlockWrite(const char* pszClassName, const char* pszMemberName);
 
-    SchemaKey GetOffset(const char* className, uint32_t classKey,
-                        const char* memberName, uint32_t memberKey);
+    SchemaKey GetOffset(const char* pszClassName, uint32_t nClassKey,
+                        const char* pszMemberName, uint32_t nMemberKey);
 
     /**
      * @brief Scratch memory a missing field reads from and writes to; zeroed,
      * one block for every such field in the plugin.
      */
-    void* MissingFieldStorage(size_t size);
+    void* MissingFieldStorage(size_t nSize);
 
     template <typename T>
     T& MissingField()
@@ -361,18 +361,18 @@ namespace schema
     /**
      * @brief Gets class size.
      */
-    int32_t GetClassSize(const char* className);
+    int32_t GetClassSize(const char* pszClassName);
 
     /**
      * @brief The class's schema class ops (allocate, construct, destruct, ...),
      * null when the class is not in the schema or has none.
      */
-    SchemaGenClassOpsFn_t GetClassOps(const char* className);
+    SchemaGenClassOpsFn_t GetClassOps(const char* pszClassName);
 
     /**
      * @brief Marks field as changed (network update).
      */
-    void SetStateChanged(CEntityInstance* entity, const char* className, const char* propName);
+    void SetStateChanged(CEntityInstance* entity, const char* pszClassName, const char* pszPropName);
 }
 
 /* =========================
@@ -383,24 +383,24 @@ Compile-time hashing
 
 * @brief FNV-1a 32-bit hash (constexpr).
   */
-inline constexpr uint32_t hash_32_fnv1a_const(const char* const str,
-                                              const uint32_t value = 0x811c9dc5) noexcept
+inline constexpr uint32_t hash_32_fnv1a_const(const char* const pszStr,
+                                              const uint32_t nValue = 0x811c9dc5) noexcept
 {
-    return (str[0] == '\0')
-               ? value
-               : hash_32_fnv1a_const(&str[1], (value ^ uint32_t(str[0])) * 0x1000193);
+    return (pszStr[0] == '\0')
+               ? nValue
+               : hash_32_fnv1a_const(&pszStr[1], (nValue ^ uint32_t(pszStr[0])) * 0x1000193);
 }
 
 /**
 
 * @brief FNV-1a 64-bit hash (constexpr).
   */
-inline constexpr uint64_t hash_64_fnv1a_const(const char* const str,
-                                              const uint64_t value = 0xcbf29ce484222325) noexcept
+inline constexpr uint64_t hash_64_fnv1a_const(const char* const pszStr,
+                                              const uint64_t nValue = 0xcbf29ce484222325) noexcept
 {
-    return (str[0] == '\0')
-               ? value
-               : hash_64_fnv1a_const(&str[1], (value ^ uint64_t(str[0])) * 0x100000001b3);
+    return (pszStr[0] == '\0')
+               ? nValue
+               : hash_64_fnv1a_const(&pszStr[1], (nValue ^ uint64_t(pszStr[0])) * 0x100000001b3);
 }
 
 /* =========================
@@ -457,13 +457,13 @@ namespace schema
     int16_t FindChainOffset(const T*) { return FindChainOffset<T>(); }
 
     template <typename T>
-    SchemaKey GetOffset(const char* memberName)
+    SchemaKey GetOffset(const char* pszMemberName)
     {
         static const uint32_t s_classKey = hash_32_fnv1a_const(ClassNameCStr<T>());
-        return GetOffset(ClassNameCStr<T>(), s_classKey, memberName, hash_32_fnv1a_const(memberName));
+        return GetOffset(ClassNameCStr<T>(), s_classKey, pszMemberName, hash_32_fnv1a_const(pszMemberName));
     }
     template <typename T>
-    SchemaKey GetOffset(const T*, const char* memberName) { return GetOffset<T>(memberName); }
+    SchemaKey GetOffset(const T*, const char* pszMemberName) { return GetOffset<T>(pszMemberName); }
 
     template <typename T>
     int32_t GetServerOffset(const char* pszPropName) { return GetServerOffset(ClassNameCStr<T>(), pszPropName); }
@@ -479,10 +479,10 @@ namespace schema
      * @brief SetStateChanged(entity, "m_iHealth"), the class taken from the entity's type.
      */
     template <typename T>
-    void SetStateChanged(T* entity, const char* propName)
+    void SetStateChanged(T* pEntity, const char* pszPropName)
     {
         static_assert(std::is_base_of_v<CEntityInstance, T>, "SetStateChanged needs an entity");
-        SetStateChanged(entity, ClassNameCStr<T>(), propName);
+        SetStateChanged(pEntity, ClassNameCStr<T>(), pszPropName);
     }
 }
 

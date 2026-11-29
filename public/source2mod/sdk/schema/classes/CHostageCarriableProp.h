@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CHostageCarriableProp* New(const char* className)
+    static CHostageCarriableProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostageCarriableProp>(className);
+        return CBaseEntity::New<CHostageCarriableProp>(pszClassName);
     }
 
-    static CHostageCarriableProp* FromIndex(int iIndex)
+    static CHostageCarriableProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostageCarriableProp>(iIndex);
+        return CBaseEntity::FromIndex<CHostageCarriableProp>(nIndex);
     }
 
     static CHostageCarriableProp* FromIndex(CEntityIndex index)

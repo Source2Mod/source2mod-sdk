@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CInfoLadderDismount* New(const char* className)
+    static CInfoLadderDismount* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoLadderDismount>(className);
+        return CBaseEntity::New<CInfoLadderDismount>(pszClassName);
     }
 
-    static CInfoLadderDismount* FromIndex(int iIndex)
+    static CInfoLadderDismount* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoLadderDismount>(iIndex);
+        return CBaseEntity::FromIndex<CInfoLadderDismount>(nIndex);
     }
 
     static CInfoLadderDismount* FromIndex(CEntityIndex index)

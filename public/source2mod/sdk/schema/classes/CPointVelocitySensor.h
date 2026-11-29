@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(float, m_flAvgInterval);
 
 public:
-    static CPointVelocitySensor* New(const char* className)
+    static CPointVelocitySensor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointVelocitySensor>(className);
+        return CBaseEntity::New<CPointVelocitySensor>(pszClassName);
     }
 
-    static CPointVelocitySensor* FromIndex(int iIndex)
+    static CPointVelocitySensor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointVelocitySensor>(iIndex);
+        return CBaseEntity::FromIndex<CPointVelocitySensor>(nIndex);
     }
 
     static CPointVelocitySensor* FromIndex(CEntityIndex index)

@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnRemove);
 
 public:
-    static CTriggerRemove* New(const char* className)
+    static CTriggerRemove* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerRemove>(className);
+        return CBaseEntity::New<CTriggerRemove>(pszClassName);
     }
 
-    static CTriggerRemove* FromIndex(int iIndex)
+    static CTriggerRemove* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerRemove>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerRemove>(nIndex);
     }
 
     static CTriggerRemove* FromIndex(CEntityIndex index)

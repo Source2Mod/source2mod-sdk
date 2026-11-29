@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hSteeringMimicsEntity);
 
 public:
-    static CPhysWheelConstraint* New(const char* className)
+    static CPhysWheelConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysWheelConstraint>(className);
+        return CBaseEntity::New<CPhysWheelConstraint>(pszClassName);
     }
 
-    static CPhysWheelConstraint* FromIndex(int iIndex)
+    static CPhysWheelConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysWheelConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CPhysWheelConstraint>(nIndex);
     }
 
     static CPhysWheelConstraint* FromIndex(CEntityIndex index)

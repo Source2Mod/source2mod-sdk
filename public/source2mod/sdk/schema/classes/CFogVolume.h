@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(bool, m_bInFogVolumesList);
 
 public:
-    static CFogVolume* New(const char* className)
+    static CFogVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFogVolume>(className);
+        return CBaseEntity::New<CFogVolume>(pszClassName);
     }
 
-    static CFogVolume* FromIndex(int iIndex)
+    static CFogVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFogVolume>(iIndex);
+        return CBaseEntity::FromIndex<CFogVolume>(nIndex);
     }
 
     static CFogVolume* FromIndex(CEntityIndex index)

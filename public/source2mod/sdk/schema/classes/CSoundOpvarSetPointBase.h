@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(bool, m_bFastRefresh);
 
 public:
-    static CSoundOpvarSetPointBase* New(const char* className)
+    static CSoundOpvarSetPointBase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetPointBase>(className);
+        return CBaseEntity::New<CSoundOpvarSetPointBase>(pszClassName);
     }
 
-    static CSoundOpvarSetPointBase* FromIndex(int iIndex)
+    static CSoundOpvarSetPointBase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetPointBase>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetPointBase>(nIndex);
     }
 
     static CSoundOpvarSetPointBase* FromIndex(CEntityIndex index)

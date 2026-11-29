@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWaterBullet* New(const char* className)
+    static CWaterBullet* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWaterBullet>(className);
+        return CBaseEntity::New<CWaterBullet>(pszClassName);
     }
 
-    static CWaterBullet* FromIndex(int iIndex)
+    static CWaterBullet* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWaterBullet>(iIndex);
+        return CBaseEntity::FromIndex<CWaterBullet>(nIndex);
     }
 
     static CWaterBullet* FromIndex(CEntityIndex index)

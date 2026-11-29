@@ -368,7 +368,7 @@ public:
 
     /** Parameters, `this` of a member function included (it is the first). */
     virtual int GetParamCount() const = 0;
-    virtual Source2ModType GetParamType(int index) const = 0;
+    virtual Source2ModType GetParamType(int nIndex) const = 0;
 
     /** A virtual: the address comes from the vtable of the object it is called on. */
     virtual bool IsVirtual() const = 0;
@@ -380,13 +380,13 @@ public:
      *
      * @return nullptr when there is no address (a virtual without an object).
      */
-    virtual void* GetAddress(void* pThis = nullptr, bool bypassHooks = false) const = 0;
+    virtual void* GetAddress(void* pThis = nullptr, bool bBypassHooks = false) const = 0;
 
     /**
      * Whether a call of this shape matches the gamedata; a mismatch is
      * reported on the console (once per function and shape).
      */
-    virtual bool CheckCall(Source2ModType returnType, const Source2ModType* params, int count) const = 0;
+    virtual bool CheckCall(Source2ModType eReturnType, const Source2ModType* pParams, int nCount) const = 0;
 
     /**
      * Calls it. @p Sig is the function's C++ type with `this` as the first
@@ -409,7 +409,7 @@ public:
 
 private:
     template <typename Sig, typename... A>
-    typename source2mod_functions_detail::Signature<Sig>::Return Invoke(bool bypass, A&&... args) const
+    typename source2mod_functions_detail::Signature<Sig>::Return Invoke(bool bBypass, A&&... args) const
     {
         using S = source2mod_functions_detail::Signature<Sig>;
         using R = typename S::Return;
@@ -426,7 +426,7 @@ private:
         void* pThis = nullptr;
         if constexpr (sizeof...(A) > 0)
             pThis = FirstAsThis(args...);
-        void* target = GetAddress(pThis, bypass);
+        void* target = GetAddress(pThis, bBypass);
         if (!target)
         {
             if constexpr (std::is_void_v<R>)
@@ -532,24 +532,24 @@ public:
      *         its signature or vtable does not match the running game (the
      *         reason is on the console).
      */
-    virtual ISource2ModFunction* Find(const char* name) = 0;
+    virtual ISource2ModFunction* Find(const char* pszName) = 0;
 
     /**
      * A function described here instead of in gamedata.
      *
      * @param owner       The plugin it belongs to; the overload without it passes this plugin; freed when it unloads.
-     * @param address     The function; nullptr for a virtual.
-     * @param vtable      For a virtual called through one class's vtable whatever the
+     * @param pAddress     The function; nullptr for a virtual.
+     * @param ppVtable      For a virtual called through one class's vtable whatever the
      *                    object's class; nullptr to use the object's own.
-     * @param vtableIndex The slot of a virtual; -1 for a function at @p address.
-     * @param isMember    Whether the first parameter is `this` (a virtual always is).
-     * @param params      The parameter types, `this` included.
+     * @param nVtableIndex The slot of a virtual; -1 for a function at @p address.
+     * @param bIsMember    Whether the first parameter is `this` (a virtual always is).
+     * @param pParams      The parameter types, `this` included.
      */
-    virtual ISource2ModFunction* Create(void* address, void** vtable, int vtableIndex, bool isMember,
-                                        Source2ModType returnType, const Source2ModType* params, int count) = 0;
+    virtual ISource2ModFunction* Create(void* pAddress, void** ppVtable, int nVtableIndex, bool bIsMember,
+                                        Source2ModType eReturnType, const Source2ModType* pParams, int nCount) = 0;
 
     /** Frees one from Create() / From*(). One from Find() is left alone. */
-    virtual void Destroy(ISource2ModFunction* function) = 0;
+    virtual void Destroy(ISource2ModFunction* pFunction) = 0;
 
     /*
      * Found here, described by @p types: the plugin's (@p owner), freed with
@@ -559,39 +559,39 @@ public:
 
     /// A gamedata entry (its signature, symbol or -- a virtual -- offset),
     /// with the types given here instead of in a "function" object.
-    virtual ISource2ModFunction* FromGameConfig(const char* name, const FunctionTypes& types) = 0;
+    virtual ISource2ModFunction* FromGameConfig(const char* pszName, const FunctionTypes& types) = 0;
 
     /// A signature of the plugin's own in a module ("server"), optionally only
     /// in one section (".text").
-    virtual ISource2ModFunction* FromSignature(ISource2ModModule* module, const char* signature,
-                                               const FunctionTypes& types, const char* section = "") = 0;
+    virtual ISource2ModFunction* FromSignature(ISource2ModModule* pModule, const char* pszSignature,
+                                               const FunctionTypes& types, const char* pszSection = "") = 0;
 
     /// The function a matched call / jmp / lea refers to: the rel32 at
     /// @p offset from the match, relative to the next instruction at
     /// @p nextInstructionOffset (a call or jmp at the start: 1, 5).
-    virtual ISource2ModFunction* FromSignatureRelative(ISource2ModModule* module, const char* signature, int offset,
-                                                       int nextInstructionOffset, const FunctionTypes& types,
-                                                       const char* section = "") = 0;
+    virtual ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int nOffset,
+                                                       int nNextInstructionOffset, const FunctionTypes& types,
+                                                       const char* pszSection = "") = 0;
 
     /// An exported or debug symbol in a module.
-    virtual ISource2ModFunction* FromSymbol(ISource2ModModule* module, const char* symbol, const FunctionTypes& types) = 0;
+    virtual ISource2ModFunction* FromSymbol(ISource2ModModule* pModule, const char* pszSymbol, const FunctionTypes& types) = 0;
 
     /// Slot @p index of one class's vtable (an RTTI name in a module; @p baseName
     /// picks a secondary base's vtable): called on any object, hooked on that
     /// class.
-    virtual ISource2ModFunction* FromVirtualTable(ISource2ModModule* module, const char* className, int index,
-                                                  const FunctionTypes& types, const char* baseName = "") = 0;
+    virtual ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int nIndex,
+                                                  const FunctionTypes& types, const char* pszBaseName = "") = 0;
 
     /// Slot @p index of whatever object it is called / hooked on (an engine
     /// interface: FromVirtual(KHook::GetVtableIndex(&ISource2Server::GameFrame), ...)
     /// with HookTarget::Instance(g_pSource2Server)).
-    virtual ISource2ModFunction* FromVirtual(int index, const FunctionTypes& types) = 0;
+    virtual ISource2ModFunction* FromVirtual(int nIndex, const FunctionTypes& types) = 0;
 
     /// A think, touch or use function by its name in an entity class's datamap,
     /// which the game keeps, so no signature is needed; the class's parents are
     /// searched too. FromDatamap("CBaseButton", "CBaseButtonButtonUse", types).
     /// Null before a map is up: the entity system holds the classes.
-    virtual ISource2ModFunction* FromDatamap(const char* className, const char* functionName, const FunctionTypes& types) = 0;
+    virtual ISource2ModFunction* FromDatamap(const char* pszClassName, const char* pszFunctionName, const FunctionTypes& types) = 0;
 
     /*
      * The same with the types read off a C++ function type instead of a
@@ -614,61 +614,61 @@ public:
 
     /// A free function of the plugin's process: its address and types from the pointer.
     template <typename R, typename... P>
-    ISource2ModFunction* Create(R (*function)(P...))
+    ISource2ModFunction* Create(R (*pfnFunction)(P...))
     {
         constexpr FunctionTypes types = Source2ModFunctionTypes<R (*)(P...)>();
-        return Create(reinterpret_cast<void*>(function), nullptr, -1, false, types.returnType, types.params, types.count);
+        return Create(reinterpret_cast<void*>(pfnFunction), nullptr, -1, false, types.returnType, types.params, types.count);
     }
 
     template <typename F>
-    ISource2ModFunction* FromVirtual(int index)
+    ISource2ModFunction* FromVirtual(int nIndex)
     {
-        return FromVirtual(index, Source2ModFunctionTypes<F>());
+        return FromVirtual(nIndex, Source2ModFunctionTypes<F>());
     }
 
     template <typename F>
-    ISource2ModFunction* FromGameConfig(const char* name)
+    ISource2ModFunction* FromGameConfig(const char* pszName)
     {
-        return FromGameConfig(name, Source2ModFunctionTypes<F>());
+        return FromGameConfig(pszName, Source2ModFunctionTypes<F>());
     }
 
     template <typename F>
-    ISource2ModFunction* FromSignature(ISource2ModModule* module, const char* signature, const char* section = "")
+    ISource2ModFunction* FromSignature(ISource2ModModule* pModule, const char* pszSignature, const char* pszSection = "")
     {
-        return FromSignature(module, signature, Source2ModFunctionTypes<F>(), section);
+        return FromSignature(pModule, pszSignature, Source2ModFunctionTypes<F>(), pszSection);
     }
 
     template <typename F>
-    ISource2ModFunction* FromSignatureRelative(ISource2ModModule* module, const char* signature, int offset, int nextInstructionOffset,
-                                               const char* section = "")
+    ISource2ModFunction* FromSignatureRelative(ISource2ModModule* pModule, const char* pszSignature, int nOffset, int nNextInstructionOffset,
+                                               const char* pszSection = "")
     {
-        return FromSignatureRelative(module, signature, offset, nextInstructionOffset, Source2ModFunctionTypes<F>(), section);
+        return FromSignatureRelative(pModule, pszSignature, nOffset, nNextInstructionOffset, Source2ModFunctionTypes<F>(), pszSection);
     }
 
     template <typename F>
-    ISource2ModFunction* FromSymbol(ISource2ModModule* module, const char* symbol)
+    ISource2ModFunction* FromSymbol(ISource2ModModule* pModule, const char* pszSymbol)
     {
-        return FromSymbol(module, symbol, Source2ModFunctionTypes<F>());
+        return FromSymbol(pModule, pszSymbol, Source2ModFunctionTypes<F>());
     }
 
     template <typename F>
-    ISource2ModFunction* FromVirtualTable(ISource2ModModule* module, const char* className, int index, const char* baseName = "")
+    ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, int nIndex, const char* pszBaseName = "")
     {
-        return FromVirtualTable(module, className, index, Source2ModFunctionTypes<F>(), baseName);
+        return FromVirtualTable(pModule, pszClassName, nIndex, Source2ModFunctionTypes<F>(), pszBaseName);
     }
 
     /// A virtual of one class's vtable: its slot and types from the method.
     template <typename M, std::enable_if_t<std::is_member_function_pointer_v<M>, int> = 0>
-    ISource2ModFunction* FromVirtualTable(ISource2ModModule* module, const char* className, M method, const char* baseName = "")
+    ISource2ModFunction* FromVirtualTable(ISource2ModModule* pModule, const char* pszClassName, M method, const char* pszBaseName = "")
     {
         const int index = KHook::GetVtableIndex(method);
-        return index < 0 ? nullptr : FromVirtualTable(module, className, index, Source2ModFunctionTypes<M>(), baseName);
+        return index < 0 ? nullptr : FromVirtualTable(pModule, pszClassName, index, Source2ModFunctionTypes<M>(), pszBaseName);
     }
 
     template <typename F>
-    ISource2ModFunction* FromDatamap(const char* className, const char* functionName)
+    ISource2ModFunction* FromDatamap(const char* pszClassName, const char* pszFunctionName)
     {
-        return FromDatamap(className, functionName, Source2ModFunctionTypes<F>());
+        return FromDatamap(pszClassName, pszFunctionName, Source2ModFunctionTypes<F>());
     }
 };
 
@@ -681,11 +681,11 @@ public:
  */
 template <typename Sig, typename... A>
 inline typename source2mod_functions_detail::Signature<Sig>::Return
-Source2ModCallFunction(ISource2ModFunctions* functions, ISource2ModFunction*& cache, const char* name, HookChain chain, A&&... args)
+Source2ModCallFunction(ISource2ModFunctions* pFunctions, ISource2ModFunction*& cache, const char* pszName, HookChain eChain, A&&... args)
 {
     using R = typename source2mod_functions_detail::Signature<Sig>::Return;
-    if (!cache && functions)
-        cache = functions->Find(name);
+    if (!cache && pFunctions)
+        cache = pFunctions->Find(pszName);
     if (!cache)
     {
         if constexpr (std::is_void_v<R>)
@@ -693,7 +693,7 @@ Source2ModCallFunction(ISource2ModFunctions* functions, ISource2ModFunction*& ca
         else
             return R{};
     }
-    if (chain == HookChain::Bypass)
+    if (eChain == HookChain::Bypass)
         return cache->template CallOriginal<Sig>(static_cast<A&&>(args)...);
     return cache->template Call<Sig>(static_cast<A&&>(args)...);
 }

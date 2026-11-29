@@ -150,14 +150,14 @@ public:
     CBaseEntity* GetObserverTarget();
 
 public:
-    static CBasePlayerController* New(const char* className)
+    static CBasePlayerController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBasePlayerController>(className);
+        return CBaseEntity::New<CBasePlayerController>(pszClassName);
     }
 
-    static CBasePlayerController* FromIndex(int iIndex)
+    static CBasePlayerController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlayerController>(iIndex);
+        return CBaseEntity::FromIndex<CBasePlayerController>(nIndex);
     }
 
     static CBasePlayerController* FromIndex(CEntityIndex index)

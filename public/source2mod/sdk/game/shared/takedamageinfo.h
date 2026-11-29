@@ -70,7 +70,7 @@ class CTakeDamageInfo
 
 public:
 	CTakeDamageInfo();
-	CTakeDamageInfo(CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t bitsDamageType);
+	CTakeDamageInfo(CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t eDamageType);
 	~CTakeDamageInfo();
 
 	// The game's object owns allocations (m_DestructibleHitGroupRequests, the

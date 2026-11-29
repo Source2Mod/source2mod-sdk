@@ -102,14 +102,14 @@ public:
     SCHEMA_FIELD(bool, m_bFirstTime);
 
 public:
-    static CEnvVolumetricFogController* New(const char* className)
+    static CEnvVolumetricFogController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvVolumetricFogController>(className);
+        return CBaseEntity::New<CEnvVolumetricFogController>(pszClassName);
     }
 
-    static CEnvVolumetricFogController* FromIndex(int iIndex)
+    static CEnvVolumetricFogController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvVolumetricFogController>(iIndex);
+        return CBaseEntity::FromIndex<CEnvVolumetricFogController>(nIndex);
     }
 
     static CEnvVolumetricFogController* FromIndex(CEntityIndex index)

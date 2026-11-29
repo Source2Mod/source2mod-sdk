@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnNotFacingLookat);
 
 public:
-    static CPointAngleSensor* New(const char* className)
+    static CPointAngleSensor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointAngleSensor>(className);
+        return CBaseEntity::New<CPointAngleSensor>(pszClassName);
     }
 
-    static CPointAngleSensor* FromIndex(int iIndex)
+    static CPointAngleSensor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointAngleSensor>(iIndex);
+        return CBaseEntity::FromIndex<CPointAngleSensor>(nIndex);
     }
 
     static CPointAngleSensor* FromIndex(CEntityIndex index)

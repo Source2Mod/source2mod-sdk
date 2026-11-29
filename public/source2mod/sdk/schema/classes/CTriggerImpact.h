@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(float, m_flViewkick);
 
 public:
-    static CTriggerImpact* New(const char* className)
+    static CTriggerImpact* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerImpact>(className);
+        return CBaseEntity::New<CTriggerImpact>(pszClassName);
     }
 
-    static CTriggerImpact* FromIndex(int iIndex)
+    static CTriggerImpact* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerImpact>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerImpact>(nIndex);
     }
 
     static CTriggerImpact* FromIndex(CEntityIndex index)

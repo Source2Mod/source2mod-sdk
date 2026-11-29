@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD_POINTER(CHandle<CBaseEntity>, m_hFilter);
 
 public:
-    static CFilterMultiple* New(const char* className)
+    static CFilterMultiple* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterMultiple>(className);
+        return CBaseEntity::New<CFilterMultiple>(pszClassName);
     }
 
-    static CFilterMultiple* FromIndex(int iIndex)
+    static CFilterMultiple* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterMultiple>(iIndex);
+        return CBaseEntity::FromIndex<CFilterMultiple>(nIndex);
     }
 
     static CFilterMultiple* FromIndex(CEntityIndex index)

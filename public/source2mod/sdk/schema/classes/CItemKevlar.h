@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CItemKevlar* New(const char* className)
+    static CItemKevlar* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemKevlar>(className);
+        return CBaseEntity::New<CItemKevlar>(pszClassName);
     }
 
-    static CItemKevlar* FromIndex(int iIndex)
+    static CItemKevlar* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemKevlar>(iIndex);
+        return CBaseEntity::FromIndex<CItemKevlar>(nIndex);
     }
 
     static CItemKevlar* FromIndex(CEntityIndex index)

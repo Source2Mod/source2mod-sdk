@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCTextureBase>, m_hTextureOverride);
 
 public:
-    static CEnvParticleGlow* New(const char* className)
+    static CEnvParticleGlow* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvParticleGlow>(className);
+        return CBaseEntity::New<CEnvParticleGlow>(pszClassName);
     }
 
-    static CEnvParticleGlow* FromIndex(int iIndex)
+    static CEnvParticleGlow* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvParticleGlow>(iIndex);
+        return CBaseEntity::FromIndex<CEnvParticleGlow>(nIndex);
     }
 
     static CEnvParticleGlow* FromIndex(CEntityIndex index)

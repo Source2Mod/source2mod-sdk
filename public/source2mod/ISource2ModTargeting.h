@@ -119,28 +119,28 @@ public:
      * @brief Finds the players a pattern means.
      *
      * @param caller  Who is targeting (immunity, @me, @aim); -1 for the console.
-     * @param flags   SOURCE2MOD_TARGET_* filters.
+     * @param nFlags   SOURCE2MOD_TARGET_* filters.
      * @param targets Filled with the players, in slot order.
-     * @param name    How to name them (optional).
+     * @param pName    How to name them (optional).
      * @return The number of players, or a SOURCE2MOD_TARGET_* error (<= 0).
      */
-    virtual int ProcessTargetString(const char* pattern, CPlayerSlot caller, int flags,
-                                    std::vector<CPlayerSlot>& targets, Source2ModTargetName* name = nullptr) = 0;
+    virtual int ProcessTargetString(const char* pszPattern, CPlayerSlot caller, int nFlags,
+                                    std::vector<CPlayerSlot>& targets, Source2ModTargetName* pName = nullptr) = 0;
 
     /// One player, or an error: ProcessTargetString with NO_MULTI.
-    virtual int FindTarget(const char* pattern, CPlayerSlot caller, int flags, CPlayerSlot& target) = 0;
+    virtual int FindTarget(const char* pszPattern, CPlayerSlot caller, int nFlags, CPlayerSlot& target) = 0;
 
     /// The phrase (in common.phrases) for an error: "No matching client", ...
-    virtual const char* GetTargetErrorPhrase(int error) = 0;
+    virtual const char* GetTargetErrorPhrase(int nError) = 0;
     /// The same in English, for a reply that is not translated.
-    virtual const char* GetTargetErrorText(int error) = 0;
+    virtual const char* GetTargetErrorText(int nError) = 0;
 
     /**
      * @brief Adds "@<name>". @p phrase names the targets ("all admins").
      * @return An id for RemoveTargetFilter, 0 when the name is taken.
      */
-    virtual Source2ModTargetFilterId AddTargetFilter(const char* name, Source2ModTargetFilter filter, const char* phrase, bool phraseIsTranslation) = 0;
-    virtual bool RemoveTargetFilter(Source2ModTargetFilterId id) = 0;
+    virtual Source2ModTargetFilterId AddTargetFilter(const char* pszName, Source2ModTargetFilter filter, const char* pszPhrase, bool bPhraseIsTranslation) = 0;
+    virtual bool RemoveTargetFilter(Source2ModTargetFilterId nId) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_TARGETING_H

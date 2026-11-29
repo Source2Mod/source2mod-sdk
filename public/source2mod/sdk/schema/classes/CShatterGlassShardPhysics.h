@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(bool, m_bTouchedByPlayer);
 
 public:
-    static CShatterGlassShardPhysics* New(const char* className)
+    static CShatterGlassShardPhysics* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CShatterGlassShardPhysics>(className);
+        return CBaseEntity::New<CShatterGlassShardPhysics>(pszClassName);
     }
 
-    static CShatterGlassShardPhysics* FromIndex(int iIndex)
+    static CShatterGlassShardPhysics* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CShatterGlassShardPhysics>(iIndex);
+        return CBaseEntity::FromIndex<CShatterGlassShardPhysics>(nIndex);
     }
 
     static CShatterGlassShardPhysics* FromIndex(CEntityIndex index)

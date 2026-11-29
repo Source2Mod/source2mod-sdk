@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPathCornerCrash* New(const char* className)
+    static CPathCornerCrash* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathCornerCrash>(className);
+        return CBaseEntity::New<CPathCornerCrash>(pszClassName);
     }
 
-    static CPathCornerCrash* FromIndex(int iIndex)
+    static CPathCornerCrash* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathCornerCrash>(iIndex);
+        return CBaseEntity::FromIndex<CPathCornerCrash>(nIndex);
     }
 
     static CPathCornerCrash* FromIndex(CEntityIndex index)

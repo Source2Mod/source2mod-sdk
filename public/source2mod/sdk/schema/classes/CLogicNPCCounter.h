@@ -105,14 +105,14 @@ public:
     SCHEMA_FIELD(float, m_flDefaultDist_3);
 
 public:
-    static CLogicNPCCounter* New(const char* className)
+    static CLogicNPCCounter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicNPCCounter>(className);
+        return CBaseEntity::New<CLogicNPCCounter>(pszClassName);
     }
 
-    static CLogicNPCCounter* FromIndex(int iIndex)
+    static CLogicNPCCounter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNPCCounter>(iIndex);
+        return CBaseEntity::FromIndex<CLogicNPCCounter>(nIndex);
     }
 
     static CLogicNPCCounter* FromIndex(CEntityIndex index)

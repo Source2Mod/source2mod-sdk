@@ -77,14 +77,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nBombSiteDesignation);
 
 public:
-    static CBombTarget* New(const char* className)
+    static CBombTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBombTarget>(className);
+        return CBaseEntity::New<CBombTarget>(pszClassName);
     }
 
-    static CBombTarget* FromIndex(int iIndex)
+    static CBombTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBombTarget>(iIndex);
+        return CBaseEntity::FromIndex<CBombTarget>(nIndex);
     }
 
     static CBombTarget* FromIndex(CEntityIndex index)

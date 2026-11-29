@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(Vector, m_vTangentSpaceAnchorAtTransitionStart);
 
 public:
-    static CSplineConstraint* New(const char* className)
+    static CSplineConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSplineConstraint>(className);
+        return CBaseEntity::New<CSplineConstraint>(pszClassName);
     }
 
-    static CSplineConstraint* FromIndex(int iIndex)
+    static CSplineConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSplineConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CSplineConstraint>(nIndex);
     }
 
     static CSplineConstraint* FromIndex(CEntityIndex index)

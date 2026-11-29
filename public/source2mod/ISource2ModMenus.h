@@ -273,10 +273,10 @@ public:
     /**
      * @brief Constructs a menu.
      *
-     * @param title Menu title
+     * @param strTitle Menu title
      */
-    explicit IBaseMenu(std::string title)
-        : title_(std::move(title))
+    explicit IBaseMenu(std::string strTitle)
+        : title_(std::move(strTitle))
     {
     }
 
@@ -316,11 +316,11 @@ public:
 
     /// Options a page, 1-6 (keys 7, 8, 9 are Back, Next, Exit); default 5.
     int GetItemsPerPage() const { return itemsPerPage_; }
-    void SetItemsPerPage(int count) { itemsPerPage_ = count < 1 ? 1 : (count > 6 ? 6 : count); }
+    void SetItemsPerPage(int nCount) { itemsPerPage_ = nCount < 1 ? 1 : (nCount > 6 ? 6 : nCount); }
 
     /// Seconds after which the menu closes (MenuEndReason::Timeout); 0 = never.
     int GetTimeout() const { return timeout_; }
-    void SetTimeout(int seconds) { timeout_ = seconds > 0 ? seconds : 0; }
+    void SetTimeout(int nSeconds) { timeout_ = nSeconds > 0 ? nSeconds : 0; }
 
     /// A title worked out per player (what the default DisplayTitle shows).
     void SetDynamicTitle(std::function<std::string(CCSPlayerController*)> title) { dynamicTitle_ = std::move(title); }
@@ -332,43 +332,43 @@ public:
      * @brief The title shown to a player. Override for a title of your own;
      *        the default is the dynamic title if set, else Title().
      */
-    virtual std::string DisplayTitle(CCSPlayerController* player)
+    virtual std::string DisplayTitle(CCSPlayerController* pPlayer)
     {
-        return dynamicTitle_ ? dynamicTitle_(player) : title_;
+        return dynamicTitle_ ? dynamicTitle_(pPlayer) : title_;
     }
 
     /**
      * @brief An option was picked (not a submenu, not text). The default runs
      *        its OnSelect. @p index is its index in Options().
      */
-    virtual void OnOptionSelected(CCSPlayerController* player, ChatMenuOption& option, int index)
+    virtual void OnOptionSelected(CCSPlayerController* pPlayer, ChatMenuOption& option, int nIndex)
     {
         if (option.OnSelect)
-            option.OnSelect(player, option);
+            option.OnSelect(pPlayer, option);
     }
 
     /**
      * @brief The menu (opened as the root) went away for a player. The default
      *        calls the end handler. Not called when the owning plugin unloads.
      */
-    virtual void OnMenuEnd(CCSPlayerController* player, MenuEndReason reason)
+    virtual void OnMenuEnd(CCSPlayerController* pPlayer, MenuEndReason eReason)
     {
         if (endHandler_)
-            endHandler_(player, reason);
+            endHandler_(pPlayer, eReason);
     }
 
     /// An option that opens @p submenu.
-    ChatMenuOption& AddSubmenu(std::string display, IBaseMenu* submenu, bool disabled = false)
+    ChatMenuOption& AddSubmenu(std::string strDisplay, IBaseMenu* pSubmenu, bool bDisabled = false)
     {
-        ChatMenuOption& opt = AddMenuOption(std::move(display), nullptr, disabled);
-        opt.Submenu = submenu;
+        ChatMenuOption& opt = AddMenuOption(std::move(strDisplay), nullptr, bDisabled);
+        opt.Submenu = pSubmenu;
         return opt;
     }
 
     /// A line of text that cannot be picked and takes no number.
-    ChatMenuOption& AddText(std::string text)
+    ChatMenuOption& AddText(std::string strText)
     {
-        ChatMenuOption& opt = AddMenuOption(std::move(text), nullptr);
+        ChatMenuOption& opt = AddMenuOption(std::move(strText), nullptr);
         opt.IsText = true;
         return opt;
     }
@@ -397,13 +397,13 @@ public:
      * @return Reference to created option
      */
     ChatMenuOption& AddMenuOption(
-        std::string display,
+        std::string strDisplay,
         std::function<void(CCSPlayerController*, ChatMenuOption&)> onSelect,
-        bool disabled = false)
+        bool bDisabled = false)
     {
         options_.push_back(ChatMenuOption{
-            .Text = std::move(display),
-            .Disabled = disabled,
+            .Text = std::move(strDisplay),
+            .Disabled = bDisabled,
             .OnSelect = std::move(onSelect)
         });
         return options_.back();
@@ -412,19 +412,19 @@ public:
     /**
      * @brief Adds a menu option with cooldown support.
      *
-     * @param optionText Display text
+     * @param strOptionText Display text
      * @param action Callback executed on selection
-     * @param disabled Whether option is disabled
-     * @param close Whether menu closes after select
+     * @param bDisabled Whether option is disabled
+     * @param bClose Whether menu closes after select
      * @param disabledEvaluator Optional dynamic disabled evaluator
      *
      * @return Reference to created option
      */
     ChatMenuOption& AddMenuOptionWithCooldown(
-        std::string optionText,
+        std::string strOptionText,
         std::function<void(CCSPlayerController*, ChatMenuOption&)> action,
-        bool disabled = false,
-        bool close = true,
+        bool bDisabled = false,
+        bool bClose = true,
         std::function<bool(CCSPlayerController*)> disabledEvaluator = nullptr);
 
     /**
@@ -480,10 +480,10 @@ public:
     /**
      * @brief Handles key press input.
      *
-     * @param player Player who triggered input
-     * @param key Pressed key (1-9)
+     * @param pPlayer Player who triggered input
+     * @param nKey Pressed key (1-9)
      */
-    virtual void OnKeyPress(CCSPlayerController* player, int key) = 0;
+    virtual void OnKeyPress(CCSPlayerController* pPlayer, int nKey) = 0;
 
     /**
      * @brief Resets menu state.
@@ -534,7 +534,7 @@ public:
      * @brief The menu is going away for this player, just before Destroy();
      *        not called when the owning plugin unloads. (ISource2ModMenus006)
      */
-    virtual void OnEnd(MenuEndReason reason) {}
+    virtual void OnEnd(MenuEndReason eReason) {}
 
     /**
      * @brief The number keys the menu does something with right now, as a
@@ -563,11 +563,11 @@ protected:
     /**
      * @brief Constructs menu instance.
      *
-     * @param player Owning player
-     * @param menu Menu definition
+     * @param pPlayer Owning player
+     * @param pMenu Menu definition
      */
-    IMenuInstance(CCSPlayerController* player, IMenu* menu)
-        : player_(player), menu_(menu)
+    IMenuInstance(CCSPlayerController* pPlayer, IMenu* pMenu)
+        : player_(pPlayer), menu_(pMenu)
     {
     }
 
@@ -656,10 +656,10 @@ public:
     /**
      * @brief Constructs center HTML menu.
      *
-     * @param title Menu title
+     * @param strTitle Menu title
      */
-    explicit CenterHtmlMenu(std::string title)
-        : IBaseMenu(title)
+    explicit CenterHtmlMenu(std::string strTitle)
+        : IBaseMenu(strTitle)
     {
         SetExitButton(true);
     }
@@ -690,38 +690,38 @@ public:
      * @brief Opens a CenterHtmlMenu for a player.
      *
      * @param owner Plugin the menu belongs to
-     * @param player Target player
-     * @param menu Menu to open
+     * @param pPlayer Target player
+     * @param pMenu Menu to open
      *
      * @note Closed for you if the owning plugin unloads while it is open. The
      *       menu object and its option handlers live inside that plugin's
      *       library, and the next key press would go looking for them there.
      */
-    virtual void OpenCenterHtmlMenu(CCSPlayerController* player, CenterHtmlMenu* menu) = 0;
+    virtual void OpenCenterHtmlMenu(CCSPlayerController* pPlayer, CenterHtmlMenu* pMenu) = 0;
 
     /**
      * @brief Gets active menu instance for player.
      *
-     * @param player Target player
+     * @param pPlayer Target player
      *
      * @return Pointer to active menu instance or nullptr
      */
-    virtual IMenuInstance* GetActiveMenu(CCSPlayerController* player) = 0;
+    virtual IMenuInstance* GetActiveMenu(CCSPlayerController* pPlayer) = 0;
 
     /**
      * @brief Closes active menu for player.
      *
-     * @param player Target player
+     * @param pPlayer Target player
      */
-    virtual void CloseActiveMenu(CCSPlayerController* player) = 0;
+    virtual void CloseActiveMenu(CCSPlayerController* pPlayer) = 0;
 
     /**
      * @brief Handles key press input.
      *
-     * @param player Player who pressed key
-     * @param key Pressed key (1-9)
+     * @param pPlayer Player who pressed key
+     * @param nKey Pressed key (1-9)
      */
-    virtual void OnKeyPress(CCSPlayerController* player, int key) = 0;
+    virtual void OnKeyPress(CCSPlayerController* pPlayer, int nKey) = 0;
 
     /**
      * @brief Opens a menu instance another library built.
@@ -732,14 +732,14 @@ public:
      * own (a HUD menu, say) serves them this way.
      *
      * @param owner    Plugin the menu belongs to (whose unload closes it)
-     * @param player   Target player
-     * @param instance Built with new by the caller; the core owns it from here
+     * @param pPlayer   Target player
+     * @param pInstance Built with new by the caller; the core owns it from here
      */
-    virtual void OpenMenu(CCSPlayerController* player, IMenuInstance* instance) = 0;
+    virtual void OpenMenu(CCSPlayerController* pPlayer, IMenuInstance* pInstance) = 0;
 
     /// OpenMenu() on behalf of another plugin: the menu goes when @p owner
     /// unloads (a menu library opening what its callers built).
-    virtual void OpenMenuFor(ISource2ModPlugin* owner, CCSPlayerController* player, IMenuInstance* instance) = 0;
+    virtual void OpenMenuFor(ISource2ModPlugin* pOwner, CCSPlayerController* pPlayer, IMenuInstance* pInstance) = 0;
 
     /* =========================
     ISource2ModMenus006
@@ -750,13 +750,13 @@ public:
      *        submenu they are in (MenuEndReason::Closed). Call it before
      *        destroying a menu that may be open.
      */
-    virtual void CloseMenu(IMenu* menu) = 0;
+    virtual void CloseMenu(IMenu* pMenu) = 0;
 
     /// Whether @p player has @p menu open, as the root or as the submenu they are in or came through.
-    virtual bool IsMenuOpen(CCSPlayerController* player, IMenu* menu) = 0;
+    virtual bool IsMenuOpen(CCSPlayerController* pPlayer, IMenu* pMenu) = 0;
 
     /// The menu @p player is looking at (the submenu they are in), or nullptr.
-    virtual IMenu* GetOpenMenu(CCSPlayerController* player) = 0;
+    virtual IMenu* GetOpenMenu(CCSPlayerController* pPlayer) = 0;
 
     /* =========================
     ISource2ModMenus009
@@ -768,8 +768,8 @@ public:
      *        the "1".."9" commands, for someone whose number keys stay weapon
      *        switches. Lasts until they disconnect.
      */
-    virtual void SetKeyWeapons(CCSPlayerController* player, bool enabled) = 0;
-    virtual bool GetKeyWeapons(CCSPlayerController* player) = 0;
+    virtual void SetKeyWeapons(CCSPlayerController* pPlayer, bool bEnabled) = 0;
+    virtual bool GetKeyWeapons(CCSPlayerController* pPlayer) = 0;
 };
 
 #define OPEN_CENTER_HTML_MENU(player, menu)  g_pSource2ModMenus->OpenCenterHtmlMenu(player, menu)

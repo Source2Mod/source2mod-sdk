@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_destination);
 
 public:
-    static CFootstepControl* New(const char* className)
+    static CFootstepControl* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFootstepControl>(className);
+        return CBaseEntity::New<CFootstepControl>(pszClassName);
     }
 
-    static CFootstepControl* FromIndex(int iIndex)
+    static CFootstepControl* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFootstepControl>(iIndex);
+        return CBaseEntity::FromIndex<CFootstepControl>(nIndex);
     }
 
     static CFootstepControl* FromIndex(CEntityIndex index)

@@ -77,14 +77,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszTargetName);
 
 public:
-    static CSkyCameraVolume* New(const char* className)
+    static CSkyCameraVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSkyCameraVolume>(className);
+        return CBaseEntity::New<CSkyCameraVolume>(pszClassName);
     }
 
-    static CSkyCameraVolume* FromIndex(int iIndex)
+    static CSkyCameraVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSkyCameraVolume>(iIndex);
+        return CBaseEntity::FromIndex<CSkyCameraVolume>(nIndex);
     }
 
     static CSkyCameraVolume* FromIndex(CEntityIndex index)

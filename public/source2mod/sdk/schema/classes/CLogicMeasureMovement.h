@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nMeasureType);
 
 public:
-    static CLogicMeasureMovement* New(const char* className)
+    static CLogicMeasureMovement* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicMeasureMovement>(className);
+        return CBaseEntity::New<CLogicMeasureMovement>(pszClassName);
     }
 
-    static CLogicMeasureMovement* FromIndex(int iIndex)
+    static CLogicMeasureMovement* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicMeasureMovement>(iIndex);
+        return CBaseEntity::FromIndex<CLogicMeasureMovement>(nIndex);
     }
 
     static CLogicMeasureMovement* FromIndex(CEntityIndex index)

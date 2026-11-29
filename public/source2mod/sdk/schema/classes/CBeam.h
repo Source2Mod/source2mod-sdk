@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nDissolveType);
 
 public:
-    static CBeam* New(const char* className)
+    static CBeam* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBeam>(className);
+        return CBaseEntity::New<CBeam>(pszClassName);
     }
 
-    static CBeam* FromIndex(int iIndex)
+    static CBeam* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBeam>(iIndex);
+        return CBaseEntity::FromIndex<CBeam>(nIndex);
     }
 
     static CBeam* FromIndex(CEntityIndex index)

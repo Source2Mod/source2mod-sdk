@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(bool, m_bShouldDeleteAttachedActivationRecord);
 
 public:
-    static CRagdollPropAttached* New(const char* className)
+    static CRagdollPropAttached* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollPropAttached>(className);
+        return CBaseEntity::New<CRagdollPropAttached>(pszClassName);
     }
 
-    static CRagdollPropAttached* FromIndex(int iIndex)
+    static CRagdollPropAttached* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollPropAttached>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollPropAttached>(nIndex);
     }
 
     static CRagdollPropAttached* FromIndex(CEntityIndex index)

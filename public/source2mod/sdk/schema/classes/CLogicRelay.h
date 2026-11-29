@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(bool, m_bPassthoughCaller);
 
 public:
-    static CLogicRelay* New(const char* className)
+    static CLogicRelay* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicRelay>(className);
+        return CBaseEntity::New<CLogicRelay>(pszClassName);
     }
 
-    static CLogicRelay* FromIndex(int iIndex)
+    static CLogicRelay* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicRelay>(iIndex);
+        return CBaseEntity::FromIndex<CLogicRelay>(nIndex);
     }
 
     static CLogicRelay* FromIndex(CEntityIndex index)

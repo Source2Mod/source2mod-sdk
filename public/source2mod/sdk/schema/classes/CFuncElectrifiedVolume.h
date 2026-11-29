@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszEffectSource);
 
 public:
-    static CFuncElectrifiedVolume* New(const char* className)
+    static CFuncElectrifiedVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncElectrifiedVolume>(className);
+        return CBaseEntity::New<CFuncElectrifiedVolume>(pszClassName);
     }
 
-    static CFuncElectrifiedVolume* FromIndex(int iIndex)
+    static CFuncElectrifiedVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncElectrifiedVolume>(iIndex);
+        return CBaseEntity::FromIndex<CFuncElectrifiedVolume>(nIndex);
     }
 
     static CFuncElectrifiedVolume* FromIndex(CEntityIndex index)

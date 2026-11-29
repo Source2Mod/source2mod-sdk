@@ -191,14 +191,14 @@ public:
     void PostThink(HookChain eChain = HookChain::Run);
 
 public:
-    static CCSPlayerPawn* New(const char* className)
+    static CCSPlayerPawn* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSPlayerPawn>(className);
+        return CBaseEntity::New<CCSPlayerPawn>(pszClassName);
     }
 
-    static CCSPlayerPawn* FromIndex(int iIndex)
+    static CCSPlayerPawn* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerPawn>(iIndex);
+        return CBaseEntity::FromIndex<CCSPlayerPawn>(nIndex);
     }
 
     static CCSPlayerPawn* FromIndex(CEntityIndex index)

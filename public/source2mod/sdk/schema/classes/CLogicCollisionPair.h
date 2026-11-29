@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(bool, m_allowMissing);
 
 public:
-    static CLogicCollisionPair* New(const char* className)
+    static CLogicCollisionPair* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicCollisionPair>(className);
+        return CBaseEntity::New<CLogicCollisionPair>(pszClassName);
     }
 
-    static CLogicCollisionPair* FromIndex(int iIndex)
+    static CLogicCollisionPair* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCollisionPair>(iIndex);
+        return CBaseEntity::FromIndex<CLogicCollisionPair>(nIndex);
     }
 
     static CLogicCollisionPair* FromIndex(CEntityIndex index)

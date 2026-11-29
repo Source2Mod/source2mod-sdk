@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(float, m_flWindMapMax);
 
 public:
-    static CSoundOpvarSetOBBWindEntity* New(const char* className)
+    static CSoundOpvarSetOBBWindEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetOBBWindEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetOBBWindEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetOBBWindEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetOBBWindEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetOBBWindEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetOBBWindEntity>(nIndex);
     }
 
     static CSoundOpvarSetOBBWindEntity* FromIndex(CEntityIndex index)

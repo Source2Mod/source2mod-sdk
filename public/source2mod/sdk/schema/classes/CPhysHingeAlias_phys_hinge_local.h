@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPhysHingeAlias_phys_hinge_local* New(const char* className)
+    static CPhysHingeAlias_phys_hinge_local* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysHingeAlias_phys_hinge_local>(className);
+        return CBaseEntity::New<CPhysHingeAlias_phys_hinge_local>(pszClassName);
     }
 
-    static CPhysHingeAlias_phys_hinge_local* FromIndex(int iIndex)
+    static CPhysHingeAlias_phys_hinge_local* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysHingeAlias_phys_hinge_local>(iIndex);
+        return CBaseEntity::FromIndex<CPhysHingeAlias_phys_hinge_local>(nIndex);
     }
 
     static CPhysHingeAlias_phys_hinge_local* FromIndex(CEntityIndex index)

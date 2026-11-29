@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoTargetServerOnly* New(const char* className)
+    static CInfoTargetServerOnly* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoTargetServerOnly>(className);
+        return CBaseEntity::New<CInfoTargetServerOnly>(pszClassName);
     }
 
-    static CInfoTargetServerOnly* FromIndex(int iIndex)
+    static CInfoTargetServerOnly* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoTargetServerOnly>(iIndex);
+        return CBaseEntity::FromIndex<CInfoTargetServerOnly>(nIndex);
     }
 
     static CInfoTargetServerOnly* FromIndex(CEntityIndex index)

@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_flDangerousTime);
 
 public:
-    static CLogicActiveAutosave* New(const char* className)
+    static CLogicActiveAutosave* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicActiveAutosave>(className);
+        return CBaseEntity::New<CLogicActiveAutosave>(pszClassName);
     }
 
-    static CLogicActiveAutosave* FromIndex(int iIndex)
+    static CLogicActiveAutosave* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicActiveAutosave>(iIndex);
+        return CBaseEntity::FromIndex<CLogicActiveAutosave>(nIndex);
     }
 
     static CLogicActiveAutosave* FromIndex(CEntityIndex index)

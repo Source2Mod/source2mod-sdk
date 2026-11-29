@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnInternalTestVoid);
 
 public:
-    static CTestPulseIO* New(const char* className)
+    static CTestPulseIO* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTestPulseIO>(className);
+        return CBaseEntity::New<CTestPulseIO>(pszClassName);
     }
 
-    static CTestPulseIO* FromIndex(int iIndex)
+    static CTestPulseIO* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTestPulseIO>(iIndex);
+        return CBaseEntity::FromIndex<CTestPulseIO>(nIndex);
     }
 
     static CTestPulseIO* FromIndex(CEntityIndex index)

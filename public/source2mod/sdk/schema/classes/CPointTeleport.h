@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(bool, m_bTeleportUseCurrentAngle);
 
 public:
-    static CPointTeleport* New(const char* className)
+    static CPointTeleport* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointTeleport>(className);
+        return CBaseEntity::New<CPointTeleport>(pszClassName);
     }
 
-    static CPointTeleport* FromIndex(int iIndex)
+    static CPointTeleport* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointTeleport>(iIndex);
+        return CBaseEntity::FromIndex<CPointTeleport>(nIndex);
     }
 
     static CPointTeleport* FromIndex(CEntityIndex index)

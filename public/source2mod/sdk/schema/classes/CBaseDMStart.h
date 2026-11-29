@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_Master);
 
 public:
-    static CBaseDMStart* New(const char* className)
+    static CBaseDMStart* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseDMStart>(className);
+        return CBaseEntity::New<CBaseDMStart>(pszClassName);
     }
 
-    static CBaseDMStart* FromIndex(int iIndex)
+    static CBaseDMStart* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseDMStart>(iIndex);
+        return CBaseEntity::FromIndex<CBaseDMStart>(nIndex);
     }
 
     static CBaseDMStart* FromIndex(CEntityIndex index)

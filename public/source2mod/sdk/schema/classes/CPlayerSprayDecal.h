@@ -80,14 +80,14 @@ public:
     SCHEMA_FIELD_POINTER(uint8_t, m_ubSignature);
 
 public:
-    static CPlayerSprayDecal* New(const char* className)
+    static CPlayerSprayDecal* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPlayerSprayDecal>(className);
+        return CBaseEntity::New<CPlayerSprayDecal>(pszClassName);
     }
 
-    static CPlayerSprayDecal* FromIndex(int iIndex)
+    static CPlayerSprayDecal* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerSprayDecal>(iIndex);
+        return CBaseEntity::FromIndex<CPlayerSprayDecal>(nIndex);
     }
 
     static CPlayerSprayDecal* FromIndex(CEntityIndex index)

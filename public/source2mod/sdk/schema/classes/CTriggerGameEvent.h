@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlString, m_strTriggerID);
 
 public:
-    static CTriggerGameEvent* New(const char* className)
+    static CTriggerGameEvent* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerGameEvent>(className);
+        return CBaseEntity::New<CTriggerGameEvent>(pszClassName);
     }
 
-    static CTriggerGameEvent* FromIndex(int iIndex)
+    static CTriggerGameEvent* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerGameEvent>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerGameEvent>(nIndex);
     }
 
     static CTriggerGameEvent* FromIndex(CEntityIndex index)

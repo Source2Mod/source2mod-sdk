@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CTriggerHostageReset* New(const char* className)
+    static CTriggerHostageReset* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerHostageReset>(className);
+        return CBaseEntity::New<CTriggerHostageReset>(pszClassName);
     }
 
-    static CTriggerHostageReset* FromIndex(int iIndex)
+    static CTriggerHostageReset* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerHostageReset>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerHostageReset>(nIndex);
     }
 
     static CTriggerHostageReset* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nState);
 
 public:
-    static CFuncWall* New(const char* className)
+    static CFuncWall* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncWall>(className);
+        return CBaseEntity::New<CFuncWall>(pszClassName);
     }
 
-    static CFuncWall* FromIndex(int iIndex)
+    static CFuncWall* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWall>(iIndex);
+        return CBaseEntity::FromIndex<CFuncWall>(nIndex);
     }
 
     static CFuncWall* FromIndex(CEntityIndex index)

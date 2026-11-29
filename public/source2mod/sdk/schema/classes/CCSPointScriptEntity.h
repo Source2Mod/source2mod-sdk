@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CCSPointScriptEntity* New(const char* className)
+    static CCSPointScriptEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSPointScriptEntity>(className);
+        return CBaseEntity::New<CCSPointScriptEntity>(pszClassName);
     }
 
-    static CCSPointScriptEntity* FromIndex(int iIndex)
+    static CCSPointScriptEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSPointScriptEntity>(iIndex);
+        return CBaseEntity::FromIndex<CCSPointScriptEntity>(nIndex);
     }
 
     static CCSPointScriptEntity* FromIndex(CEntityIndex index)

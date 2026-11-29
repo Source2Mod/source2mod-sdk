@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(bool, m_bOnChangeLevelFired);
 
 public:
-    static CChangeLevel* New(const char* className)
+    static CChangeLevel* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CChangeLevel>(className);
+        return CBaseEntity::New<CChangeLevel>(pszClassName);
     }
 
-    static CChangeLevel* FromIndex(int iIndex)
+    static CChangeLevel* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CChangeLevel>(iIndex);
+        return CBaseEntity::FromIndex<CChangeLevel>(nIndex);
     }
 
     static CChangeLevel* FromIndex(CEntityIndex index)

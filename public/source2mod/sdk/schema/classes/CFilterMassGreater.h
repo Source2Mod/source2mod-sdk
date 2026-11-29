@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_fFilterMass);
 
 public:
-    static CFilterMassGreater* New(const char* className)
+    static CFilterMassGreater* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterMassGreater>(className);
+        return CBaseEntity::New<CFilterMassGreater>(pszClassName);
     }
 
-    static CFilterMassGreater* FromIndex(int iIndex)
+    static CFilterMassGreater* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterMassGreater>(iIndex);
+        return CBaseEntity::FromIndex<CFilterMassGreater>(nIndex);
     }
 
     static CFilterMassGreater* FromIndex(CEntityIndex index)

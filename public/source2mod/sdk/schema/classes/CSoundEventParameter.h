@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flFloatValue);
 
 public:
-    static CSoundEventParameter* New(const char* className)
+    static CSoundEventParameter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventParameter>(className);
+        return CBaseEntity::New<CSoundEventParameter>(pszClassName);
     }
 
-    static CSoundEventParameter* FromIndex(int iIndex)
+    static CSoundEventParameter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventParameter>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventParameter>(nIndex);
     }
 
     static CSoundEventParameter* FromIndex(CEntityIndex index)

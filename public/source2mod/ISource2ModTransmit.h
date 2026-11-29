@@ -138,7 +138,7 @@ public:
     /**
      * @brief Whether the entity is currently in the set.
      */
-    virtual bool IsTransmitting(int entityIndex) const = 0;
+    virtual bool IsTransmitting(int nEntityIndex) const = 0;
 
     /**
      * @brief Takes an entity out of the set, and lets the client keep track
@@ -148,14 +148,14 @@ public:
      * makes the client forget the entity, and retransmitting it afterwards
      * crashes the client on "missing client entity".
      */
-    virtual void BlockTransmit(int entityIndex) = 0;
-    virtual void BlockTransmit(CEntityInstance* entity) = 0;
+    virtual void BlockTransmit(int nEntityIndex) = 0;
+    virtual void BlockTransmit(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Puts an entity (back) into the set.
      */
-    virtual void AllowTransmit(int entityIndex) = 0;
-    virtual void AllowTransmit(CEntityInstance* entity) = 0;
+    virtual void AllowTransmit(int nEntityIndex) = 0;
+    virtual void AllowTransmit(CEntityInstance* pEntity) = 0;
 
     /* =========================
     Raw access
@@ -223,22 +223,22 @@ public:
      * is applied to whatever pawn it is driving. Pawns are refused.
      *
      * @param owner          Plugin ID that owns the hook
-     * @param entity         Entity to hook
-     * @param defaultVisible Whether viewers see it until told otherwise. false
+     * @param pEntity         Entity to hook
+     * @param bDefaultVisible Whether viewers see it until told otherwise. false
      *                       is for "personal" entities: hidden from everybody,
      *                       then SetVisible(entity, ownerSlot, true).
      *
      * @return false when the entity is a pawn, already hooked, or about to be
      *         deleted.
      */
-    virtual bool HookEntity(CEntityInstance* entity, bool defaultVisible = true) = 0;
+    virtual bool HookEntity(CEntityInstance* pEntity, bool bDefaultVisible = true) = 0;
 
     /**
      * @brief Forgets an entity: sent as the engine decides from now on.
      */
-    virtual void UnhookEntity(CEntityInstance* entity) = 0;
+    virtual void UnhookEntity(CEntityInstance* pEntity) = 0;
 
-    virtual bool IsEntityHooked(CEntityInstance* entity) = 0;
+    virtual bool IsEntityHooked(CEntityInstance* pEntity) = 0;
 
     /* =========================
     Visibility
@@ -247,49 +247,49 @@ public:
     /**
      * @brief Shows or hides a hooked entity for one viewer.
      *
-     * @param entity  Hooked entity
+     * @param pEntity  Hooked entity
      * @param viewer  The player it is shown to / hidden from
-     * @param visible false hides it on @p channel; true withdraws that
+     * @param bVisible false hides it on @p channel; true withdraws that
      *                channel's objection, and for an entity hidden by
      *                default also marks the viewer as allowed
-     * @param channel Channel 0..TRANSMIT_MAX_CHANNELS-1, or
+     * @param nChannel Channel 0..TRANSMIT_MAX_CHANNELS-1, or
      *                TRANSMIT_CHANNEL_ALL for every channel at once
      *
      * @return false when the entity is not hooked.
      */
-    virtual bool SetVisible(CEntityInstance* entity, CPlayerSlot viewer, bool visible, int channel = 0) = 0;
+    virtual bool SetVisible(CEntityInstance* pEntity, CPlayerSlot viewer, bool bVisible, int nChannel = 0) = 0;
 
     /**
      * @brief SetVisible() for every player slot at once.
      */
-    virtual bool SetVisibleToAll(CEntityInstance* entity, bool visible, int channel = 0) = 0;
+    virtual bool SetVisibleToAll(CEntityInstance* pEntity, bool bVisible, int nChannel = 0) = 0;
 
     /**
      * @brief Whether a viewer would receive the entity, the channels, the
      *        default and BlockAll all taken into account. An unhooked entity
      *        is visible. The owner is not consulted -- ask about it directly.
      */
-    virtual bool IsVisible(CEntityInstance* entity, CPlayerSlot viewer) = 0;
+    virtual bool IsVisible(CEntityInstance* pEntity, CPlayerSlot viewer) = 0;
 
     /**
      * @brief Whether one channel hides the entity from the viewer.
      */
-    virtual bool IsHiddenOnChannel(CEntityInstance* entity, CPlayerSlot viewer, int channel) = 0;
+    virtual bool IsHiddenOnChannel(CEntityInstance* pEntity, CPlayerSlot viewer, int nChannel) = 0;
 
     /**
      * @brief Hides a hooked entity from everybody, whatever the channels say.
      */
-    virtual bool SetBlockAll(CEntityInstance* entity, bool block) = 0;
-    virtual bool GetBlockAll(CEntityInstance* entity) = 0;
+    virtual bool SetBlockAll(CEntityInstance* pEntity, bool bBlock) = 0;
+    virtual bool GetBlockAll(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Ties a hooked entity to an owner: wherever the owner is hidden,
      *        so is the entity. The owner has to be hooked for that to apply.
      *
-     * @param owner Owner entity, nullptr to untie
+     * @param pOwner Owner entity, nullptr to untie
      */
-    virtual bool SetOwner(CEntityInstance* entity, CEntityInstance* owner) = 0;
-    virtual CEntityInstance* GetOwner(CEntityInstance* entity) = 0;
+    virtual bool SetOwner(CEntityInstance* pEntity, CEntityInstance* pOwner) = 0;
+    virtual CEntityInstance* GetOwner(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Puts every hooked entity back to its default for one viewer.
@@ -329,7 +329,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookCheckTransmit(Source2ModTransmitHookId id) = 0;
+    virtual bool UnhookCheckTransmit(Source2ModTransmitHookId nId) = 0;
 };
 
 /* =========================

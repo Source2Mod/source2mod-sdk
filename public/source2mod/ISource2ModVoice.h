@@ -52,12 +52,12 @@ public:
     virtual ~ISource2ModVoice() = default;
 
     /// This plugin's flags for the player, replacing what it set before.
-    virtual void SetVoiceFlags(CPlayerSlot slot, int flags) = 0;
+    virtual void SetVoiceFlags(CPlayerSlot slot, int nFlags) = 0;
     /// The player's flags from every plugin together.
     virtual int GetVoiceFlags(CPlayerSlot slot) = 0;
 
     /// This plugin's override for what the receiver hears of the sender.
-    virtual void SetListenOverride(CPlayerSlot receiver, CPlayerSlot sender, Source2ModListen listen) = 0;
+    virtual void SetListenOverride(CPlayerSlot receiver, CPlayerSlot sender, Source2ModListen eListen) = 0;
     /// The override from every plugin together.
     virtual Source2ModListen GetListenOverride(CPlayerSlot receiver, CPlayerSlot sender) = 0;
 

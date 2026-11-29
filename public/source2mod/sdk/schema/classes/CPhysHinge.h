@@ -87,14 +87,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnStopMoving);
 
 public:
-    static CPhysHinge* New(const char* className)
+    static CPhysHinge* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysHinge>(className);
+        return CBaseEntity::New<CPhysHinge>(pszClassName);
     }
 
-    static CPhysHinge* FromIndex(int iIndex)
+    static CPhysHinge* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysHinge>(iIndex);
+        return CBaseEntity::FromIndex<CPhysHinge>(nIndex);
     }
 
     static CPhysHinge* FromIndex(CEntityIndex index)

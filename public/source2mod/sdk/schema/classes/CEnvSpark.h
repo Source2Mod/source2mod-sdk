@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnSpark);
 
 public:
-    static CEnvSpark* New(const char* className)
+    static CEnvSpark* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSpark>(className);
+        return CBaseEntity::New<CEnvSpark>(pszClassName);
     }
 
-    static CEnvSpark* FromIndex(int iIndex)
+    static CEnvSpark* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSpark>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSpark>(nIndex);
     }
 
     static CEnvSpark* FromIndex(CEntityIndex index)

@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CHandle<CBasePlayerPawn>, m_hTargetPlayer);
 
 public:
-    static CInstructorEventEntity* New(const char* className)
+    static CInstructorEventEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInstructorEventEntity>(className);
+        return CBaseEntity::New<CInstructorEventEntity>(pszClassName);
     }
 
-    static CInstructorEventEntity* FromIndex(int iIndex)
+    static CInstructorEventEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInstructorEventEntity>(iIndex);
+        return CBaseEntity::FromIndex<CInstructorEventEntity>(nIndex);
     }
 
     static CInstructorEventEntity* FromIndex(CEntityIndex index)

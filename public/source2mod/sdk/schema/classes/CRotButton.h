@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CRotButton* New(const char* className)
+    static CRotButton* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRotButton>(className);
+        return CBaseEntity::New<CRotButton>(pszClassName);
     }
 
-    static CRotButton* FromIndex(int iIndex)
+    static CRotButton* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRotButton>(iIndex);
+        return CBaseEntity::FromIndex<CRotButton>(nIndex);
     }
 
     static CRotButton* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CWeaponGalilAR* New(const char* className)
+    static CWeaponGalilAR* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponGalilAR>(className);
+        return CBaseEntity::New<CWeaponGalilAR>(pszClassName);
     }
 
-    static CWeaponGalilAR* FromIndex(int iIndex)
+    static CWeaponGalilAR* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponGalilAR>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponGalilAR>(nIndex);
     }
 
     static CWeaponGalilAR* FromIndex(CEntityIndex index)

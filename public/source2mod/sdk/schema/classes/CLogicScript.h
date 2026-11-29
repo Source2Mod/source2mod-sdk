@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLogicScript* New(const char* className)
+    static CLogicScript* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicScript>(className);
+        return CBaseEntity::New<CLogicScript>(pszClassName);
     }
 
-    static CLogicScript* FromIndex(int iIndex)
+    static CLogicScript* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicScript>(iIndex);
+        return CBaseEntity::FromIndex<CLogicScript>(nIndex);
     }
 
     static CLogicScript* FromIndex(CEntityIndex index)

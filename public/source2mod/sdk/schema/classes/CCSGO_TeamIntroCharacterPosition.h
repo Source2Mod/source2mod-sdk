@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSGO_TeamIntroCharacterPosition* New(const char* className)
+    static CCSGO_TeamIntroCharacterPosition* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGO_TeamIntroCharacterPosition>(className);
+        return CBaseEntity::New<CCSGO_TeamIntroCharacterPosition>(pszClassName);
     }
 
-    static CCSGO_TeamIntroCharacterPosition* FromIndex(int iIndex)
+    static CCSGO_TeamIntroCharacterPosition* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_TeamIntroCharacterPosition>(iIndex);
+        return CBaseEntity::FromIndex<CCSGO_TeamIntroCharacterPosition>(nIndex);
     }
 
     static CCSGO_TeamIntroCharacterPosition* FromIndex(CEntityIndex index)

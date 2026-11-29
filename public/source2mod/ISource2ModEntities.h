@@ -84,7 +84,7 @@ class IEntityListener;
 class IEntityOutputListener
 {
 public:
-    virtual Action OnEntityOutput(CEntityInstance* pCaller, const char* pszOutput, CEntityInstance* pActivator, float flDelay, bool post) = 0;
+    virtual Action OnEntityOutput(CEntityInstance* pCaller, const char* pszOutput, CEntityInstance* pActivator, float flDelay, bool bPost) = 0;
 
 protected:
     ~IEntityOutputListener() = default;
@@ -125,14 +125,14 @@ public:
     * @brief Finds entity by classname.
       */
     virtual CBaseEntity* FindEntityByClassname(CEntityInstance* pStart,
-                                               const char* name) = 0;
+                                               const char* pszName) = 0;
 
     /**
 
     * @brief Finds entity by name.
       */
     virtual CBaseEntity* FindEntityByName(CEntityInstance* pStartEntity,
-                                          const char* szName,
+                                          const char* pszName,
                                           CEntityInstance* pSearchingEntity = nullptr,
                                           CEntityInstance* pActivator = nullptr,
                                           CEntityInstance* pCaller = nullptr,

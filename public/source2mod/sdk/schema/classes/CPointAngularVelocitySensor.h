@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnEqualTo);
 
 public:
-    static CPointAngularVelocitySensor* New(const char* className)
+    static CPointAngularVelocitySensor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointAngularVelocitySensor>(className);
+        return CBaseEntity::New<CPointAngularVelocitySensor>(pszClassName);
     }
 
-    static CPointAngularVelocitySensor* FromIndex(int iIndex)
+    static CPointAngularVelocitySensor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointAngularVelocitySensor>(iIndex);
+        return CBaseEntity::FromIndex<CPointAngularVelocitySensor>(nIndex);
     }
 
     static CPointAngularVelocitySensor* FromIndex(CEntityIndex index)

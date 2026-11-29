@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(Vector, m_vExtent);
 
 public:
-    static CScriptTriggerMultiple* New(const char* className)
+    static CScriptTriggerMultiple* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CScriptTriggerMultiple>(className);
+        return CBaseEntity::New<CScriptTriggerMultiple>(pszClassName);
     }
 
-    static CScriptTriggerMultiple* FromIndex(int iIndex)
+    static CScriptTriggerMultiple* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CScriptTriggerMultiple>(iIndex);
+        return CBaseEntity::FromIndex<CScriptTriggerMultiple>(nIndex);
     }
 
     static CScriptTriggerMultiple* FromIndex(CEntityIndex index)

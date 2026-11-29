@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncLadderAlias_func_useableladder* New(const char* className)
+    static CFuncLadderAlias_func_useableladder* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncLadderAlias_func_useableladder>(className);
+        return CBaseEntity::New<CFuncLadderAlias_func_useableladder>(pszClassName);
     }
 
-    static CFuncLadderAlias_func_useableladder* FromIndex(int iIndex)
+    static CFuncLadderAlias_func_useableladder* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncLadderAlias_func_useableladder>(iIndex);
+        return CBaseEntity::FromIndex<CFuncLadderAlias_func_useableladder>(nIndex);
     }
 
     static CFuncLadderAlias_func_useableladder* FromIndex(CEntityIndex index)

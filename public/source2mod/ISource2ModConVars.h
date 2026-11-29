@@ -128,48 +128,48 @@ public:
 
     * @brief Retrieves access index of a ConVar by name.
     *
-    * @param name ConVar name
+    * @param pszName ConVar name
     * @return Access index, or SOURCE2MOD_INVALID_CONVAR_INDEX if no
     *         ConVar has that name. 0 is a valid index, so compare against the
     *         sentinel rather than testing for zero.
       */
-    virtual uint16 GetConvarAccessIndexByName(const char* name) = 0;
+    virtual uint16 GetConvarAccessIndexByName(const char* pszName) = 0;
 
     /**
 
     * @brief Gets a ConVar reference wrapper.
       */
-    virtual ConVarRefAbstract GetConvarRef(uint16 accessIndex) = 0;
+    virtual ConVarRefAbstract GetConvarRef(uint16 nAccessIndex) = 0;
 
     /**
 
     * @brief Gets ConVar name.
       */
-    virtual const char* GetName(uint16 accessIndex) = 0;
+    virtual const char* GetName(uint16 nAccessIndex) = 0;
 
     /**
 
     * @brief Gets help/description text.
       */
-    virtual const char* GetHelpText(uint16 accessIndex) = 0;
+    virtual const char* GetHelpText(uint16 nAccessIndex) = 0;
 
     /**
 
     * @brief Gets ConVar type.
       */
-    virtual EConVarType GetType(uint16 accessIndex) = 0;
+    virtual EConVarType GetType(uint16 nAccessIndex) = 0;
 
     /**
 
     * @brief Gets flags (FCVAR_*).
       */
-    virtual uint64 GetFlags(uint16 accessIndex) = 0;
+    virtual uint64 GetFlags(uint16 nAccessIndex) = 0;
 
     /**
 
     * @brief Sets flags (FCVAR_*).
       */
-    virtual void SetFlags(uint16 accessIndex, uint64 flags) = 0;
+    virtual void SetFlags(uint16 nAccessIndex, uint64 nFlags) = 0;
 
     /**
 
@@ -177,43 +177,43 @@ public:
     *
     * @note Type depends on ConVar type.
       */
-    virtual void* GetValueAddress(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual void* GetValueAddress(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Typed getters
     ========================= */
 
-    virtual const char* GetString(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual bool GetBool(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual int32 GetInt(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual float GetFloat(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual double GetDouble(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual const char* GetString(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual bool GetBool(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual int32 GetInt(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual float GetFloat(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual double GetDouble(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Typed setters
     ========================= */
 
-    virtual void SetString(uint16 accessIndex, const char* value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetBool(uint16 accessIndex, bool value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetInt(uint16 accessIndex, int32 value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetFloat(uint16 accessIndex, float value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetDouble(uint16 accessIndex, double value, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetString(uint16 nAccessIndex, const char* pszValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetBool(uint16 nAccessIndex, bool bValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetInt(uint16 nAccessIndex, int32 nValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetFloat(uint16 nAccessIndex, float flValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetDouble(uint16 nAccessIndex, double flValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Complex types
     ========================= */
 
-    virtual Vector2D GetVector2(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Vector GetVector3(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Vector4D GetVector4(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual QAngle GetQAngle(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
-    virtual Color GetColor(uint16 accessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector2D GetVector2(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector GetVector3(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Vector4D GetVector4(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual QAngle GetQAngle(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
+    virtual Color GetColor(uint16 nAccessIndex, CSplitScreenSlot slot = -1) = 0;
 
-    virtual void SetVector2(uint16 accessIndex, const Vector2D& value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetVector3(uint16 accessIndex, const Vector& value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetVector4(uint16 accessIndex, const Vector4D& value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetQAngle(uint16 accessIndex, const QAngle& value, CSplitScreenSlot slot = -1) = 0;
-    virtual void SetColor(uint16 accessIndex, const Color& value, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector2(uint16 nAccessIndex, const Vector2D& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector3(uint16 nAccessIndex, const Vector& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetVector4(uint16 nAccessIndex, const Vector4D& vecValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetQAngle(uint16 nAccessIndex, const QAngle& angValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetColor(uint16 nAccessIndex, const Color& clrValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Generic access
@@ -223,7 +223,7 @@ public:
 
     * @brief Gets value into user-provided buffer.
       */
-    virtual void GetValue(uint16 accessIndex, void* outValue, CSplitScreenSlot slot = -1) = 0;
+    virtual void GetValue(uint16 nAccessIndex, void* pOutValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Change callbacks
@@ -260,13 +260,13 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookConVarChange(Source2ModConVarHookId id) = 0;
+    virtual bool UnhookConVarChange(Source2ModConVarHookId nId) = 0;
 
     /**
 
     * @brief Sets value from user-provided buffer.
       */
-    virtual void SetValue(uint16 accessIndex, const void* value, CSplitScreenSlot slot = -1) = 0;
+    virtual void SetValue(uint16 nAccessIndex, const void* pValue, CSplitScreenSlot slot = -1) = 0;
 
     /* =========================
     Creation / destruction
@@ -276,15 +276,15 @@ public:
 
     * @brief Creates a new ConVar.
     *
-    * @param name ConVar name
-    * @param type Variable type
-    * @param help Description text
-    * @param flags FCVAR flags
-    * @param hasMin Whether min value is enforced
-    * @param hasMax Whether max value is enforced
-    * @param defaultValue Default value pointer (const char* for EConVarType_String)
-    * @param minValue Minimum value pointer; only read when hasMin is true, may be nullptr otherwise
-    * @param maxValue Maximum value pointer; only read when hasMax is true, may be nullptr otherwise
+    * @param pszName ConVar name
+    * @param eType Variable type
+    * @param pszHelp Description text
+    * @param nFlags FCVAR flags
+    * @param bHasMin Whether min value is enforced
+    * @param bHasMax Whether max value is enforced
+    * @param pDefaultValue Default value pointer (const char* for EConVarType_String)
+    * @param pMinValue Minimum value pointer; only read when hasMin is true, may be nullptr otherwise
+    * @param pMaxValue Maximum value pointer; only read when hasMax is true, may be nullptr otherwise
     *
     * @return Access index of the created ConVar. If a ConVar with that name
     *         already exists, its index is returned and the arguments are
@@ -295,14 +295,14 @@ public:
     *       outlives the plugin that created it. When the plugin loads again,
     *       the same call returns the existing ConVar with its current value.
       */
-    virtual uint16 CreateConVar(const char* name, EConVarType type, const char* help, uint64 flags, bool hasMin,
-                                bool hasMax, void* defaultValue, const void* minValue, const void* maxValue) = 0;
+    virtual uint16 CreateConVar(const char* pszName, EConVarType eType, const char* pszHelp, uint64 nFlags, bool bHasMin,
+                                bool bHasMax, void* pDefaultValue, const void* pMinValue, const void* pMaxValue) = 0;
 
     /**
 
     * @brief Deletes a ConVar.
       */
-    virtual void DeleteConVar(uint16 accessIndex) = 0;
+    virtual void DeleteConVar(uint16 nAccessIndex) = 0;
 
     /**
 
@@ -314,7 +314,7 @@ public:
     * so it is gone from the console and the next registration of the name
     * (the plugin loading again) sets it up anew.
       */
-    virtual void TrackConVar(ConVarRefAbstract* ref) = 0;
+    virtual void TrackConVar(ConVarRefAbstract* pRef) = 0;
 
     /**
 
@@ -322,7 +322,7 @@ public:
     *        unloads its callbacks go and it is hidden (FCVAR_DEVELOPMENTONLY):
     *        the engine cannot remove a command, only make it unreachable.
       */
-    virtual void TrackConCommand(ConCommandRef* ref) = 0;
+    virtual void TrackConCommand(ConCommandRef* pRef) = 0;
 
     /**
      * @brief ISource2ModClients::QueryClientConVar: asks a client for any of
@@ -332,7 +332,7 @@ public:
      * @return A cookie the callback is handed back, or -1 (a bot, no client,
      *         no net channel) -- the callback is then never called.
      */
-    virtual int QueryClientConVar(CPlayerSlot slot, const char* name, ClientConVarQueryCallback callback) = 0;
+    virtual int QueryClientConVar(CPlayerSlot slot, const char* pszName, ClientConVarQueryCallback callback) = 0;
 
     /**
      * @brief ISource2ModClients::ReplicateConVar: sets a replicated ConVar's
@@ -340,7 +340,7 @@ public:
      * every other client stay as they are.
      * @return false when the slot has no net channel (a bot, no client).
      */
-    virtual bool ReplicateConVar(CPlayerSlot slot, const char* name, const char* value) = 0;
+    virtual bool ReplicateConVar(CPlayerSlot slot, const char* pszName, const char* pszValue) = 0;
 };
 
 #define CVAR_IDX(name)                  g_pSource2ModConVars->GetConvarAccessIndexByName(name)

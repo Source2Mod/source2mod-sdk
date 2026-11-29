@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(float, m_flSpeed);
 
 public:
-    static CTriggerPush* New(const char* className)
+    static CTriggerPush* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerPush>(className);
+        return CBaseEntity::New<CTriggerPush>(pszClassName);
     }
 
-    static CTriggerPush* FromIndex(int iIndex)
+    static CTriggerPush* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerPush>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerPush>(nIndex);
     }
 
     static CTriggerPush* FromIndex(CEntityIndex index)

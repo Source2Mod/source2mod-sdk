@@ -89,14 +89,14 @@ public:
     SCHEMA_FIELD(bool, m_bLocalPlayerOnly);
 
 public:
-    static CEnvInstructorHint* New(const char* className)
+    static CEnvInstructorHint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvInstructorHint>(className);
+        return CBaseEntity::New<CEnvInstructorHint>(pszClassName);
     }
 
-    static CEnvInstructorHint* FromIndex(int iIndex)
+    static CEnvInstructorHint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvInstructorHint>(iIndex);
+        return CBaseEntity::FromIndex<CEnvInstructorHint>(nIndex);
     }
 
     static CEnvInstructorHint* FromIndex(CEntityIndex index)

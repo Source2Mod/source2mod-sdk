@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseFilter>, m_hFilter);
 
 public:
-    static CTriggerVolume* New(const char* className)
+    static CTriggerVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerVolume>(className);
+        return CBaseEntity::New<CTriggerVolume>(pszClassName);
     }
 
-    static CTriggerVolume* FromIndex(int iIndex)
+    static CTriggerVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerVolume>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerVolume>(nIndex);
     }
 
     static CTriggerVolume* FromIndex(CEntityIndex index)

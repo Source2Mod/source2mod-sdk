@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(hudtextparms_t, m_textParms);
 
 public:
-    static CGameText* New(const char* className)
+    static CGameText* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGameText>(className);
+        return CBaseEntity::New<CGameText>(pszClassName);
     }
 
-    static CGameText* FromIndex(int iIndex)
+    static CGameText* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGameText>(iIndex);
+        return CBaseEntity::FromIndex<CGameText>(nIndex);
     }
 
     static CGameText* FromIndex(CEntityIndex index)

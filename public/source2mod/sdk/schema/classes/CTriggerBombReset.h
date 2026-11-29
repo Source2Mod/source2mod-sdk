@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CTriggerBombReset* New(const char* className)
+    static CTriggerBombReset* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerBombReset>(className);
+        return CBaseEntity::New<CTriggerBombReset>(pszClassName);
     }
 
-    static CTriggerBombReset* FromIndex(int iIndex)
+    static CTriggerBombReset* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerBombReset>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerBombReset>(nIndex);
     }
 
     static CTriggerBombReset* FromIndex(CEntityIndex index)

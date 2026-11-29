@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flFadeEndDist);
 
 public:
-    static CEnvDetailController* New(const char* className)
+    static CEnvDetailController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvDetailController>(className);
+        return CBaseEntity::New<CEnvDetailController>(pszClassName);
     }
 
-    static CEnvDetailController* FromIndex(int iIndex)
+    static CEnvDetailController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvDetailController>(iIndex);
+        return CBaseEntity::FromIndex<CEnvDetailController>(nIndex);
     }
 
     static CEnvDetailController* FromIndex(CEntityIndex index)

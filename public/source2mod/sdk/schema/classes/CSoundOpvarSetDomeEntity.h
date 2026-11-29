@@ -96,14 +96,14 @@ public:
     SCHEMA_FIELD(float, m_flSmoothHalfLife);
 
 public:
-    static CSoundOpvarSetDomeEntity* New(const char* className)
+    static CSoundOpvarSetDomeEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetDomeEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetDomeEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetDomeEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetDomeEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetDomeEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetDomeEntity>(nIndex);
     }
 
     static CSoundOpvarSetDomeEntity* FromIndex(CEntityIndex index)

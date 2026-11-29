@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CDecoyGrenade* New(const char* className)
+    static CDecoyGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDecoyGrenade>(className);
+        return CBaseEntity::New<CDecoyGrenade>(pszClassName);
     }
 
-    static CDecoyGrenade* FromIndex(int iIndex)
+    static CDecoyGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDecoyGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CDecoyGrenade>(nIndex);
     }
 
     static CDecoyGrenade* FromIndex(CEntityIndex index)

@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_hLayerSpawnGroup);
 
 public:
-    static CInfoWorldLayer* New(const char* className)
+    static CInfoWorldLayer* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoWorldLayer>(className);
+        return CBaseEntity::New<CInfoWorldLayer>(pszClassName);
     }
 
-    static CInfoWorldLayer* FromIndex(int iIndex)
+    static CInfoWorldLayer* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoWorldLayer>(iIndex);
+        return CBaseEntity::FromIndex<CInfoWorldLayer>(nIndex);
     }
 
     static CInfoWorldLayer* FromIndex(CEntityIndex index)

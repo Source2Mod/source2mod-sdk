@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPrecipitationBlocker* New(const char* className)
+    static CPrecipitationBlocker* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPrecipitationBlocker>(className);
+        return CBaseEntity::New<CPrecipitationBlocker>(pszClassName);
     }
 
-    static CPrecipitationBlocker* FromIndex(int iIndex)
+    static CPrecipitationBlocker* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPrecipitationBlocker>(iIndex);
+        return CBaseEntity::FromIndex<CPrecipitationBlocker>(nIndex);
     }
 
     static CPrecipitationBlocker* FromIndex(CEntityIndex index)

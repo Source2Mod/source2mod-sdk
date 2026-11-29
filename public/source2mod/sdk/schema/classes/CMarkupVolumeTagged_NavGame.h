@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(bool, m_bSplitNavSpace);
 
 public:
-    static CMarkupVolumeTagged_NavGame* New(const char* className)
+    static CMarkupVolumeTagged_NavGame* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMarkupVolumeTagged_NavGame>(className);
+        return CBaseEntity::New<CMarkupVolumeTagged_NavGame>(pszClassName);
     }
 
-    static CMarkupVolumeTagged_NavGame* FromIndex(int iIndex)
+    static CMarkupVolumeTagged_NavGame* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeTagged_NavGame>(iIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeTagged_NavGame>(nIndex);
     }
 
     static CMarkupVolumeTagged_NavGame* FromIndex(CEntityIndex index)

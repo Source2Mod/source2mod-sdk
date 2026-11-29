@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_FanForceCurveString);
 
 public:
-    static CInfoFan* New(const char* className)
+    static CInfoFan* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoFan>(className);
+        return CBaseEntity::New<CInfoFan>(pszClassName);
     }
 
-    static CInfoFan* FromIndex(int iIndex)
+    static CInfoFan* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoFan>(iIndex);
+        return CBaseEntity::FromIndex<CInfoFan>(nIndex);
     }
 
     static CInfoFan* FromIndex(CEntityIndex index)

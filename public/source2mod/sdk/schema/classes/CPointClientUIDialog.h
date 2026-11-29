@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(bool, m_bStartEnabled);
 
 public:
-    static CPointClientUIDialog* New(const char* className)
+    static CPointClientUIDialog* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointClientUIDialog>(className);
+        return CBaseEntity::New<CPointClientUIDialog>(pszClassName);
     }
 
-    static CPointClientUIDialog* FromIndex(int iIndex)
+    static CPointClientUIDialog* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointClientUIDialog>(iIndex);
+        return CBaseEntity::FromIndex<CPointClientUIDialog>(nIndex);
     }
 
     static CPointClientUIDialog* FromIndex(CEntityIndex index)

@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_globalstate);
 
 public:
-    static CMultiSource* New(const char* className)
+    static CMultiSource* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMultiSource>(className);
+        return CBaseEntity::New<CMultiSource>(pszClassName);
     }
 
-    static CMultiSource* FromIndex(int iIndex)
+    static CMultiSource* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMultiSource>(iIndex);
+        return CBaseEntity::FromIndex<CMultiSource>(nIndex);
     }
 
     static CMultiSource* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flScale);
 
 public:
-    static CEnvSplash* New(const char* className)
+    static CEnvSplash* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSplash>(className);
+        return CBaseEntity::New<CEnvSplash>(pszClassName);
     }
 
-    static CEnvSplash* FromIndex(int iIndex)
+    static CEnvSplash* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSplash>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSplash>(nIndex);
     }
 
     static CEnvSplash* FromIndex(CEntityIndex index)

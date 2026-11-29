@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncRetakeBarrier* New(const char* className)
+    static CFuncRetakeBarrier* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncRetakeBarrier>(className);
+        return CBaseEntity::New<CFuncRetakeBarrier>(pszClassName);
     }
 
-    static CFuncRetakeBarrier* FromIndex(int iIndex)
+    static CFuncRetakeBarrier* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncRetakeBarrier>(iIndex);
+        return CBaseEntity::FromIndex<CFuncRetakeBarrier>(nIndex);
     }
 
     static CFuncRetakeBarrier* FromIndex(CEntityIndex index)

@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nType);
 
 public:
-    static SpawnPoint* New(const char* className)
+    static SpawnPoint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<SpawnPoint>(className);
+        return CBaseEntity::New<SpawnPoint>(pszClassName);
     }
 
-    static SpawnPoint* FromIndex(int iIndex)
+    static SpawnPoint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<SpawnPoint>(iIndex);
+        return CBaseEntity::FromIndex<SpawnPoint>(nIndex);
     }
 
     static SpawnPoint* FromIndex(CEntityIndex index)

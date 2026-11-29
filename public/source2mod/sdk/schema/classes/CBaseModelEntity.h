@@ -132,14 +132,14 @@ public:
     int GetBodygroupByName(const char* pszGroupName);
 
 public:
-    static CBaseModelEntity* New(const char* className)
+    static CBaseModelEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseModelEntity>(className);
+        return CBaseEntity::New<CBaseModelEntity>(pszClassName);
     }
 
-    static CBaseModelEntity* FromIndex(int iIndex)
+    static CBaseModelEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseModelEntity>(iIndex);
+        return CBaseEntity::FromIndex<CBaseModelEntity>(nIndex);
     }
 
     static CBaseModelEntity* FromIndex(CEntityIndex index)

@@ -92,14 +92,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CFish*>, m_visible);
 
 public:
-    static CFish* New(const char* className)
+    static CFish* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFish>(className);
+        return CBaseEntity::New<CFish>(pszClassName);
     }
 
-    static CFish* FromIndex(int iIndex)
+    static CFish* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFish>(iIndex);
+        return CBaseEntity::FromIndex<CFish>(nIndex);
     }
 
     static CFish* FromIndex(CEntityIndex index)

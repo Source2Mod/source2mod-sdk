@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_newTargetName);
 
 public:
-    static CTankTargetChange* New(const char* className)
+    static CTankTargetChange* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTankTargetChange>(className);
+        return CBaseEntity::New<CTankTargetChange>(pszClassName);
     }
 
-    static CTankTargetChange* FromIndex(int iIndex)
+    static CTankTargetChange* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTankTargetChange>(iIndex);
+        return CBaseEntity::FromIndex<CTankTargetChange>(nIndex);
     }
 
     static CTankTargetChange* FromIndex(CEntityIndex index)

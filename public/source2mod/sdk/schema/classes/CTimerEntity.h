@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(bool, m_bPaused);
 
 public:
-    static CTimerEntity* New(const char* className)
+    static CTimerEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTimerEntity>(className);
+        return CBaseEntity::New<CTimerEntity>(pszClassName);
     }
 
-    static CTimerEntity* FromIndex(int iIndex)
+    static CTimerEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTimerEntity>(iIndex);
+        return CBaseEntity::FromIndex<CTimerEntity>(nIndex);
     }
 
     static CTimerEntity* FromIndex(CEntityIndex index)

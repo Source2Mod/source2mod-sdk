@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CUtlSymbolLarge>, m_damageStates);
 
 public:
-    static CPropDoorRotatingBreakable* New(const char* className)
+    static CPropDoorRotatingBreakable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPropDoorRotatingBreakable>(className);
+        return CBaseEntity::New<CPropDoorRotatingBreakable>(pszClassName);
     }
 
-    static CPropDoorRotatingBreakable* FromIndex(int iIndex)
+    static CPropDoorRotatingBreakable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPropDoorRotatingBreakable>(iIndex);
+        return CBaseEntity::FromIndex<CPropDoorRotatingBreakable>(nIndex);
     }
 
     static CPropDoorRotatingBreakable* FromIndex(CEntityIndex index)

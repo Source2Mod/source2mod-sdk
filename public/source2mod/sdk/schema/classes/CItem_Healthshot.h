@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CItem_Healthshot* New(const char* className)
+    static CItem_Healthshot* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItem_Healthshot>(className);
+        return CBaseEntity::New<CItem_Healthshot>(pszClassName);
     }
 
-    static CItem_Healthshot* FromIndex(int iIndex)
+    static CItem_Healthshot* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItem_Healthshot>(iIndex);
+        return CBaseEntity::FromIndex<CItem_Healthshot>(nIndex);
     }
 
     static CItem_Healthshot* FromIndex(CEntityIndex index)

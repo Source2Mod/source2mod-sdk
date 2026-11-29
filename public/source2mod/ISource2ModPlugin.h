@@ -273,10 +273,10 @@ Export system
 /// when the compared values are known and differ. A side that cannot say --
 /// a core too old to answer, a plugin built without git -- makes the check
 /// impossible, not failed: that goes out through `note` and the load goes on.
-inline bool Source2ModKHookVersionMatches(const char* coreHeader, const char* coreCommit, char* error, size_t maxlen, const char** note)
+inline bool Source2ModKHookVersionMatches(const char* coreHeader, const char* coreCommit, char* error, size_t maxlen, const char** ppszNote)
 {
-    if (note)
-        *note = nullptr;
+    if (ppszNote)
+        *ppszNote = nullptr;
 
     if (coreHeader && coreHeader[0] && strcmp(SOURCE2MOD_KHOOK_HEADER, "unknown") != 0)
     {
@@ -293,15 +293,15 @@ inline bool Source2ModKHookVersionMatches(const char* coreHeader, const char* co
 
     if (!coreCommit || !coreCommit[0])
     {
-        if (note)
-            *note = "Source2Mod core does not report its KHook commit (older core), KHook version check skipped";
+        if (ppszNote)
+            *ppszNote = "Source2Mod core does not report its KHook commit (older core), KHook version check skipped";
         return true;
     }
 
     if (strcmp(SOURCE2MOD_KHOOK_COMMIT, "unknown") == 0)
     {
-        if (note)
-            *note = "this plugin carries no KHook commit (built without git), KHook version check skipped";
+        if (ppszNote)
+            *ppszNote = "this plugin carries no KHook commit (built without git), KHook version check skipped";
         return true;
     }
 
@@ -399,10 +399,10 @@ public:
     * The plugin's id is g_iPluginId once SOURCE2MOD_SAVEVARS() ran
     * (ISource2ModAPI::GetPluginId()).
     *
-    * @param api Source2Mod API instance
-    * @param error Buffer for error message
-    * @param maxlen Error buffer size
-    * @param late False only when Source2Mod's startup pass loads the plugin.
+    * @param pApi Source2Mod API instance
+    * @param pszError Buffer for error message
+    * @param nMaxlen Error buffer size
+    * @param bLate False only when Source2Mod's startup pass loads the plugin.
     *             True for every load after that: "s2m load", "source2mod
     *             refresh" and the file watcher's hot reload.
     *             Players and entities may already exist.
@@ -411,14 +411,14 @@ public:
     *
     * @note This is the main initialization function.
     */
-    virtual bool Load(ISource2ModAPI* api, char* error, size_t maxlen, bool late) = 0;
+    virtual bool Load(ISource2ModAPI* pApi, char* pszError, size_t nMaxlen, bool bLate) = 0;
 
     /**
      * @brief Called when plugin is unloaded.
      *
      * @return True on success
      */
-    virtual bool Unload(char* error, size_t maxlen)
+    virtual bool Unload(char* pszError, size_t nMaxlen)
     {
         return true;
     }
@@ -479,13 +479,13 @@ public:
     /// Fires for your own plugin too (a listener added in Load() gets it
     /// right after Load() returns); compare against your own id to skip it.
     /// The name is what the plugin's GetName() returns.
-    virtual void OnPluginLoad(PluginId id, const char* name)
+    virtual void OnPluginLoad(PluginId nId, const char* pszName)
     {
     }
 
     /// Called when a source2mod plugin (.smx) is about to unload, before its
     /// Unload() runs. Fires for your own plugin too, like OnPluginLoad().
-    virtual void OnPluginUnload(PluginId id, const char* name)
+    virtual void OnPluginUnload(PluginId nId, const char* pszName)
     {
     }
 
@@ -493,12 +493,12 @@ public:
     ///
     /// The id is Metamod's, from a different numbering than Source2Mod's --
     /// which is why this is not the same callback as OnPluginLoad().
-    virtual void OnMetamodPluginLoad(PluginId id)
+    virtual void OnMetamodPluginLoad(PluginId nId)
     {
     }
 
     /// Called when a Metamod:Source plugin is unloaded.
-    virtual void OnMetamodPluginUnload(PluginId id)
+    virtual void OnMetamodPluginUnload(PluginId nId)
     {
     }
 
@@ -516,12 +516,12 @@ public:
 
     * @brief Called when a map is initialized.
       */
-    virtual void OnLevelInit(const char* mapName,
-                             const char* mapEntities,
-                             const char* oldLevel,
-                             const char* landmarkName,
-                             bool loadGame,
-                             bool background)
+    virtual void OnLevelInit(const char* pszMapName,
+                             const char* pszMapEntities,
+                             const char* pszOldLevel,
+                             const char* pszLandmarkName,
+                             bool bLoadGame,
+                             bool bBackground)
     {
     }
 
@@ -536,11 +536,11 @@ public:
     *
     * @return Pointer to interface or nullptr
       */
-    virtual void* OnSource2ModQuery(const char* iface, int* ret)
+    virtual void* OnSource2ModQuery(const char* pszIface, int* pRet)
     {
-        if (ret)
+        if (pRet)
         {
-            *ret = SOURCE2MOD_IFACE_FAILED;
+            *pRet = SOURCE2MOD_IFACE_FAILED;
         }
 
         return nullptr;
@@ -563,28 +563,28 @@ public:
     *
     * @return Pointer to interface or nullptr
       */
-    virtual void* OnMetamodQuery(const char* iface, int* ret)
+    virtual void* OnMetamodQuery(const char* pszIface, int* pRet)
     {
-        return OnSource2ModQuery(iface, ret);
+        return OnSource2ModQuery(pszIface, pRet);
     }
 
     /// Steam validated the player in this slot: from now on they are checked
     /// under `steamId` whatever Game/Permissions/SteamAuthMode says. Not called
     /// for bots.
-    virtual void OnClientAuthorized(CPlayerSlot slot, uint64 steamId)
+    virtual void OnClientAuthorized(CPlayerSlot slot, uint64 nSteamId)
     {
     }
 
     /// Steam refused the ticket of the player in this slot; `steamId` is the
     /// one they claimed.
-    virtual void OnClientAuthorizeFailed(CPlayerSlot slot, uint64 steamId)
+    virtual void OnClientAuthorizeFailed(CPlayerSlot slot, uint64 nSteamId)
     {
     }
 
     /// What this SteamID64 holds may have changed -- a grant, a group, a
     /// reload. 0 when a change can touch anybody (a group was edited,
     /// permissions.json was re-read).
-    virtual void OnPermissionsChanged(uint64 steamId)
+    virtual void OnPermissionsChanged(uint64 nSteamId)
     {
     }
 };
@@ -890,15 +890,15 @@ Logging helpers
 /// vsnprintf, so the usual printf specifiers (%zu, ...) work. A template only
 /// so that ISource2ModAPI needs to be complete where it is used, not here.
 template <typename Api>
-inline void Source2ModSdkWarning(Api* api, const char* fmt, ...)
+inline void Source2ModSdkWarning(Api* pApi, const char* fmt, ...)
 {
     char buffer[1024];
     va_list ap;
     va_start(ap, fmt);
     vsnprintf(buffer, sizeof(buffer), fmt, ap);
     va_end(ap);
-    if (api)
-        api->Log("%s", buffer);
+    if (pApi)
+        pApi->Log("%s", buffer);
     else
         Warning("%s", buffer);
 }

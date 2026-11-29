@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CTriggerCallback* New(const char* className)
+    static CTriggerCallback* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerCallback>(className);
+        return CBaseEntity::New<CTriggerCallback>(pszClassName);
     }
 
-    static CTriggerCallback* FromIndex(int iIndex)
+    static CTriggerCallback* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerCallback>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerCallback>(nIndex);
     }
 
     static CTriggerCallback* FromIndex(CEntityIndex index)

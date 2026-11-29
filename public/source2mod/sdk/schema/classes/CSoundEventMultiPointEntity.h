@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(bool, m_bPlaying);
 
 public:
-    static CSoundEventMultiPointEntity* New(const char* className)
+    static CSoundEventMultiPointEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventMultiPointEntity>(className);
+        return CBaseEntity::New<CSoundEventMultiPointEntity>(pszClassName);
     }
 
-    static CSoundEventMultiPointEntity* FromIndex(int iIndex)
+    static CSoundEventMultiPointEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventMultiPointEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventMultiPointEntity>(nIndex);
     }
 
     static CSoundEventMultiPointEntity* FromIndex(CEntityIndex index)

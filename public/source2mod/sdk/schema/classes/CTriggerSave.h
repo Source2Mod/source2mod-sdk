@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_flRetriggerDelay);
 
 public:
-    static CTriggerSave* New(const char* className)
+    static CTriggerSave* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerSave>(className);
+        return CBaseEntity::New<CTriggerSave>(pszClassName);
     }
 
-    static CTriggerSave* FromIndex(int iIndex)
+    static CTriggerSave* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSave>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerSave>(nIndex);
     }
 
     static CTriggerSave* FromIndex(CEntityIndex index)

@@ -139,20 +139,20 @@ struct HookTarget
 
     static HookTarget All() { return {}; }
 
-    static HookTarget Instance(const void* object)
+    static HookTarget Instance(const void* pObject)
     {
         HookTarget t;
         t.kind = Kind::Instance;
-        t.instance = const_cast<void*>(object);
+        t.instance = const_cast<void*>(pObject);
         return t;
     }
 
-    static HookTarget Class(const char* name, ISource2ModModule* module = nullptr)
+    static HookTarget Class(const char* pszName, ISource2ModModule* pModule = nullptr)
     {
         HookTarget t;
         t.kind = Kind::Class;
-        t.className = name;
-        t.module = module;
+        t.className = pszName;
+        t.module = pModule;
         return t;
     }
 };
@@ -274,17 +274,17 @@ public:
     void* This() const { return GetArg<void*>(0); }
 
     template <typename T>
-    T GetArg(int index) const
+    T GetArg(int nIndex) const
     {
         T v{};
-        ReadArg(index, &v, sizeof(T));
+        ReadArg(nIndex, &v, sizeof(T));
         return v;
     }
 
     template <typename T>
-    void SetArg(int index, T value)
+    void SetArg(int nIndex, T value)
     {
-        WriteArg(index, &value, sizeof(T));
+        WriteArg(nIndex, &value, sizeof(T));
     }
 
     template <typename T>
@@ -319,11 +319,11 @@ public:
 
 protected:
     virtual ~FunctionContext() = default;
-    virtual void ReadArg(int index, void* out, size_t size) const = 0;
-    virtual void WriteArg(int index, const void* in, size_t size) = 0;
-    virtual void ReadReturn(void* out, size_t size) const = 0;
-    virtual void WriteReturn(const void* in, size_t size) = 0;
-    virtual void CallOriginalRaw(void* out, size_t size) = 0;
+    virtual void ReadArg(int nIndex, void* pOut, size_t nSize) const = 0;
+    virtual void WriteArg(int nIndex, const void* pIn, size_t nSize) = 0;
+    virtual void ReadReturn(void* pOut, size_t nSize) const = 0;
+    virtual void WriteReturn(const void* pIn, size_t nSize) = 0;
+    virtual void CallOriginalRaw(void* pOut, size_t nSize) = 0;
 
     ISource2ModFunction* function_ = nullptr;
 };
@@ -443,7 +443,7 @@ namespace HookPoint
 
 
     /// Any function from ISource2ModFunctions.
-    inline HookPointOf<FunctionContext> Function(ISource2ModFunction* fn) { return { HookPointId::Function, fn }; }
+    inline HookPointOf<FunctionContext> Function(ISource2ModFunction* pFn) { return { HookPointId::Function, pFn }; }
 }
 
 /* =========================
@@ -475,23 +475,23 @@ public:
      */
     template <typename CONTEXT>
     Source2ModHookId Hook(HookPointOf<CONTEXT> point, const HookTarget& target, typename HookNonDeduced<HookHandler<CONTEXT>>::type handler,
-                          bool post = false, const HookFilter& filter = {})
+                          bool bPost = false, const HookFilter& filter = {})
     {
-        return AddHook(point.id, point.function, target, filter, &handler, post);
+        return AddHook(point.id, point.function, target, filter, &handler, bPost);
     }
 
     /// Drops one hook. @return false when there is no such hook.
-    virtual bool Unhook(Source2ModHookId id) = 0;
+    virtual bool Unhook(Source2ModHookId nId) = 0;
 
     /// Whether the point resolves on the running game (its gamedata matched).
-    virtual bool IsAvailable(HookPointId point) = 0;
+    virtual bool IsAvailable(HookPointId ePoint) = 0;
 
     /**
      * Type-erased Hook(): @p handler is a HookHandler<CONTEXT>* for
      * @p point's context, copied by the core. Hook() is the way in.
      */
-    virtual Source2ModHookId AddHook(HookPointId point, ISource2ModFunction* function, const HookTarget& target,
-                                     const HookFilter& filter, const void* handler, bool post) = 0;
+    virtual Source2ModHookId AddHook(HookPointId ePoint, ISource2ModFunction* pFunction, const HookTarget& target,
+                                     const HookFilter& filter, const void* pHandler, bool bPost) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_HOOKS_H

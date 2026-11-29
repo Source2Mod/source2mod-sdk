@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CRuleBrushEntity* New(const char* className)
+    static CRuleBrushEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRuleBrushEntity>(className);
+        return CBaseEntity::New<CRuleBrushEntity>(pszClassName);
     }
 
-    static CRuleBrushEntity* FromIndex(int iIndex)
+    static CRuleBrushEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRuleBrushEntity>(iIndex);
+        return CBaseEntity::FromIndex<CRuleBrushEntity>(nIndex);
     }
 
     static CRuleBrushEntity* FromIndex(CEntityIndex index)

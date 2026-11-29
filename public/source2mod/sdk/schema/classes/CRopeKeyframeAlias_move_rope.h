@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CRopeKeyframeAlias_move_rope* New(const char* className)
+    static CRopeKeyframeAlias_move_rope* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRopeKeyframeAlias_move_rope>(className);
+        return CBaseEntity::New<CRopeKeyframeAlias_move_rope>(pszClassName);
     }
 
-    static CRopeKeyframeAlias_move_rope* FromIndex(int iIndex)
+    static CRopeKeyframeAlias_move_rope* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRopeKeyframeAlias_move_rope>(iIndex);
+        return CBaseEntity::FromIndex<CRopeKeyframeAlias_move_rope>(nIndex);
     }
 
     static CRopeKeyframeAlias_move_rope* FromIndex(CEntityIndex index)

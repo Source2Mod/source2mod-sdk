@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CInfoChoreoAnchorPosition>, m_vecTargetWarps);
 
 public:
-    static CInfoChoreoAnchor* New(const char* className)
+    static CInfoChoreoAnchor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoChoreoAnchor>(className);
+        return CBaseEntity::New<CInfoChoreoAnchor>(pszClassName);
     }
 
-    static CInfoChoreoAnchor* FromIndex(int iIndex)
+    static CInfoChoreoAnchor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoChoreoAnchor>(iIndex);
+        return CBaseEntity::FromIndex<CInfoChoreoAnchor>(nIndex);
     }
 
     static CInfoChoreoAnchor* FromIndex(CEntityIndex index)

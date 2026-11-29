@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_MainSoundscapeName);
 
 public:
-    static CEnvSoundscapeProxy* New(const char* className)
+    static CEnvSoundscapeProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSoundscapeProxy>(className);
+        return CBaseEntity::New<CEnvSoundscapeProxy>(pszClassName);
     }
 
-    static CEnvSoundscapeProxy* FromIndex(int iIndex)
+    static CEnvSoundscapeProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscapeProxy>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscapeProxy>(nIndex);
     }
 
     static CEnvSoundscapeProxy* FromIndex(CEntityIndex index)

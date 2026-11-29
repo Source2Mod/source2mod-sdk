@@ -117,14 +117,14 @@ public:
      * Whose it is, the core reads off the handler (see Source2ModCallback); what
      * a plugin still holds at unload the core drops for it.
      *
-     * @param pchName Event name (e.g. "player_death")
+     * @param pszName Event name (e.g. "player_death")
      * @param handler A function, an object and a method, or a lambda
-     * @param post false to be called before the engine processes the event,
+     * @param bPost false to be called before the engine processes the event,
      *             true to be called after
      * @return The id UnhookGameEvent(id) takes; 0 for an event the game does
      *         not have
      */
-    virtual Source2ModEventHookId HookGameEvent(const char* pchName, GameEventHandler handler, bool post) = 0;
+    virtual Source2ModEventHookId HookGameEvent(const char* pszName, GameEventHandler handler, bool bPost) = 0;
 
     /**
      * @brief Drops the hook with this handler -- a function or an object and
@@ -132,18 +132,18 @@ public:
      *
      * @return true when one was found
      */
-    virtual bool UnhookGameEvent(const char* pchName, const GameEventHandler& handler, bool post) = 0;
+    virtual bool UnhookGameEvent(const char* pszName, const GameEventHandler& handler, bool bPost) = 0;
 
     /**
      * @brief Drops the hook HookGameEvent() returned the id for.
      *
      * @return true when it was still there
      */
-    virtual bool UnhookGameEvent(Source2ModEventHookId id) = 0;
+    virtual bool UnhookGameEvent(Source2ModEventHookId nId) = 0;
 
     /// ISource2ModClients::FireEventToClient: fires @p event to this client's
     /// legacy listener only. Does not take ownership: the caller still frees it.
-    virtual void FireEventToClient(CPlayerSlot slot, IGameEvent* event) = 0;
+    virtual void FireEventToClient(CPlayerSlot slot, IGameEvent* pEvent) = 0;
 
     /* ---- The game event manager's event table (revision 004) ---- */
 
@@ -160,7 +160,7 @@ public:
      *
      * @return nullptr for an id the game does not have
      */
-    virtual const char* GetEventName(int eventId) = 0;
+    virtual const char* GetEventName(int nEventId) = 0;
 
     /**
      * @brief The id of an event: its descriptor's index in the event table,
@@ -168,25 +168,25 @@ public:
      *
      * @return -1 for an event the game does not have
      */
-    virtual int GetEventID(const char* pchName) = 0;
+    virtual int GetEventID(const char* pszName) = 0;
 
     /**
      * @brief How many listeners an event has. The game only creates an event
      * (CreateEvent without bForce) when at least one listens; a hook keeps
      * Source2Mod's own listener on it.
      *
-     * @param pchName Event name
-     * @param type Which listeners to count; Any for all of them
+     * @param pszName Event name
+     * @param eType Which listeners to count; Any for all of them
      * @return -1 for an event the game does not have
      */
-    virtual int GetEventListenerCount(const char* pchName, Source2ModEventListenerType type) = 0;
+    virtual int GetEventListenerCount(const char* pszName, Source2ModEventListenerType eType) = 0;
 
     /**
      * @brief Whether a client listens to an event: its listen bits
      * (CSource1LegacyListenEvents) made it a ClientStub listener of it. Only
      * then does the event reach that client.
      */
-    virtual bool IsClientListening(CPlayerSlot slot, const char* pchName) = 0;
+    virtual bool IsClientListening(CPlayerSlot slot, const char* pszName) = 0;
 
     /**
      * @brief The .gameevents file that defined the event last
@@ -194,15 +194,15 @@ public:
      *
      * @return nullptr for an event the game does not have
      */
-    virtual const char* GetEventFile(const char* pchName) = 0;
+    virtual const char* GetEventFile(const char* pszName) = 0;
 
     /// Whether the event is "local": never sent to clients. false for an
     /// event the game does not have.
-    virtual bool IsEventLocal(const char* pchName) = 0;
+    virtual bool IsEventLocal(const char* pszName) = 0;
 
     /// Whether the event is sent reliably. false for an event the game does
     /// not have.
-    virtual bool IsEventReliable(const char* pchName) = 0;
+    virtual bool IsEventReliable(const char* pszName) = 0;
 };
 
 /**

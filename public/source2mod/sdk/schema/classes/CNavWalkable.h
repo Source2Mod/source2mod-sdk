@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CNavWalkable* New(const char* className)
+    static CNavWalkable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CNavWalkable>(className);
+        return CBaseEntity::New<CNavWalkable>(pszClassName);
     }
 
-    static CNavWalkable* FromIndex(int iIndex)
+    static CNavWalkable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CNavWalkable>(iIndex);
+        return CBaseEntity::FromIndex<CNavWalkable>(nIndex);
     }
 
     static CNavWalkable* FromIndex(CEntityIndex index)

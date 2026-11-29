@@ -97,14 +97,14 @@ public:
     SCHEMA_FIELD(float, m_flLastSpinDetectionTime);
 
 public:
-    static CPlantedC4* New(const char* className)
+    static CPlantedC4* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPlantedC4>(className);
+        return CBaseEntity::New<CPlantedC4>(pszClassName);
     }
 
-    static CPlantedC4* FromIndex(int iIndex)
+    static CPlantedC4* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPlantedC4>(iIndex);
+        return CBaseEntity::FromIndex<CPlantedC4>(nIndex);
     }
 
     static CPlantedC4* FromIndex(CEntityIndex index)

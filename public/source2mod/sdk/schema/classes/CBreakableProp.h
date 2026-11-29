@@ -104,14 +104,14 @@ public:
     SCHEMA_FIELD(bool, m_bOriginalBlockLOS);
 
 public:
-    static CBreakableProp* New(const char* className)
+    static CBreakableProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBreakableProp>(className);
+        return CBaseEntity::New<CBreakableProp>(pszClassName);
     }
 
-    static CBreakableProp* FromIndex(int iIndex)
+    static CBreakableProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBreakableProp>(iIndex);
+        return CBaseEntity::FromIndex<CBreakableProp>(nIndex);
     }
 
     static CBreakableProp* FromIndex(CEntityIndex index)

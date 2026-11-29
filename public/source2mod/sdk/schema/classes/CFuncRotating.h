@@ -85,14 +85,14 @@ public:
     SCHEMA_FIELD(QAngle, m_vecClientAngles);
 
 public:
-    static CFuncRotating* New(const char* className)
+    static CFuncRotating* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncRotating>(className);
+        return CBaseEntity::New<CFuncRotating>(pszClassName);
     }
 
-    static CFuncRotating* FromIndex(int iIndex)
+    static CFuncRotating* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncRotating>(iIndex);
+        return CBaseEntity::FromIndex<CFuncRotating>(nIndex);
     }
 
     static CFuncRotating* FromIndex(CEntityIndex index)

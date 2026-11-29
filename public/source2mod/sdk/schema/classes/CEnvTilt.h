@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(float, m_stopTime);
 
 public:
-    static CEnvTilt* New(const char* className)
+    static CEnvTilt* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvTilt>(className);
+        return CBaseEntity::New<CEnvTilt>(pszClassName);
     }
 
-    static CEnvTilt* FromIndex(int iIndex)
+    static CEnvTilt* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvTilt>(iIndex);
+        return CBaseEntity::FromIndex<CEnvTilt>(nIndex);
     }
 
     static CEnvTilt* FromIndex(CEntityIndex index)

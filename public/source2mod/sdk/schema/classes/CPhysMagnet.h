@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iMaxObjectsAttached);
 
 public:
-    static CPhysMagnet* New(const char* className)
+    static CPhysMagnet* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysMagnet>(className);
+        return CBaseEntity::New<CPhysMagnet>(pszClassName);
     }
 
-    static CPhysMagnet* FromIndex(int iIndex)
+    static CPhysMagnet* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysMagnet>(iIndex);
+        return CBaseEntity::FromIndex<CPhysMagnet>(nIndex);
     }
 
     static CPhysMagnet* FromIndex(CEntityIndex index)

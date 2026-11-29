@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLogicProximity* New(const char* className)
+    static CLogicProximity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicProximity>(className);
+        return CBaseEntity::New<CLogicProximity>(pszClassName);
     }
 
-    static CLogicProximity* FromIndex(int iIndex)
+    static CLogicProximity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicProximity>(iIndex);
+        return CBaseEntity::FromIndex<CLogicProximity>(nIndex);
     }
 
     static CLogicProximity* FromIndex(CEntityIndex index)

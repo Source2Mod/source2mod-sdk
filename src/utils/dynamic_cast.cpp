@@ -119,9 +119,9 @@ namespace
     }
 
     // Whether node `base` is a public base of node `derived` (or the same).
-    bool IsPublicBaseOf(const std::vector<RttiNode>& nodes, size_t base, size_t derived)
+    bool IsPublicBaseOf(const std::vector<RttiNode>& nodes, size_t nBase, size_t nDerived)
     {
-        for (size_t k = base; k != derived; k = nodes[k].parent)
+        for (size_t k = nBase; k != nDerived; k = nodes[k].parent)
         {
             if (!nodes[k].edgePublic)
                 return false;
@@ -134,19 +134,19 @@ namespace
     // the source and the target both public bases of the whole object, the
     // target a unique one. Returns the target's offset in the whole object,
     // or kCastFails.
-    ptrdiff_t ResolveCast(const std::vector<RttiNode>& nodes, const char* dstName, const char* srcName, ptrdiff_t srcOffset)
+    ptrdiff_t ResolveCast(const std::vector<RttiNode>& nodes, const char* pszDstName, const char* pszSrcName, ptrdiff_t nSrcOffset)
     {
         ptrdiff_t found = kCastFails;
         bool ambiguous = false;
 
         for (size_t i = 0; i < nodes.size(); i++)
         {
-            if (!SameType(nodes[i].name, dstName))
+            if (!SameType(nodes[i].name, pszDstName))
                 continue;
 
             for (size_t j = i; j < nodes[i].end; j++)
             {
-                if (nodes[j].offset != srcOffset || !SameType(nodes[j].name, srcName) || !IsPublicBaseOf(nodes, j, i))
+                if (nodes[j].offset != nSrcOffset || !SameType(nodes[j].name, pszSrcName) || !IsPublicBaseOf(nodes, j, i))
                     continue;
 
                 if (found == kCastFails)
@@ -166,7 +166,7 @@ namespace
         bool srcKnown = false, srcPublic = false;
         for (const RttiNode& node : nodes)
         {
-            if (node.offset == srcOffset && SameType(node.name, srcName))
+            if (node.offset == nSrcOffset && SameType(node.name, pszSrcName))
             {
                 srcKnown = true;
                 srcPublic |= node.isPublic;
@@ -180,7 +180,7 @@ namespace
         found = kCastFails;
         for (const RttiNode& node : nodes)
         {
-            if (!node.isPublic || !SameType(node.name, dstName))
+            if (!node.isPublic || !SameType(node.name, pszDstName))
                 continue;
 
             if (found == kCastFails)
@@ -214,50 +214,50 @@ namespace
     constexpr size_t kCastCacheProbes = 32;
     CastCacheEntry g_CastCache[kCastCacheSize];
 
-    size_t CastCacheSlot(const void* vtable, const void* srcType, const void* dstType)
+    size_t CastCacheSlot(const void* pVtable, const void* pSrcType, const void* pDstType)
     {
-        uint64_t h = reinterpret_cast<uintptr_t>(vtable);
-        h = (h ^ (reinterpret_cast<uintptr_t>(srcType) * 0x9E3779B97F4A7C15ull)) * 0xBF58476D1CE4E5B9ull;
-        h = (h ^ (reinterpret_cast<uintptr_t>(dstType) * 0x94D049BB133111EBull)) * 0x9E3779B97F4A7C15ull;
+        uint64_t h = reinterpret_cast<uintptr_t>(pVtable);
+        h = (h ^ (reinterpret_cast<uintptr_t>(pSrcType) * 0x9E3779B97F4A7C15ull)) * 0xBF58476D1CE4E5B9ull;
+        h = (h ^ (reinterpret_cast<uintptr_t>(pDstType) * 0x94D049BB133111EBull)) * 0x9E3779B97F4A7C15ull;
         return static_cast<size_t>(h >> 32) & (kCastCacheSize - 1);
     }
 
-    bool CastCacheFind(const void* vtable, const void* srcType, const void* dstType, ptrdiff_t& delta)
+    bool CastCacheFind(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t& nDelta)
     {
-        size_t slot = CastCacheSlot(vtable, srcType, dstType);
+        size_t slot = CastCacheSlot(pVtable, pSrcType, pDstType);
         for (size_t probe = 0; probe < kCastCacheProbes; probe++, slot = (slot + 1) & (kCastCacheSize - 1))
         {
             const CastCacheEntry& entry = g_CastCache[slot];
             const uint32_t state = entry.state.load(std::memory_order_acquire);
             if (state == 0)
                 return false;
-            if (state == 2 && entry.vtable == vtable && entry.srcType == srcType && entry.dstType == dstType)
+            if (state == 2 && entry.vtable == pVtable && entry.srcType == pSrcType && entry.dstType == pDstType)
             {
-                delta = entry.delta;
+                nDelta = entry.delta;
                 return true;
             }
         }
         return false;
     }
 
-    void CastCacheStore(const void* vtable, const void* srcType, const void* dstType, ptrdiff_t delta)
+    void CastCacheStore(const void* pVtable, const void* pSrcType, const void* pDstType, ptrdiff_t nDelta)
     {
-        size_t slot = CastCacheSlot(vtable, srcType, dstType);
+        size_t slot = CastCacheSlot(pVtable, pSrcType, pDstType);
         for (size_t probe = 0; probe < kCastCacheProbes; probe++, slot = (slot + 1) & (kCastCacheSize - 1))
         {
             CastCacheEntry& entry = g_CastCache[slot];
             uint32_t expected = 0;
             if (entry.state.compare_exchange_strong(expected, 1, std::memory_order_acq_rel))
             {
-                entry.vtable = vtable;
-                entry.srcType = srcType;
-                entry.dstType = dstType;
-                entry.delta = delta;
+                entry.vtable = pVtable;
+                entry.srcType = pSrcType;
+                entry.dstType = pDstType;
+                entry.delta = nDelta;
                 entry.state.store(2, std::memory_order_release);
                 return;
             }
             // Another thread got there first with the same cast -- done.
-            if (expected == 2 && entry.vtable == vtable && entry.srcType == srcType && entry.dstType == dstType)
+            if (expected == 2 && entry.vtable == pVtable && entry.srcType == pSrcType && entry.dstType == pDstType)
                 return;
         }
     }
@@ -584,9 +584,9 @@ namespace
 
     // Which record a type_info is, from the name of the type_info's own type
     // -- no symbol or signature of the owning runtime needed.
-    TypeInfoKind GetKind(const ItaniumTypeInfo* type)
+    TypeInfoKind GetKind(const ItaniumTypeInfo* pType)
     {
-        const auto* meta = ISource2ModMemory(type->vtable).Offset(-0x8).Deref().RCast<const ItaniumTypeInfo*>();
+        const auto* meta = ISource2ModMemory(pType->vtable).Offset(-0x8).Deref().RCast<const ItaniumTypeInfo*>();
         const char* name = meta->name;
         if (std::strcmp(name, "N10__cxxabiv120__si_class_type_infoE") == 0)
             return TypeInfoKind::Si;
@@ -595,21 +595,21 @@ namespace
         return TypeInfoKind::Class;
     }
 
-    void WalkBases(const ItaniumTypeInfo* type, const char* whole, ptrdiff_t offset, size_t parent, bool edgePublic, std::vector<RttiNode>& nodes)
+    void WalkBases(const ItaniumTypeInfo* pType, const char* pszWhole, ptrdiff_t nOffset, size_t nParent, bool bEdgePublic, std::vector<RttiNode>& nodes)
     {
         const size_t index = nodes.size();
-        const bool isPublic = edgePublic && (parent == kNoParent || nodes[parent].isPublic);
-        nodes.push_back({type->name, offset, parent, edgePublic, isPublic, 0});
+        const bool isPublic = bEdgePublic && (nParent == kNoParent || nodes[nParent].isPublic);
+        nodes.push_back({pType->name, nOffset, nParent, bEdgePublic, isPublic, 0});
 
-        switch (GetKind(type))
+        switch (GetKind(pType))
         {
         case TypeInfoKind::Si:
-            WalkBases(static_cast<const ItaniumSiTypeInfo*>(type)->base, whole, offset, index, true, nodes);
+            WalkBases(static_cast<const ItaniumSiTypeInfo*>(pType)->base, pszWhole, nOffset, index, true, nodes);
             break;
 
         case TypeInfoKind::Vmi:
         {
-            const auto* vmi = static_cast<const ItaniumVmiTypeInfo*>(type);
+            const auto* vmi = static_cast<const ItaniumVmiTypeInfo*>(pType);
             for (uint32_t i = 0; i < vmi->baseCount; i++)
             {
                 const ItaniumBaseInfo& base = vmi->bases[i];
@@ -618,9 +618,9 @@ namespace
                 {
                     // A virtual base: the offset is a slot in this
                     // subobject's vtable that holds the real offset.
-                    baseOffset = ISource2ModMemory(whole).Offset(offset).Deref().Offset(baseOffset).GetValue<ptrdiff_t>();
+                    baseOffset = ISource2ModMemory(pszWhole).Offset(nOffset).Deref().Offset(baseOffset).GetValue<ptrdiff_t>();
                 }
-                WalkBases(base.type, whole, offset + baseOffset, index, (base.offsetFlags & 2) != 0, nodes);
+                WalkBases(base.type, pszWhole, nOffset + baseOffset, index, (base.offsetFlags & 2) != 0, nodes);
             }
             break;
         }
@@ -633,10 +633,10 @@ namespace
     }
 
     // kCastFails, or the delta from src to the target.
-    ptrdiff_t ComputeCast(const void* src, const ItaniumTypeInfo* srcType, const ItaniumTypeInfo* dstType)
+    ptrdiff_t ComputeCast(const void* pSrc, const ItaniumTypeInfo* pSrcType, const ItaniumTypeInfo* pDstType)
     {
         // The vtable prefix: offset to the whole object at -0x10, its type_info at -0x8.
-        const ISource2ModMemory vtable = ISource2ModMemory(src).Deref();
+        const ISource2ModMemory vtable = ISource2ModMemory(pSrc).Deref();
         if (!IsRttiAddress(vtable))
             return kCastFails;
 
@@ -645,13 +645,13 @@ namespace
         if (!IsRttiAddress(wholeType))
             return kCastFails;
 
-        const char* whole = static_cast<const char*>(src) + offsetToTop;
+        const char* whole = static_cast<const char*>(pSrc) + offsetToTop;
 
         std::vector<RttiNode> nodes;
         nodes.reserve(16);
         WalkBases(wholeType, whole, 0, kNoParent, true, nodes);
 
-        const ptrdiff_t dstOffset = ResolveCast(nodes, dstType->name, srcType->name, -offsetToTop);
+        const ptrdiff_t dstOffset = ResolveCast(nodes, pDstType->name, pSrcType->name, -offsetToTop);
         if (dstOffset == kCastFails)
             return kCastFails;
 
@@ -662,22 +662,22 @@ namespace
 // Hidden: calls from this binary bind to it at link time, and nothing outside
 // it -- the server, other plugins -- ever sees it. The compiler checks the
 // null pointer before it calls.
-extern "C" __attribute__((visibility("hidden"))) void* __dynamic_cast(const void* src, const void* srcType, const void* dstType, ptrdiff_t /*src2dst*/)
+extern "C" __attribute__((visibility("hidden"))) void* __dynamic_cast(const void* pSrc, const void* pSrcType, const void* pDstType, ptrdiff_t /*src2dst*/)
 {
-    const void* vtable = *static_cast<const void* const*>(src);
+    const void* vtable = *static_cast<const void* const*>(pSrc);
 
     ptrdiff_t delta;
-    if (!CastCacheFind(vtable, srcType, dstType, delta))
+    if (!CastCacheFind(vtable, pSrcType, pDstType, delta))
     {
-        delta = ComputeCast(src, static_cast<const ItaniumTypeInfo*>(srcType), static_cast<const ItaniumTypeInfo*>(dstType));
+        delta = ComputeCast(pSrc, static_cast<const ItaniumTypeInfo*>(pSrcType), static_cast<const ItaniumTypeInfo*>(pDstType));
         if (delta != kCastFails || IsRttiAddress(vtable))
-            CastCacheStore(vtable, srcType, dstType, delta);
+            CastCacheStore(vtable, pSrcType, pDstType, delta);
     }
 
     if (delta == kCastFails)
         return nullptr;
 
-    return const_cast<char*>(static_cast<const char*>(src)) + delta;
+    return const_cast<char*>(static_cast<const char*>(pSrc)) + delta;
 }
 
 #endif

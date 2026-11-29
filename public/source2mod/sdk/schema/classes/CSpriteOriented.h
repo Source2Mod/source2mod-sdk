@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSpriteOriented* New(const char* className)
+    static CSpriteOriented* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSpriteOriented>(className);
+        return CBaseEntity::New<CSpriteOriented>(pszClassName);
     }
 
-    static CSpriteOriented* FromIndex(int iIndex)
+    static CSpriteOriented* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSpriteOriented>(iIndex);
+        return CBaseEntity::FromIndex<CSpriteOriented>(nIndex);
     }
 
     static CSpriteOriented* FromIndex(CEntityIndex index)

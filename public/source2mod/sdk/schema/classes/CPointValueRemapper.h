@@ -114,14 +114,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDisengage);
 
 public:
-    static CPointValueRemapper* New(const char* className)
+    static CPointValueRemapper* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointValueRemapper>(className);
+        return CBaseEntity::New<CPointValueRemapper>(pszClassName);
     }
 
-    static CPointValueRemapper* FromIndex(int iIndex)
+    static CPointValueRemapper* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointValueRemapper>(iIndex);
+        return CBaseEntity::FromIndex<CPointValueRemapper>(nIndex);
     }
 
     static CPointValueRemapper* FromIndex(CEntityIndex index)

@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnShowMessage);
 
 public:
-    static CMessage* New(const char* className)
+    static CMessage* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMessage>(className);
+        return CBaseEntity::New<CMessage>(pszClassName);
     }
 
-    static CMessage* FromIndex(int iIndex)
+    static CMessage* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMessage>(iIndex);
+        return CBaseEntity::FromIndex<CMessage>(nIndex);
     }
 
     static CMessage* FromIndex(CEntityIndex index)

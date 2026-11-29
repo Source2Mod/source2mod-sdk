@@ -39,7 +39,7 @@
 #include "source2mod/ISource2ModSounds.h"
 SOURCE2MOD_GLOBALVARS();
 
-ISource2ModSound* ISource2ModSound::New(const char* name)
+ISource2ModSound* ISource2ModSound::New(const char* pszName)
 {
-    return g_pSource2ModSounds ? g_pSource2ModSounds->CreateSound(name) : nullptr;
+    return g_pSource2ModSounds ? g_pSource2ModSounds->CreateSound(pszName) : nullptr;
 }

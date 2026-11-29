@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoDeathmatchSpawn* New(const char* className)
+    static CInfoDeathmatchSpawn* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoDeathmatchSpawn>(className);
+        return CBaseEntity::New<CInfoDeathmatchSpawn>(pszClassName);
     }
 
-    static CInfoDeathmatchSpawn* FromIndex(int iIndex)
+    static CInfoDeathmatchSpawn* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoDeathmatchSpawn>(iIndex);
+        return CBaseEntity::FromIndex<CInfoDeathmatchSpawn>(nIndex);
     }
 
     static CInfoDeathmatchSpawn* FromIndex(CEntityIndex index)

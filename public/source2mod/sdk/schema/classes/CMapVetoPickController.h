@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nPhaseDurationTicks);
 
 public:
-    static CMapVetoPickController* New(const char* className)
+    static CMapVetoPickController* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMapVetoPickController>(className);
+        return CBaseEntity::New<CMapVetoPickController>(pszClassName);
     }
 
-    static CMapVetoPickController* FromIndex(int iIndex)
+    static CMapVetoPickController* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMapVetoPickController>(iIndex);
+        return CBaseEntity::FromIndex<CMapVetoPickController>(nIndex);
     }
 
     static CMapVetoPickController* FromIndex(CEntityIndex index)

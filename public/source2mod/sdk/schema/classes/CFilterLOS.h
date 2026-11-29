@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFilterLOS* New(const char* className)
+    static CFilterLOS* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterLOS>(className);
+        return CBaseEntity::New<CFilterLOS>(pszClassName);
     }
 
-    static CFilterLOS* FromIndex(int iIndex)
+    static CFilterLOS* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterLOS>(iIndex);
+        return CBaseEntity::FromIndex<CFilterLOS>(nIndex);
     }
 
     static CFilterLOS* FromIndex(CEntityIndex index)

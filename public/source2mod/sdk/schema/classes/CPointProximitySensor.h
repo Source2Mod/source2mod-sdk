@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hTargetEntity);
 
 public:
-    static CPointProximitySensor* New(const char* className)
+    static CPointProximitySensor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointProximitySensor>(className);
+        return CBaseEntity::New<CPointProximitySensor>(pszClassName);
     }
 
-    static CPointProximitySensor* FromIndex(int iIndex)
+    static CPointProximitySensor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointProximitySensor>(iIndex);
+        return CBaseEntity::FromIndex<CPointProximitySensor>(nIndex);
     }
 
     static CPointProximitySensor* FromIndex(CEntityIndex index)

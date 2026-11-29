@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nSpotRules);
 
 public:
-    static CItemDefuser* New(const char* className)
+    static CItemDefuser* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemDefuser>(className);
+        return CBaseEntity::New<CItemDefuser>(pszClassName);
     }
 
-    static CItemDefuser* FromIndex(int iIndex)
+    static CItemDefuser* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemDefuser>(iIndex);
+        return CBaseEntity::FromIndex<CItemDefuser>(nIndex);
     }
 
     static CItemDefuser* FromIndex(CEntityIndex index)

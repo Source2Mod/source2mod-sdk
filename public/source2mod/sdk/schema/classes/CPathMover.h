@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(float, m_flSampleSpacing);
 
 public:
-    static CPathMover* New(const char* className)
+    static CPathMover* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathMover>(className);
+        return CBaseEntity::New<CPathMover>(pszClassName);
     }
 
-    static CPathMover* FromIndex(int iIndex)
+    static CPathMover* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathMover>(iIndex);
+        return CBaseEntity::FromIndex<CPathMover>(nIndex);
     }
 
     static CPathMover* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoTeleportDestination* New(const char* className)
+    static CInfoTeleportDestination* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoTeleportDestination>(className);
+        return CBaseEntity::New<CInfoTeleportDestination>(pszClassName);
     }
 
-    static CInfoTeleportDestination* FromIndex(int iIndex)
+    static CInfoTeleportDestination* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoTeleportDestination>(iIndex);
+        return CBaseEntity::FromIndex<CInfoTeleportDestination>(nIndex);
     }
 
     static CInfoTeleportDestination* FromIndex(CEntityIndex index)

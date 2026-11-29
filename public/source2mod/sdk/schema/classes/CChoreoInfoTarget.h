@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CChoreoInfoTarget* New(const char* className)
+    static CChoreoInfoTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CChoreoInfoTarget>(className);
+        return CBaseEntity::New<CChoreoInfoTarget>(pszClassName);
     }
 
-    static CChoreoInfoTarget* FromIndex(int iIndex)
+    static CChoreoInfoTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CChoreoInfoTarget>(iIndex);
+        return CBaseEntity::FromIndex<CChoreoInfoTarget>(nIndex);
     }
 
     static CChoreoInfoTarget* FromIndex(CEntityIndex index)

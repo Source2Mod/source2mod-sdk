@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLightEnvironmentEntity* New(const char* className)
+    static CLightEnvironmentEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLightEnvironmentEntity>(className);
+        return CBaseEntity::New<CLightEnvironmentEntity>(pszClassName);
     }
 
-    static CLightEnvironmentEntity* FromIndex(int iIndex)
+    static CLightEnvironmentEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLightEnvironmentEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLightEnvironmentEntity>(nIndex);
     }
 
     static CLightEnvironmentEntity* FromIndex(CEntityIndex index)

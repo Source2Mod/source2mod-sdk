@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnBreak);
 
 public:
-    static CPhysConstraint* New(const char* className)
+    static CPhysConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysConstraint>(className);
+        return CBaseEntity::New<CPhysConstraint>(pszClassName);
     }
 
-    static CPhysConstraint* FromIndex(int iIndex)
+    static CPhysConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CPhysConstraint>(nIndex);
     }
 
     static CPhysConstraint* FromIndex(CEntityIndex index)

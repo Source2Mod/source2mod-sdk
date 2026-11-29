@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(Vector, m_vExtent);
 
 public:
-    static CScriptNavBlocker* New(const char* className)
+    static CScriptNavBlocker* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CScriptNavBlocker>(className);
+        return CBaseEntity::New<CScriptNavBlocker>(pszClassName);
     }
 
-    static CScriptNavBlocker* FromIndex(int iIndex)
+    static CScriptNavBlocker* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CScriptNavBlocker>(iIndex);
+        return CBaseEntity::FromIndex<CScriptNavBlocker>(nIndex);
     }
 
     static CScriptNavBlocker* FromIndex(CEntityIndex index)

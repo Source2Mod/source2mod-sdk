@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CSkyCamera*, m_pNext);
 
 public:
-    static CSkyCamera* New(const char* className)
+    static CSkyCamera* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSkyCamera>(className);
+        return CBaseEntity::New<CSkyCamera>(pszClassName);
     }
 
-    static CSkyCamera* FromIndex(int iIndex)
+    static CSkyCamera* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSkyCamera>(iIndex);
+        return CBaseEntity::FromIndex<CSkyCamera>(nIndex);
     }
 
     static CSkyCamera* FromIndex(CEntityIndex index)

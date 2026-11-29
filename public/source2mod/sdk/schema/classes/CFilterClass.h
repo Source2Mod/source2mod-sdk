@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iFilterClass);
 
 public:
-    static CFilterClass* New(const char* className)
+    static CFilterClass* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterClass>(className);
+        return CBaseEntity::New<CFilterClass>(pszClassName);
     }
 
-    static CFilterClass* FromIndex(int iIndex)
+    static CFilterClass* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterClass>(iIndex);
+        return CBaseEntity::FromIndex<CFilterClass>(nIndex);
     }
 
     static CFilterClass* FromIndex(CEntityIndex index)

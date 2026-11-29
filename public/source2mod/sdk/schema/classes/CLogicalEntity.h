@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CLogicalEntity* New(const char* className)
+    static CLogicalEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicalEntity>(className);
+        return CBaseEntity::New<CLogicalEntity>(pszClassName);
     }
 
-    static CLogicalEntity* FromIndex(int iIndex)
+    static CLogicalEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicalEntity>(iIndex);
+        return CBaseEntity::FromIndex<CLogicalEntity>(nIndex);
     }
 
     static CLogicalEntity* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CHostageAlias_info_hostage_spawn* New(const char* className)
+    static CHostageAlias_info_hostage_spawn* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostageAlias_info_hostage_spawn>(className);
+        return CBaseEntity::New<CHostageAlias_info_hostage_spawn>(pszClassName);
     }
 
-    static CHostageAlias_info_hostage_spawn* FromIndex(int iIndex)
+    static CHostageAlias_info_hostage_spawn* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostageAlias_info_hostage_spawn>(iIndex);
+        return CBaseEntity::FromIndex<CHostageAlias_info_hostage_spawn>(nIndex);
     }
 
     static CHostageAlias_info_hostage_spawn* FromIndex(CEntityIndex index)

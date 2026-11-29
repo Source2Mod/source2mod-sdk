@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(bool, m_bIgnoreParentOrientation);
 
 public:
-    static CPointClientUIWorldPanel* New(const char* className)
+    static CPointClientUIWorldPanel* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointClientUIWorldPanel>(className);
+        return CBaseEntity::New<CPointClientUIWorldPanel>(pszClassName);
     }
 
-    static CPointClientUIWorldPanel* FromIndex(int iIndex)
+    static CPointClientUIWorldPanel* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointClientUIWorldPanel>(iIndex);
+        return CBaseEntity::FromIndex<CPointClientUIWorldPanel>(nIndex);
     }
 
     static CPointClientUIWorldPanel* FromIndex(CEntityIndex index)

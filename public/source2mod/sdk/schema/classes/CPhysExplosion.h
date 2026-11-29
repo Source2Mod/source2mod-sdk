@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnPushedPlayer);
 
 public:
-    static CPhysExplosion* New(const char* className)
+    static CPhysExplosion* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysExplosion>(className);
+        return CBaseEntity::New<CPhysExplosion>(pszClassName);
     }
 
-    static CPhysExplosion* FromIndex(int iIndex)
+    static CPhysExplosion* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysExplosion>(iIndex);
+        return CBaseEntity::FromIndex<CPhysExplosion>(nIndex);
     }
 
     static CPhysExplosion* FromIndex(CEntityIndex index)

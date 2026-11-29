@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CGameRulesProxy* New(const char* className)
+    static CGameRulesProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGameRulesProxy>(className);
+        return CBaseEntity::New<CGameRulesProxy>(pszClassName);
     }
 
-    static CGameRulesProxy* FromIndex(int iIndex)
+    static CGameRulesProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGameRulesProxy>(iIndex);
+        return CBaseEntity::FromIndex<CGameRulesProxy>(nIndex);
     }
 
     static CGameRulesProxy* FromIndex(CEntityIndex index)

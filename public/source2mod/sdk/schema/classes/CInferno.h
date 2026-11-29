@@ -92,14 +92,14 @@ public:
     SCHEMA_FIELD(uint16_t, m_nSourceItemDefIndex);
 
 public:
-    static CInferno* New(const char* className)
+    static CInferno* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInferno>(className);
+        return CBaseEntity::New<CInferno>(pszClassName);
     }
 
-    static CInferno* FromIndex(int iIndex)
+    static CInferno* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInferno>(iIndex);
+        return CBaseEntity::FromIndex<CInferno>(nIndex);
     }
 
     static CInferno* FromIndex(CEntityIndex index)

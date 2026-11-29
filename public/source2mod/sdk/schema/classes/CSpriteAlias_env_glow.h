@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSpriteAlias_env_glow* New(const char* className)
+    static CSpriteAlias_env_glow* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSpriteAlias_env_glow>(className);
+        return CBaseEntity::New<CSpriteAlias_env_glow>(pszClassName);
     }
 
-    static CSpriteAlias_env_glow* FromIndex(int iIndex)
+    static CSpriteAlias_env_glow* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSpriteAlias_env_glow>(iIndex);
+        return CBaseEntity::FromIndex<CSpriteAlias_env_glow>(nIndex);
     }
 
     static CSpriteAlias_env_glow* FromIndex(CEntityIndex index)

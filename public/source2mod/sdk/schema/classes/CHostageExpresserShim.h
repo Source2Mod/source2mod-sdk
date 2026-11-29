@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CAI_Expresser*, m_pExpresser);
 
 public:
-    static CHostageExpresserShim* New(const char* className)
+    static CHostageExpresserShim* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostageExpresserShim>(className);
+        return CBaseEntity::New<CHostageExpresserShim>(pszClassName);
     }
 
-    static CHostageExpresserShim* FromIndex(int iIndex)
+    static CHostageExpresserShim* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostageExpresserShim>(iIndex);
+        return CBaseEntity::FromIndex<CHostageExpresserShim>(nIndex);
     }
 
     static CHostageExpresserShim* FromIndex(CEntityIndex index)

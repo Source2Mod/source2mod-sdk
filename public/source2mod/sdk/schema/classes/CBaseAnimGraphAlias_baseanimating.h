@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CBaseAnimGraphAlias_baseanimating* New(const char* className)
+    static CBaseAnimGraphAlias_baseanimating* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseAnimGraphAlias_baseanimating>(className);
+        return CBaseEntity::New<CBaseAnimGraphAlias_baseanimating>(pszClassName);
     }
 
-    static CBaseAnimGraphAlias_baseanimating* FromIndex(int iIndex)
+    static CBaseAnimGraphAlias_baseanimating* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseAnimGraphAlias_baseanimating>(iIndex);
+        return CBaseEntity::FromIndex<CBaseAnimGraphAlias_baseanimating>(nIndex);
     }
 
     static CBaseAnimGraphAlias_baseanimating* FromIndex(CEntityIndex index)

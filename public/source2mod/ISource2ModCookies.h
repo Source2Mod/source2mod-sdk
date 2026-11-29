@@ -109,15 +109,15 @@ public:
      * @return The cookie, 0 for an empty name or one longer than
      *         SOURCE2MOD_COOKIE_MAX_NAME_LENGTH.
      */
-    virtual Source2ModCookieId RegisterCookie(const char* name, const char* description, Source2ModCookieAccess access) = 0;
+    virtual Source2ModCookieId RegisterCookie(const char* pszName, const char* pszDescription, Source2ModCookieAccess eAccess) = 0;
 
     /// A registered cookie by name; 0 when there is none.
-    virtual Source2ModCookieId FindCookie(const char* name) = 0;
+    virtual Source2ModCookieId FindCookie(const char* pszName) = 0;
 
     /// Its name / description; nullptr for a bad id.
-    virtual const char* GetCookieName(Source2ModCookieId cookie) = 0;
-    virtual const char* GetCookieDescription(Source2ModCookieId cookie) = 0;
-    virtual Source2ModCookieAccess GetCookieAccess(Source2ModCookieId cookie) = 0;
+    virtual const char* GetCookieName(Source2ModCookieId nCookie) = 0;
+    virtual const char* GetCookieDescription(Source2ModCookieId nCookie) = 0;
+    virtual Source2ModCookieAccess GetCookieAccess(Source2ModCookieId nCookie) = 0;
 
     /// How many cookies are registered; ids run from 1 to that.
     virtual int GetCookieCount() = 0;
@@ -135,7 +135,7 @@ public:
      * @return false (and "") when the player has never had one, or the
      *         values are not loaded yet.
      */
-    virtual bool GetCookie(CPlayerSlot slot, Source2ModCookieId cookie, char* out, size_t maxlen) = 0;
+    virtual bool GetCookie(CPlayerSlot slot, Source2ModCookieId nCookie, char* pszOut, size_t nMaxlen) = 0;
 
     /**
      * @brief Sets the player's value and saves it.
@@ -143,17 +143,17 @@ public:
      * @return false for an empty slot, a bot, a bad id or a value longer than
      *         SOURCE2MOD_COOKIE_MAX_VALUE_LENGTH.
      */
-    virtual bool SetCookie(CPlayerSlot slot, Source2ModCookieId cookie, const char* value) = 0;
+    virtual bool SetCookie(CPlayerSlot slot, Source2ModCookieId nCookie, const char* pszValue) = 0;
 
     /// When the value was last set, Unix time; 0 when it never was.
-    virtual int64_t GetCookieTime(CPlayerSlot slot, Source2ModCookieId cookie) = 0;
+    virtual int64_t GetCookieTime(CPlayerSlot slot, Source2ModCookieId nCookie) = 0;
 
     /**
      * @brief Sets the value of a player who need not be connected.
      *
-     * @param steamId A SteamID64.
+     * @param nSteamId A SteamID64.
      */
-    virtual bool SetCookieBySteamID(uint64 steamId, Source2ModCookieId cookie, const char* value) = 0;
+    virtual bool SetCookieBySteamID(uint64 nSteamId, Source2ModCookieId nCookie, const char* pszValue) = 0;
 
     /* =========================
     Listeners
@@ -162,7 +162,7 @@ public:
     /// Runs `callback` whenever a player's cookies were loaded. Goes with the plugin.
     virtual Source2ModCookiesListenerId AddCookiesCachedListener(CookiesCachedCallback callback) = 0;
 
-    virtual bool RemoveCookiesCachedListener(Source2ModCookiesListenerId id) = 0;
+    virtual bool RemoveCookiesCachedListener(Source2ModCookiesListenerId nId) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_COOKIES_H

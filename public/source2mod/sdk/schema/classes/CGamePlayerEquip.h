@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CGamePlayerEquip* New(const char* className)
+    static CGamePlayerEquip* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGamePlayerEquip>(className);
+        return CBaseEntity::New<CGamePlayerEquip>(pszClassName);
     }
 
-    static CGamePlayerEquip* FromIndex(int iIndex)
+    static CGamePlayerEquip* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGamePlayerEquip>(iIndex);
+        return CBaseEntity::FromIndex<CGamePlayerEquip>(nIndex);
     }
 
     static CGamePlayerEquip* FromIndex(CEntityIndex index)

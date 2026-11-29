@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bFirstAttack);
 
 public:
-    static CKnife* New(const char* className)
+    static CKnife* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CKnife>(className);
+        return CBaseEntity::New<CKnife>(pszClassName);
     }
 
-    static CKnife* FromIndex(int iIndex)
+    static CKnife* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CKnife>(iIndex);
+        return CBaseEntity::FromIndex<CKnife>(nIndex);
     }
 
     static CKnife* FromIndex(CEntityIndex index)

@@ -82,14 +82,14 @@ public:
     SCHEMA_FIELD(CUtlVector<float>, m_PathNodes_RadiusScale);
 
 public:
-    static CPathParticleRope* New(const char* className)
+    static CPathParticleRope* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathParticleRope>(className);
+        return CBaseEntity::New<CPathParticleRope>(pszClassName);
     }
 
-    static CPathParticleRope* FromIndex(int iIndex)
+    static CPathParticleRope* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathParticleRope>(iIndex);
+        return CBaseEntity::FromIndex<CPathParticleRope>(nIndex);
     }
 
     static CPathParticleRope* FromIndex(CEntityIndex index)

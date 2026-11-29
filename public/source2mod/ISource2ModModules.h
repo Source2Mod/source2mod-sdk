@@ -37,12 +37,12 @@ public:
     virtual ~ISource2ModModules() = default;
 
     /// One of the common modules; nullptr while it is not loaded.
-    virtual ISource2ModModule* Get(Source2ModModuleId id) = 0;
+    virtual ISource2ModModule* Get(Source2ModModuleId eId) = 0;
 
     /// A module by name, without the extension ("server", "engine2"); nullptr
     /// while it is not loaded.
-    virtual ISource2ModModule* Get(const char* name) = 0;
+    virtual ISource2ModModule* Get(const char* pszName) = 0;
 
     /// The module an address lies in; nullptr when it lies in none.
-    virtual ISource2ModModule* GetFromAddress(const void* address) = 0;
+    virtual ISource2ModModule* GetFromAddress(const void* pAddress) = 0;
 };

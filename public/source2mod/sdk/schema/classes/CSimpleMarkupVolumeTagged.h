@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSimpleMarkupVolumeTagged* New(const char* className)
+    static CSimpleMarkupVolumeTagged* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSimpleMarkupVolumeTagged>(className);
+        return CBaseEntity::New<CSimpleMarkupVolumeTagged>(pszClassName);
     }
 
-    static CSimpleMarkupVolumeTagged* FromIndex(int iIndex)
+    static CSimpleMarkupVolumeTagged* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSimpleMarkupVolumeTagged>(iIndex);
+        return CBaseEntity::FromIndex<CSimpleMarkupVolumeTagged>(nIndex);
     }
 
     static CSimpleMarkupVolumeTagged* FromIndex(CEntityIndex index)

@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(float, m_flTLength);
 
 public:
-    static CBasePlatTrain* New(const char* className)
+    static CBasePlatTrain* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBasePlatTrain>(className);
+        return CBaseEntity::New<CBasePlatTrain>(pszClassName);
     }
 
-    static CBasePlatTrain* FromIndex(int iIndex)
+    static CBasePlatTrain* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlatTrain>(iIndex);
+        return CBaseEntity::FromIndex<CBasePlatTrain>(nIndex);
     }
 
     static CBasePlatTrain* FromIndex(CEntityIndex index)

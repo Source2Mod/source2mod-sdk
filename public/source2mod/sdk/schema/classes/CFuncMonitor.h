@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(bool, m_bStartEnabled);
 
 public:
-    static CFuncMonitor* New(const char* className)
+    static CFuncMonitor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncMonitor>(className);
+        return CBaseEntity::New<CFuncMonitor>(pszClassName);
     }
 
-    static CFuncMonitor* FromIndex(int iIndex)
+    static CFuncMonitor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMonitor>(iIndex);
+        return CBaseEntity::FromIndex<CFuncMonitor>(nIndex);
     }
 
     static CFuncMonitor* FromIndex(CEntityIndex index)

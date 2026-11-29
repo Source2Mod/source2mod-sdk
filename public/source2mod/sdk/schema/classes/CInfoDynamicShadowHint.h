@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hLight);
 
 public:
-    static CInfoDynamicShadowHint* New(const char* className)
+    static CInfoDynamicShadowHint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoDynamicShadowHint>(className);
+        return CBaseEntity::New<CInfoDynamicShadowHint>(pszClassName);
     }
 
-    static CInfoDynamicShadowHint* FromIndex(int iIndex)
+    static CInfoDynamicShadowHint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoDynamicShadowHint>(iIndex);
+        return CBaseEntity::FromIndex<CInfoDynamicShadowHint>(nIndex);
     }
 
     static CInfoDynamicShadowHint* FromIndex(CEntityIndex index)

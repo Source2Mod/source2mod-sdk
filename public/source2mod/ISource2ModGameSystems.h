@@ -201,15 +201,15 @@ public:
     * @brief One of the engine's own game systems, by the name its factory has
     *        ("CCSGameRulesGameSystem", ...); nullptr when there is none.
       */
-    virtual IGameSystem* FindByName(const char* name) = 0;
+    virtual IGameSystem* FindByName(const char* pszName) = 0;
 
     /**
 
     * @brief Makes a game system for @p owner, not registered yet.
-    * @param name What GetName() answers, for logs.
+    * @param pszName What GetName() answers, for logs.
     * @return Its id, 0 on failure.
       */
-    virtual Source2ModGameSystemId Create(const char* name) = 0;
+    virtual Source2ModGameSystemId Create(const char* pszName) = 0;
 
     /**
 
@@ -217,21 +217,21 @@ public:
     *        they were added.
     * @return The handler's id (for Unhook()), 0 on failure.
       */
-    virtual Source2ModHookId Hook(Source2ModGameSystemId system, GameSystemEvent event, GameSystemHandler handler) = 0;
+    virtual Source2ModHookId Hook(Source2ModGameSystemId nSystem, GameSystemEvent eEvent, GameSystemHandler handler) = 0;
 
     /// Removes a handler by the id Hook() returned.
-    virtual bool Unhook(Source2ModHookId hook) = 0;
+    virtual bool Unhook(Source2ModHookId nHook) = 0;
 
     /// Hands the system to the engine. False when unavailable or unknown.
-    virtual bool Register(Source2ModGameSystemId system) = 0;
+    virtual bool Register(Source2ModGameSystemId nSystem) = 0;
 
     /// Takes it out of the engine again; it can be registered later.
-    virtual bool Unregister(Source2ModGameSystemId system) = 0;
+    virtual bool Unregister(Source2ModGameSystemId nSystem) = 0;
 
-    virtual bool IsRegistered(Source2ModGameSystemId system) = 0;
+    virtual bool IsRegistered(Source2ModGameSystemId nSystem) = 0;
 
     /// Unregisters it and removes it with its handlers.
-    virtual bool Destroy(Source2ModGameSystemId system) = 0;
+    virtual bool Destroy(Source2ModGameSystemId nSystem) = 0;
 
     /**
 
@@ -242,10 +242,10 @@ public:
     * @endcode
       */
     template <typename EVENT>
-    Source2ModHookId Hook(Source2ModGameSystemId system, Source2ModCallback<void(const EVENT*)> handler)
+    Source2ModHookId Hook(Source2ModGameSystemId nSystem, Source2ModCallback<void(const EVENT*)> handler)
     {
-        GameSystemHandler wrapped = [handler](const void* msg) { handler(static_cast<const EVENT*>(msg)); };
-        return Hook(system, GameSystemEventOf<EVENT>::value, std::move(wrapped));
+        GameSystemHandler wrapped = [handler](const void* pMsg) { handler(static_cast<const EVENT*>(pMsg)); };
+        return Hook(nSystem, GameSystemEventOf<EVENT>::value, std::move(wrapped));
     }
 };
 

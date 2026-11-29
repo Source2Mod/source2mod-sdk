@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_PanelID);
 
 public:
-    static CBaseClientUIEntity* New(const char* className)
+    static CBaseClientUIEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseClientUIEntity>(className);
+        return CBaseEntity::New<CBaseClientUIEntity>(pszClassName);
     }
 
-    static CBaseClientUIEntity* FromIndex(int iIndex)
+    static CBaseClientUIEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseClientUIEntity>(iIndex);
+        return CBaseEntity::FromIndex<CBaseClientUIEntity>(nIndex);
     }
 
     static CBaseClientUIEntity* FromIndex(CEntityIndex index)

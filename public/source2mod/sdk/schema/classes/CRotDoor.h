@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bSolidBsp);
 
 public:
-    static CRotDoor* New(const char* className)
+    static CRotDoor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRotDoor>(className);
+        return CBaseEntity::New<CRotDoor>(pszClassName);
     }
 
-    static CRotDoor* FromIndex(int iIndex)
+    static CRotDoor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRotDoor>(iIndex);
+        return CBaseEntity::FromIndex<CRotDoor>(nIndex);
     }
 
     static CRotDoor* FromIndex(CEntityIndex index)

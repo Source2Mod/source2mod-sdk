@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(bool, m_bRedraw);
 
 public:
-    static CWeaponBaseItem* New(const char* className)
+    static CWeaponBaseItem* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponBaseItem>(className);
+        return CBaseEntity::New<CWeaponBaseItem>(pszClassName);
     }
 
-    static CWeaponBaseItem* FromIndex(int iIndex)
+    static CWeaponBaseItem* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponBaseItem>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponBaseItem>(nIndex);
     }
 
     static CWeaponBaseItem* FromIndex(CEntityIndex index)

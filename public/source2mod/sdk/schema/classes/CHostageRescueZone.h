@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CHostageRescueZone* New(const char* className)
+    static CHostageRescueZone* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHostageRescueZone>(className);
+        return CBaseEntity::New<CHostageRescueZone>(pszClassName);
     }
 
-    static CHostageRescueZone* FromIndex(int iIndex)
+    static CHostageRescueZone* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHostageRescueZone>(iIndex);
+        return CBaseEntity::FromIndex<CHostageRescueZone>(nIndex);
     }
 
     static CHostageRescueZone* FromIndex(CEntityIndex index)

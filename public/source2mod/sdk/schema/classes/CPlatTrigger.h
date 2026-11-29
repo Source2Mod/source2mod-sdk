@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CHandle<CFuncPlat>, m_pPlatform);
 
 public:
-    static CPlatTrigger* New(const char* className)
+    static CPlatTrigger* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPlatTrigger>(className);
+        return CBaseEntity::New<CPlatTrigger>(pszClassName);
     }
 
-    static CPlatTrigger* FromIndex(int iIndex)
+    static CPlatTrigger* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPlatTrigger>(iIndex);
+        return CBaseEntity::FromIndex<CPlatTrigger>(nIndex);
     }
 
     static CPlatTrigger* FromIndex(CEntityIndex index)

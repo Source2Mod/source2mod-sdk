@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bOrphanInsteadOfDeletingChildrenOnRemove);
 
 public:
-    static CPointChildModifier* New(const char* className)
+    static CPointChildModifier* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointChildModifier>(className);
+        return CBaseEntity::New<CPointChildModifier>(pszClassName);
     }
 
-    static CPointChildModifier* FromIndex(int iIndex)
+    static CPointChildModifier* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointChildModifier>(iIndex);
+        return CBaseEntity::FromIndex<CPointChildModifier>(nIndex);
     }
 
     static CPointChildModifier* FromIndex(CEntityIndex index)

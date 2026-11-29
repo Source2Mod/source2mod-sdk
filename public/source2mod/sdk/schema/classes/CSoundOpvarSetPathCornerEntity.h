@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszPathCornerEntityName);
 
 public:
-    static CSoundOpvarSetPathCornerEntity* New(const char* className)
+    static CSoundOpvarSetPathCornerEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetPathCornerEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetPathCornerEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetPathCornerEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetPathCornerEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetPathCornerEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetPathCornerEntity>(nIndex);
     }
 
     static CSoundOpvarSetPathCornerEntity* FromIndex(CEntityIndex index)

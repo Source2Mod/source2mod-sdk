@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nBlockedTeamNumber);
 
 public:
-    static CFuncNavBlocker* New(const char* className)
+    static CFuncNavBlocker* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncNavBlocker>(className);
+        return CBaseEntity::New<CFuncNavBlocker>(pszClassName);
     }
 
-    static CFuncNavBlocker* FromIndex(int iIndex)
+    static CFuncNavBlocker* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncNavBlocker>(iIndex);
+        return CBaseEntity::FromIndex<CFuncNavBlocker>(nIndex);
     }
 
     static CFuncNavBlocker* FromIndex(CEntityIndex index)

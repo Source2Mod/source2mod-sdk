@@ -77,14 +77,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnPass);
 
 public:
-    static CPathTrack* New(const char* className)
+    static CPathTrack* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathTrack>(className);
+        return CBaseEntity::New<CPathTrack>(pszClassName);
     }
 
-    static CPathTrack* FromIndex(int iIndex)
+    static CPathTrack* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathTrack>(iIndex);
+        return CBaseEntity::FromIndex<CPathTrack>(nIndex);
     }
 
     static CPathTrack* FromIndex(CEntityIndex index)

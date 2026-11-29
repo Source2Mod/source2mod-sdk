@@ -175,21 +175,21 @@ public:
     *
     * The prefix is the name of the plugin whose code called this.
     *
-    * @param msg Format string
+    * @param pszMsg Format string
       */
-    virtual void Log(const char* msg, ...) = 0;
+    virtual void Log(const char* pszMsg, ...) = 0;
 
     /**
 
     * @brief Prints message to console.
       */
-    virtual void ConPrint(const char* msg) = 0;
+    virtual void ConPrint(const char* pszMsg) = 0;
 
     /**
 
     * @brief Prints formatted message to console.
       */
-    virtual void ConPrintf(const char* fmt, ...) = 0;
+    virtual void ConPrintf(const char* pszFmt, ...) = 0;
 
     /* =========================
     Listeners
@@ -211,44 +211,44 @@ public:
 
     * @brief Queries interface from factory.
     *
-    * @param fn Factory function
-    * @param iface Interface name
-    * @param min Minimum version (optional)
+    * @param pfnFn Factory function
+    * @param pszIface Interface name
+    * @param nMin Minimum version (optional)
       */
-    virtual void* QueryInterface(CreateInterfaceFn fn, const char* iface, int min = -1) = 0;
+    virtual void* QueryInterface(CreateInterfaceFn pfnFn, const char* pszIface, int nMin = -1) = 0;
 
     /**
 
     * @brief Searches for interface by iterating versions.
       */
-    virtual void* InterfaceSearch(CreateInterfaceFn fn, const char* iface, int max, int* ret) = 0;
+    virtual void* InterfaceSearch(CreateInterfaceFn pfnFn, const char* pszIface, int nMax, int* pRet) = 0;
 
     /**
 
     * @brief Formats interface name with version.
       */
-    virtual int FormatIface(char iface[], size_t maxlength) = 0;
+    virtual int FormatIface(char pszIface[], size_t nMaxlength) = 0;
 
     /* =========================
     Engine factories
     ========================= */
 
-    virtual CreateInterfaceFn GetEngineFactory(bool syn = true) = 0;
-    virtual CreateInterfaceFn GetPhysicsFactory(bool syn = true) = 0;
-    virtual CreateInterfaceFn GetFileSystemFactory(bool syn = true) = 0;
-    virtual CreateInterfaceFn GetServerFactory(bool syn = true) = 0;
+    virtual CreateInterfaceFn GetEngineFactory(bool bSyn = true) = 0;
+    virtual CreateInterfaceFn GetPhysicsFactory(bool bSyn = true) = 0;
+    virtual CreateInterfaceFn GetFileSystemFactory(bool bSyn = true) = 0;
+    virtual CreateInterfaceFn GetServerFactory(bool bSyn = true) = 0;
 
     /**
 
     * @brief Source2Mod interface factory.
       */
-    virtual void* Source2ModFactory(const char* iface, int* ret, PluginId* id) = 0;
+    virtual void* Source2ModFactory(const char* pszIface, int* pRet, PluginId* pId) = 0;
 
     /**
 
     * @brief Metamod interface factory.
       */
-    virtual void* MetaFactory(const char* iface, int* ret, PluginId* id) = 0;
+    virtual void* MetaFactory(const char* pszIface, int* pRet, PluginId* pId) = 0;
 
     /* =========================
     Source2Mod subsystems
@@ -335,13 +335,13 @@ public:
 
     * @brief Formats string into buffer.
       */
-    virtual size_t Format(char* buffer, size_t maxlength, const char* format, ...) = 0;
+    virtual size_t Format(char* pszBuffer, size_t nMaxlength, const char* pszFormat, ...) = 0;
 
     /**
 
     * @brief Formats string using va_list.
       */
-    virtual size_t FormatArgs(char* buffer, size_t maxlength, const char* format, va_list ap) = 0;
+    virtual size_t FormatArgs(char* pszBuffer, size_t nMaxlength, const char* pszFormat, va_list ap) = 0;
 
     /* =========================
     Server

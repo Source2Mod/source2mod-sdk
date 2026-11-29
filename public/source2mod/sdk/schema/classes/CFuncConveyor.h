@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CBaseEntity>>, m_hConveyorModels);
 
 public:
-    static CFuncConveyor* New(const char* className)
+    static CFuncConveyor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncConveyor>(className);
+        return CBaseEntity::New<CFuncConveyor>(pszClassName);
     }
 
-    static CFuncConveyor* FromIndex(int iIndex)
+    static CFuncConveyor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncConveyor>(iIndex);
+        return CBaseEntity::FromIndex<CFuncConveyor>(nIndex);
     }
 
     static CFuncConveyor* FromIndex(CEntityIndex index)

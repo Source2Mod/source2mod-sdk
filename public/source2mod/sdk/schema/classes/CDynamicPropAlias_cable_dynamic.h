@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CDynamicPropAlias_cable_dynamic* New(const char* className)
+    static CDynamicPropAlias_cable_dynamic* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicPropAlias_cable_dynamic>(className);
+        return CBaseEntity::New<CDynamicPropAlias_cable_dynamic>(pszClassName);
     }
 
-    static CDynamicPropAlias_cable_dynamic* FromIndex(int iIndex)
+    static CDynamicPropAlias_cable_dynamic* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicPropAlias_cable_dynamic>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicPropAlias_cable_dynamic>(nIndex);
     }
 
     static CDynamicPropAlias_cable_dynamic* FromIndex(CEntityIndex index)

@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDeath);
 
 public:
-    static CGunTarget* New(const char* className)
+    static CGunTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGunTarget>(className);
+        return CBaseEntity::New<CGunTarget>(pszClassName);
     }
 
-    static CGunTarget* FromIndex(int iIndex)
+    static CGunTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGunTarget>(iIndex);
+        return CBaseEntity::FromIndex<CGunTarget>(nIndex);
     }
 
     static CGunTarget* FromIndex(CEntityIndex index)

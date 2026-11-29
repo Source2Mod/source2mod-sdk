@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CGameEnd* New(const char* className)
+    static CGameEnd* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGameEnd>(className);
+        return CBaseEntity::New<CGameEnd>(pszClassName);
     }
 
-    static CGameEnd* FromIndex(int iIndex)
+    static CGameEnd* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGameEnd>(iIndex);
+        return CBaseEntity::FromIndex<CGameEnd>(nIndex);
     }
 
     static CGameEnd* FromIndex(CEntityIndex index)

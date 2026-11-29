@@ -120,7 +120,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookCustomHudClick(Source2ModCustomHudHookId id) = 0;
+    virtual bool UnhookCustomHudClick(Source2ModCustomHudHookId nId) = 0;
 
     /**
 

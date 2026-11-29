@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(bool, m_bFirstTime);
 
 public:
-    static CEnvCubemapFog* New(const char* className)
+    static CEnvCubemapFog* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvCubemapFog>(className);
+        return CBaseEntity::New<CEnvCubemapFog>(pszClassName);
     }
 
-    static CEnvCubemapFog* FromIndex(int iIndex)
+    static CEnvCubemapFog* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCubemapFog>(iIndex);
+        return CBaseEntity::FromIndex<CEnvCubemapFog>(nIndex);
     }
 
     static CEnvCubemapFog* FromIndex(CEntityIndex index)

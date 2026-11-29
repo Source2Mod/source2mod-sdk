@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(float, m_flSizeSqr);
 
 public:
-    static CSoundOpvarSetAutoRoomEntity* New(const char* className)
+    static CSoundOpvarSetAutoRoomEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetAutoRoomEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetAutoRoomEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetAutoRoomEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetAutoRoomEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetAutoRoomEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetAutoRoomEntity>(nIndex);
     }
 
     static CSoundOpvarSetAutoRoomEntity* FromIndex(CEntityIndex index)

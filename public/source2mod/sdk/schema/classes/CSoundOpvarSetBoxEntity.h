@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(Vector, m_vOuterMaxs);
 
 public:
-    static CSoundOpvarSetBoxEntity* New(const char* className)
+    static CSoundOpvarSetBoxEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundOpvarSetBoxEntity>(className);
+        return CBaseEntity::New<CSoundOpvarSetBoxEntity>(pszClassName);
     }
 
-    static CSoundOpvarSetBoxEntity* FromIndex(int iIndex)
+    static CSoundOpvarSetBoxEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundOpvarSetBoxEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundOpvarSetBoxEntity>(nIndex);
     }
 
     static CSoundOpvarSetBoxEntity* FromIndex(CEntityIndex index)

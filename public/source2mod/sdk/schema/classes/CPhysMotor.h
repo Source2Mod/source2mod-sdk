@@ -85,14 +85,14 @@ public:
     SCHEMA_FIELD(CMotorController, m_motor);
 
 public:
-    static CPhysMotor* New(const char* className)
+    static CPhysMotor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysMotor>(className);
+        return CBaseEntity::New<CPhysMotor>(pszClassName);
     }
 
-    static CPhysMotor* FromIndex(int iIndex)
+    static CPhysMotor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysMotor>(iIndex);
+        return CBaseEntity::FromIndex<CPhysMotor>(nIndex);
     }
 
     static CPhysMotor* FromIndex(CEntityIndex index)

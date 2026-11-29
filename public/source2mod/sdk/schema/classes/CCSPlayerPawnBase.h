@@ -91,14 +91,14 @@ public:
     bool CanMove();
 
 public:
-    static CCSPlayerPawnBase* New(const char* className)
+    static CCSPlayerPawnBase* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSPlayerPawnBase>(className);
+        return CBaseEntity::New<CCSPlayerPawnBase>(pszClassName);
     }
 
-    static CCSPlayerPawnBase* FromIndex(int iIndex)
+    static CCSPlayerPawnBase* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSPlayerPawnBase>(iIndex);
+        return CBaseEntity::FromIndex<CCSPlayerPawnBase>(nIndex);
     }
 
     static CCSPlayerPawnBase* FromIndex(CEntityIndex index)

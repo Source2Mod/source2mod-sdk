@@ -158,7 +158,7 @@ public:
     /**
      * @brief Sets the sound event to play, e.g. "Weapon_AK47.Single".
      */
-    virtual void SetName(const char* name) = 0;
+    virtual void SetName(const char* pszName) = 0;
 
     /**
      * @brief Sound event name, or "" when only its hash is known.
@@ -171,7 +171,7 @@ public:
      */
     virtual const char* GetName() const = 0;
 
-    virtual void SetNameHash(uint32_t hash) = 0;
+    virtual void SetNameHash(uint32_t nHash) = 0;
     virtual uint32_t GetNameHash() const = 0;
 
     /**
@@ -188,19 +188,19 @@ public:
      * @brief Entity index the sound plays from and follows, or
      *        SOUND_SOURCE_LISTENER (default) / SOUND_SOURCE_WORLD.
      */
-    virtual void SetSourceEntityIndex(int index) = 0;
+    virtual void SetSourceEntityIndex(int nIndex) = 0;
     virtual int GetSourceEntityIndex() const = 0;
 
     /**
      * @brief Plays the sound from an entity. nullptr is SOUND_SOURCE_LISTENER.
      */
-    virtual void SetSourceEntity(CEntityInstance* entity) = 0;
+    virtual void SetSourceEntity(CEntityInstance* pEntity) = 0;
 
     /**
      * @brief Plays the sound at a point in the world: SOUND_SOURCE_WORLD plus
      *        "public.position".
      */
-    virtual void SetPosition(const Vector& position) = 0;
+    virtual void SetPosition(const Vector& vecPosition) = 0;
 
     /* =========================
     Common parameters
@@ -212,13 +212,13 @@ public:
      * With a channel set, each recipient gets this multiplied by their own
      * volume for that channel.
      */
-    virtual void SetVolume(float volume) = 0;
+    virtual void SetVolume(float flVolume) = 0;
     virtual float GetVolume() const = 0;
 
     /**
      * @brief "public.pitch". 1.0 is unchanged.
      */
-    virtual void SetPitch(float pitch) = 0;
+    virtual void SetPitch(float flPitch) = 0;
     virtual float GetPitch() const = 0;
 
     /**
@@ -227,35 +227,35 @@ public:
      * See ISource2ModSounds::SetPlayerVolume(). A recipient whose volume for the
      * channel is 0 is not sent the sound at all.
      */
-    virtual void SetChannel(const char* channel) = 0;
+    virtual void SetChannel(const char* pszChannel) = 0;
     virtual const char* GetChannel() const = 0;
 
     /* =========================
     Parameters
     ========================= */
 
-    virtual bool HasParam(const char* name) const = 0;
-    virtual SoundParamType GetParamType(const char* name) const = 0;
-    virtual void RemoveParam(const char* name) = 0;
+    virtual bool HasParam(const char* pszName) const = 0;
+    virtual SoundParamType GetParamType(const char* pszName) const = 0;
+    virtual void RemoveParam(const char* pszName) = 0;
     virtual void ClearParams() = 0;
 
-    virtual void SetBool(const char* name, bool value) = 0;
-    virtual void SetInt32(const char* name, int32_t value) = 0;
-    virtual void SetUInt32(const char* name, uint32_t value) = 0;
-    virtual void SetUInt64(const char* name, uint64_t value) = 0;
-    virtual void SetFloat(const char* name, float value) = 0;
-    virtual void SetFloat3(const char* name, const Vector& value) = 0;
+    virtual void SetBool(const char* pszName, bool bValue) = 0;
+    virtual void SetInt32(const char* pszName, int32_t nValue) = 0;
+    virtual void SetUInt32(const char* pszName, uint32_t nValue) = 0;
+    virtual void SetUInt64(const char* pszName, uint64_t nValue) = 0;
+    virtual void SetFloat(const char* pszName, float flValue) = 0;
+    virtual void SetFloat3(const char* pszName, const Vector& vecValue) = 0;
 
     /**
      * @brief Typed getters. @p def comes back when the parameter is missing or
      *        of another type.
      */
-    virtual bool GetBool(const char* name, bool def = false) const = 0;
-    virtual int32_t GetInt32(const char* name, int32_t def = 0) const = 0;
-    virtual uint32_t GetUInt32(const char* name, uint32_t def = 0) const = 0;
-    virtual uint64_t GetUInt64(const char* name, uint64_t def = 0) const = 0;
-    virtual float GetFloat(const char* name, float def = 0.0f) const = 0;
-    virtual Vector GetFloat3(const char* name, const Vector& def = Vector(0, 0, 0)) const = 0;
+    virtual bool GetBool(const char* pszName, bool bDef = false) const = 0;
+    virtual int32_t GetInt32(const char* pszName, int32_t nDef = 0) const = 0;
+    virtual uint32_t GetUInt32(const char* pszName, uint32_t nDef = 0) const = 0;
+    virtual uint64_t GetUInt64(const char* pszName, uint64_t nDef = 0) const = 0;
+    virtual float GetFloat(const char* pszName, float flDef = 0.0f) const = 0;
+    virtual Vector GetFloat3(const char* pszName, const Vector& vecDef = Vector(0, 0, 0)) const = 0;
 
     /* =========================
     Recipients
@@ -272,7 +272,7 @@ public:
     virtual void AddAllRecipients() = 0;
     virtual void ClearRecipients() = 0;
 
-    virtual void SetRecipients(SoundRecipients mask) = 0;
+    virtual void SetRecipients(SoundRecipients nMask) = 0;
     virtual SoundRecipients GetRecipients() const = 0;
 
     /* =========================
@@ -305,9 +305,9 @@ public:
      *     SoundGuid guid = music->Emit();
      *     delete music;
      *
-     * @param name Sound event name, may be set later with SetName().
+     * @param pszName Sound event name, may be set later with SetName().
      */
-    static ISource2ModSound* New(const char* name = nullptr);
+    static ISource2ModSound* New(const char* pszName = nullptr);
 };
 
 /* =========================
@@ -354,10 +354,10 @@ public:
      * DestroySound(); whatever a plugin leaves behind goes when it unloads.
      *
      * @param owner Plugin ID that owns the sound
-     * @param name  Sound event name, may be set later
+     * @param pszName  Sound event name, may be set later
      */
-    virtual ISource2ModSound* CreateSound(const char* name = nullptr) = 0;
-    virtual void DestroySound(ISource2ModSound* sound) = 0;
+    virtual ISource2ModSound* CreateSound(const char* pszName = nullptr) = 0;
+    virtual void DestroySound(ISource2ModSound* pSound) = 0;
 
     /* =========================
     One-call emit
@@ -366,22 +366,22 @@ public:
     /**
      * @brief Plays a sound for one player only, at the listener.
      */
-    virtual SoundGuid EmitSoundToPlayer(CPlayerSlot slot, const char* name, float volume = 1.0f, float pitch = 1.0f, const char* channel = nullptr) = 0;
+    virtual SoundGuid EmitSoundToPlayer(CPlayerSlot slot, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, const char* pszChannel = nullptr) = 0;
 
     /**
      * @brief Plays a sound for a set of players, at each listener.
      */
-    virtual SoundGuid EmitSoundToPlayers(SoundRecipients recipients, const char* name, float volume = 1.0f, float pitch = 1.0f, const char* channel = nullptr) = 0;
+    virtual SoundGuid EmitSoundToPlayers(SoundRecipients nRecipients, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, const char* pszChannel = nullptr) = 0;
 
     /**
      * @brief Plays a sound for everybody, at each listener.
      */
-    virtual SoundGuid EmitSoundToAll(const char* name, float volume = 1.0f, float pitch = 1.0f, const char* channel = nullptr) = 0;
+    virtual SoundGuid EmitSoundToAll(const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, const char* pszChannel = nullptr) = 0;
 
     /**
      * @brief Plays a sound from an entity, for @p recipients (everybody by default).
      */
-    virtual SoundGuid EmitSoundFromEntity(CEntityInstance* entity, const char* name, float volume = 1.0f, float pitch = 1.0f, SoundRecipients recipients = ~SoundRecipients(0), const char* channel = nullptr) = 0;
+    virtual SoundGuid EmitSoundFromEntity(CEntityInstance* pEntity, const char* pszName, float flVolume = 1.0f, float flPitch = 1.0f, SoundRecipients nRecipients = ~SoundRecipients(0), const char* pszChannel = nullptr) = 0;
 
     /* =========================
     Stopping and changing a playing sound
@@ -390,27 +390,27 @@ public:
     /**
      * @brief Stops a sound at once, for everybody it was sent to.
      */
-    virtual void StopSound(SoundGuid guid) = 0;
+    virtual void StopSound(SoundGuid nGuid) = 0;
 
     /**
      * @brief Stops a sound for some of its recipients; it keeps playing for the rest.
      */
-    virtual void StopSoundForPlayers(SoundGuid guid, SoundRecipients recipients) = 0;
+    virtual void StopSoundForPlayers(SoundGuid nGuid, SoundRecipients nRecipients) = 0;
 
     /**
      * @brief Stops a sound by name, including one the game started.
      *
-     * @param name              Sound event name
-     * @param sourceEntityIndex Entity the sound plays from, SOUND_SOURCE_LISTENER
+     * @param pszName              Sound event name
+     * @param nSourceEntityIndex Entity the sound plays from, SOUND_SOURCE_LISTENER
      *                          for sounds without one
-     * @param recipients        Who to stop it for, everybody by default
+     * @param nRecipients        Who to stop it for, everybody by default
      */
-    virtual void StopSoundByName(const char* name, int sourceEntityIndex = SOUND_SOURCE_LISTENER, SoundRecipients recipients = ~SoundRecipients(0)) = 0;
+    virtual void StopSoundByName(const char* pszName, int nSourceEntityIndex = SOUND_SOURCE_LISTENER, SoundRecipients nRecipients = ~SoundRecipients(0)) = 0;
 
     /**
      * @brief Changes the volume of a playing sound. Channel volumes still apply.
      */
-    virtual void SetSoundVolume(SoundGuid guid, float volume) = 0;
+    virtual void SetSoundVolume(SoundGuid nGuid, float flVolume) = 0;
 
     /**
      * @brief Sends the parameters of @p params to a playing sound.
@@ -418,9 +418,9 @@ public:
      * Only the parameters set on @p params are sent; its name, source and
      * recipients are ignored.
      *
-     * @param recipients Who to send to, 0 for everybody the sound went to
+     * @param nRecipients Who to send to, 0 for everybody the sound went to
      */
-    virtual void UpdateSoundParams(SoundGuid guid, const ISource2ModSound* params, SoundRecipients recipients = SOUND_RECIPIENTS_NONE) = 0;
+    virtual void UpdateSoundParams(SoundGuid nGuid, const ISource2ModSound* pParams, SoundRecipients nRecipients = SOUND_RECIPIENTS_NONE) = 0;
 
     /* =========================
     Volume channels
@@ -435,12 +435,12 @@ public:
      * stop. Forgotten when the player disconnects -- Source2Mod keeps nothing
      * on disk, load it from wherever the plugin stores preferences.
      */
-    virtual void SetPlayerVolume(CPlayerSlot slot, const char* channel, float volume) = 0;
+    virtual void SetPlayerVolume(CPlayerSlot slot, const char* pszChannel, float flVolume) = 0;
 
     /**
      * @brief A player's volume for a channel, 1.0 when never set.
      */
-    virtual float GetPlayerVolume(CPlayerSlot slot, const char* channel) = 0;
+    virtual float GetPlayerVolume(CPlayerSlot slot, const char* pszChannel) = 0;
 
     /**
      * @brief Puts all of a player's channels back to 1.0.
@@ -460,12 +460,12 @@ public:
      * The name is remembered, so ISource2ModSound::GetName() and
      * LookupSoundName() resolve it from then on.
      */
-    virtual uint32_t HashSoundName(const char* name) = 0;
+    virtual uint32_t HashSoundName(const char* pszName) = 0;
 
     /**
      * @brief Name for a hash, nullptr when Source2Mod has not seen it.
      */
-    virtual const char* LookupSoundName(uint32_t hash) = 0;
+    virtual const char* LookupSoundName(uint32_t nHash) = 0;
 
     /* =========================
     Hooks
@@ -497,7 +497,7 @@ public:
      *
      * @return true when it was still there
      */
-    virtual bool UnhookSound(Source2ModSoundHookId id) = 0;
+    virtual bool UnhookSound(Source2ModSoundHookId nId) = 0;
 };
 
 /* =========================

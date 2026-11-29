@@ -85,14 +85,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnStartTouch);
 
 public:
-    static CPhysBox* New(const char* className)
+    static CPhysBox* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysBox>(className);
+        return CBaseEntity::New<CPhysBox>(pszClassName);
     }
 
-    static CPhysBox* FromIndex(int iIndex)
+    static CPhysBox* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysBox>(iIndex);
+        return CBaseEntity::FromIndex<CPhysBox>(nIndex);
     }
 
     static CPhysBox* FromIndex(CEntityIndex index)

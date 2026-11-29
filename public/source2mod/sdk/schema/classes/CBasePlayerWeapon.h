@@ -83,14 +83,14 @@ public:
     const char* GetWeaponClassname();
 
 public:
-    static CBasePlayerWeapon* New(const char* className)
+    static CBasePlayerWeapon* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBasePlayerWeapon>(className);
+        return CBaseEntity::New<CBasePlayerWeapon>(pszClassName);
     }
 
-    static CBasePlayerWeapon* FromIndex(int iIndex)
+    static CBasePlayerWeapon* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBasePlayerWeapon>(iIndex);
+        return CBaseEntity::FromIndex<CBasePlayerWeapon>(nIndex);
     }
 
     static CBasePlayerWeapon* FromIndex(CEntityIndex index)

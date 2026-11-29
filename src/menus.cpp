@@ -18,34 +18,34 @@ std::function<void(CCSPlayerController*)> IBaseMenu::s_onSelect =
     [](CCSPlayerController*) {};
 
 ChatMenuOption& IBaseMenu::AddMenuOptionWithCooldown(
-    std::string optionText,
+    std::string strOptionText,
     std::function<void(CCSPlayerController*, ChatMenuOption&)> action,
-    bool disabled,
-    bool close,
+    bool bDisabled,
+    bool bClose,
     std::function<bool(CCSPlayerController*)> disabledEvaluator)
 {
     ChatMenuOption& opt = AddMenuOption(
-        std::move(optionText),
-        [action = std::move(action), close](CCSPlayerController* player, ChatMenuOption& optRef)
+        std::move(strOptionText),
+        [action = std::move(action), bClose](CCSPlayerController* pPlayer, ChatMenuOption& optRef)
         {
-            if (s_canSelect && !s_canSelect(player))
+            if (s_canSelect && !s_canSelect(pPlayer))
                 return;
 
-            action(player, optRef);
+            action(pPlayer, optRef);
 
             if (s_onSelect)
-                s_onSelect(player);
+                s_onSelect(pPlayer);
 
-            if (close)
+            if (bClose)
             {
                 if (g_pSource2ModMenus)
-                    g_pSource2ModMenus->CloseActiveMenu(player);
+                    g_pSource2ModMenus->CloseActiveMenu(pPlayer);
 
-                if (player)
-                    player->PrintToCenterHtml(optRef.Text.c_str(), 5, true);
+                if (pPlayer)
+                    pPlayer->PrintToCenterHtml(optRef.Text.c_str(), 5, true);
             }
         },
-        disabled);
+        bDisabled);
 
     opt.DisabledEvaluator = std::move(disabledEvaluator);
     return opt;

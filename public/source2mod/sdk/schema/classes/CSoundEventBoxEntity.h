@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlVector<SoundeventBoxHelperNetworked_t>, m_vecBoxHelpersNetworked);
 
 public:
-    static CSoundEventBoxEntity* New(const char* className)
+    static CSoundEventBoxEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventBoxEntity>(className);
+        return CBaseEntity::New<CSoundEventBoxEntity>(pszClassName);
     }
 
-    static CSoundEventBoxEntity* FromIndex(int iIndex)
+    static CSoundEventBoxEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventBoxEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventBoxEntity>(nIndex);
     }
 
     static CSoundEventBoxEntity* FromIndex(CEntityIndex index)

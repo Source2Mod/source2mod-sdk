@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDetectedBulletFire);
 
 public:
-    static CTriggerDetectBulletFire* New(const char* className)
+    static CTriggerDetectBulletFire* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerDetectBulletFire>(className);
+        return CBaseEntity::New<CTriggerDetectBulletFire>(pszClassName);
     }
 
-    static CTriggerDetectBulletFire* FromIndex(int iIndex)
+    static CTriggerDetectBulletFire* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerDetectBulletFire>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerDetectBulletFire>(nIndex);
     }
 
     static CTriggerDetectBulletFire* FromIndex(CEntityIndex index)

@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(bool, m_bEnabled);
 
 public:
-    static CMessageEntity* New(const char* className)
+    static CMessageEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMessageEntity>(className);
+        return CBaseEntity::New<CMessageEntity>(pszClassName);
     }
 
-    static CMessageEntity* FromIndex(int iIndex)
+    static CMessageEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMessageEntity>(iIndex);
+        return CBaseEntity::FromIndex<CMessageEntity>(nIndex);
     }
 
     static CMessageEntity* FromIndex(CEntityIndex index)

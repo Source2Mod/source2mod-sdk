@@ -85,14 +85,14 @@ public:
     static CSmokeGrenadeProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, int nTeam, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain = HookChain::Run);
 
 public:
-    static CSmokeGrenadeProjectile* New(const char* className)
+    static CSmokeGrenadeProjectile* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSmokeGrenadeProjectile>(className);
+        return CBaseEntity::New<CSmokeGrenadeProjectile>(pszClassName);
     }
 
-    static CSmokeGrenadeProjectile* FromIndex(int iIndex)
+    static CSmokeGrenadeProjectile* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSmokeGrenadeProjectile>(iIndex);
+        return CBaseEntity::FromIndex<CSmokeGrenadeProjectile>(nIndex);
     }
 
     static CSmokeGrenadeProjectile* FromIndex(CEntityIndex index)

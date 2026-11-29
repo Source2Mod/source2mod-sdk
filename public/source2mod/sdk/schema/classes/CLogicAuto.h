@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_globalstate);
 
 public:
-    static CLogicAuto* New(const char* className)
+    static CLogicAuto* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicAuto>(className);
+        return CBaseEntity::New<CLogicAuto>(pszClassName);
     }
 
-    static CLogicAuto* FromIndex(int iIndex)
+    static CLogicAuto* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAuto>(iIndex);
+        return CBaseEntity::FromIndex<CLogicAuto>(nIndex);
     }
 
     static CLogicAuto* FromIndex(CEntityIndex index)

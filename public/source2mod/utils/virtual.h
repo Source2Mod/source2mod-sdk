@@ -123,7 +123,7 @@ namespace vmt
     * @warning No bounds checking is performed.
     */
     template <typename T = void*>
-    inline T GetVMethod(uint32 uIndex, void* pClass)
+    inline T GetVMethod(uint32 nIndex, void* pClass)
     {
         if (!pClass)
         {
@@ -142,7 +142,7 @@ namespace vmt
             return T();
         }
 
-        return reinterpret_cast<T>(pVTable[uIndex]);
+        return reinterpret_cast<T>(pVTable[nIndex]);
     }
 
     /**

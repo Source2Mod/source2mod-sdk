@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnBeginFade);
 
 public:
-    static CEnvFade* New(const char* className)
+    static CEnvFade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvFade>(className);
+        return CBaseEntity::New<CEnvFade>(pszClassName);
     }
 
-    static CEnvFade* FromIndex(int iIndex)
+    static CEnvFade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvFade>(iIndex);
+        return CBaseEntity::FromIndex<CEnvFade>(nIndex);
     }
 
     static CEnvFade* FromIndex(CEntityIndex index)

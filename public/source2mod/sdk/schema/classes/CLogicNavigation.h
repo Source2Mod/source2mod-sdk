@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(navproperties_t, m_navProperty);
 
 public:
-    static CLogicNavigation* New(const char* className)
+    static CLogicNavigation* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicNavigation>(className);
+        return CBaseEntity::New<CLogicNavigation>(pszClassName);
     }
 
-    static CLogicNavigation* FromIndex(int iIndex)
+    static CLogicNavigation* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicNavigation>(iIndex);
+        return CBaseEntity::FromIndex<CLogicNavigation>(nIndex);
     }
 
     static CLogicNavigation* FromIndex(CEntityIndex index)

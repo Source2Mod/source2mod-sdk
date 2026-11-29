@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(float, m_flRadius);
 
 public:
-    static CAI_ChangeHintGroup* New(const char* className)
+    static CAI_ChangeHintGroup* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CAI_ChangeHintGroup>(className);
+        return CBaseEntity::New<CAI_ChangeHintGroup>(pszClassName);
     }
 
-    static CAI_ChangeHintGroup* FromIndex(int iIndex)
+    static CAI_ChangeHintGroup* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CAI_ChangeHintGroup>(iIndex);
+        return CBaseEntity::FromIndex<CAI_ChangeHintGroup>(nIndex);
     }
 
     static CAI_ChangeHintGroup* FromIndex(CEntityIndex index)

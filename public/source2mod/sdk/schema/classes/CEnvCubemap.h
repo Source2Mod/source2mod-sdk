@@ -84,14 +84,14 @@ public:
     SCHEMA_FIELD(bool, m_Entity_bEnabled);
 
 public:
-    static CEnvCubemap* New(const char* className)
+    static CEnvCubemap* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvCubemap>(className);
+        return CBaseEntity::New<CEnvCubemap>(pszClassName);
     }
 
-    static CEnvCubemap* FromIndex(int iIndex)
+    static CEnvCubemap* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvCubemap>(iIndex);
+        return CBaseEntity::FromIndex<CEnvCubemap>(nIndex);
     }
 
     static CEnvCubemap* FromIndex(CEntityIndex index)

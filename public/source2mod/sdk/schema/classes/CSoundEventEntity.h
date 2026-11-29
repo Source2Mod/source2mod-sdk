@@ -78,14 +78,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nEntityIndexSelection);
 
 public:
-    static CSoundEventEntity* New(const char* className)
+    static CSoundEventEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventEntity>(className);
+        return CBaseEntity::New<CSoundEventEntity>(pszClassName);
     }
 
-    static CSoundEventEntity* FromIndex(int iIndex)
+    static CSoundEventEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventEntity>(nIndex);
     }
 
     static CSoundEventEntity* FromIndex(CEntityIndex index)

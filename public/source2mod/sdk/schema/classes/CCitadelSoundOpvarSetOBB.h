@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nAABBDirection);
 
 public:
-    static CCitadelSoundOpvarSetOBB* New(const char* className)
+    static CCitadelSoundOpvarSetOBB* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCitadelSoundOpvarSetOBB>(className);
+        return CBaseEntity::New<CCitadelSoundOpvarSetOBB>(pszClassName);
     }
 
-    static CCitadelSoundOpvarSetOBB* FromIndex(int iIndex)
+    static CCitadelSoundOpvarSetOBB* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCitadelSoundOpvarSetOBB>(iIndex);
+        return CBaseEntity::FromIndex<CCitadelSoundOpvarSetOBB>(nIndex);
     }
 
     static CCitadelSoundOpvarSetOBB* FromIndex(CEntityIndex index)

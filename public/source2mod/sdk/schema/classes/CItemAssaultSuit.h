@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CItemAssaultSuit* New(const char* className)
+    static CItemAssaultSuit* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemAssaultSuit>(className);
+        return CBaseEntity::New<CItemAssaultSuit>(pszClassName);
     }
 
-    static CItemAssaultSuit* FromIndex(int iIndex)
+    static CItemAssaultSuit* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemAssaultSuit>(iIndex);
+        return CBaseEntity::FromIndex<CItemAssaultSuit>(nIndex);
     }
 
     static CItemAssaultSuit* FromIndex(CEntityIndex index)

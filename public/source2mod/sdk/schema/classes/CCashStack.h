@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nCashStackValue);
 
 public:
-    static CCashStack* New(const char* className)
+    static CCashStack* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCashStack>(className);
+        return CBaseEntity::New<CCashStack>(pszClassName);
     }
 
-    static CCashStack* FromIndex(int iIndex)
+    static CCashStack* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCashStack>(iIndex);
+        return CBaseEntity::FromIndex<CCashStack>(nIndex);
     }
 
     static CCashStack* FromIndex(CEntityIndex index)

@@ -165,16 +165,16 @@ struct Source2ModScriptArg
 
     Source2ModScriptArg() : cell(0) {}
 
-    static Source2ModScriptArg Int(cell_t value) { Source2ModScriptArg a; a.cell = value; return a; }
-    static Source2ModScriptArg Float(float value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Float; a.flt = value; return a; }
-    static Source2ModScriptArg Bool(bool value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Bool; a.cell = value ? 1 : 0; return a; }
-    static Source2ModScriptArg Entity(CEntityInstance* value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Entity; a.entity = value; return a; }
-    static Source2ModScriptArg String(const char* value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::String; a.string = value ? value : ""; return a; }
-    static Source2ModScriptArg Buffer(char* data, size_t size) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::StringBuffer; a.buffer = data; a.size = static_cast<uint32_t>(size); return a; }
-    static Source2ModScriptArg Array(cell_t* data, size_t count, bool copyback = false) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Array; a.array = data; a.size = static_cast<uint32_t>(count); a.copyback = copyback; return a; }
-    static Source2ModScriptArg CellRef(cell_t* value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::CellRef; a.cellRef = value; return a; }
-    static Source2ModScriptArg FloatRef(float* value) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::FloatRef; a.floatRef = value; return a; }
-    static Source2ModScriptArg Null(Source2ModScriptArgType nullType) { Source2ModScriptArg a; a.type = nullType; return a; }
+    static Source2ModScriptArg Int(cell_t nValue) { Source2ModScriptArg a; a.cell = nValue; return a; }
+    static Source2ModScriptArg Float(float flValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Float; a.flt = flValue; return a; }
+    static Source2ModScriptArg Bool(bool bValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Bool; a.cell = bValue ? 1 : 0; return a; }
+    static Source2ModScriptArg Entity(CEntityInstance* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Entity; a.entity = pValue; return a; }
+    static Source2ModScriptArg String(const char* pszValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::String; a.string = pszValue ? pszValue : ""; return a; }
+    static Source2ModScriptArg Buffer(char* pszData, size_t nSize) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::StringBuffer; a.buffer = pszData; a.size = static_cast<uint32_t>(nSize); return a; }
+    static Source2ModScriptArg Array(cell_t* pData, size_t nCount, bool bCopyback = false) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::Array; a.array = pData; a.size = static_cast<uint32_t>(nCount); a.copyback = bCopyback; return a; }
+    static Source2ModScriptArg CellRef(cell_t* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::CellRef; a.cellRef = pValue; return a; }
+    static Source2ModScriptArg FloatRef(float* pValue) { Source2ModScriptArg a; a.type = Source2ModScriptArgType::FloatRef; a.floatRef = pValue; return a; }
+    static Source2ModScriptArg Null(Source2ModScriptArgType eNullType) { Source2ModScriptArg a; a.type = eNullType; return a; }
 
     /// The value as a cell: a Cell / Bool / Entity forward argument (an entity
     /// as the script's cell, see EntityFromScriptCell), a reference's value.
@@ -290,18 +290,18 @@ public:
     /**
      * @brief Calls it with arguments as they are.
      *
-     * @param result    The return value (a forward's, combined by its
+     * @param pResult    The return value (a forward's, combined by its
      *                  ExecType); may be nullptr
      * @return          false when refused (not available, a bad argument) or
      *                  the script raised an error; GetLastError() says which
      */
-    virtual bool Invoke(const Source2ModScriptArg* args, int count, cell_t* result) = 0;
+    virtual bool Invoke(const Source2ModScriptArg* pArgs, int nCount, cell_t* pResult) = 0;
 
     /// Why the last Invoke() failed; "" after one that went through.
     virtual const char* GetLastError() const = 0;
 
     /// The live entity a script's entity cell names, nullptr for NULL_ENTITY or a removed one.
-    virtual CEntityInstance* EntityFromCell(cell_t value) const = 0;
+    virtual CEntityInstance* EntityFromCell(cell_t nValue) const = 0;
 
     /**
      * @brief A typed call. Arguments: integers / enums / a Handle (cell),
@@ -327,32 +327,32 @@ public:
 
     /// Call() that says whether it went through; @p out may be nullptr.
     template <typename R, typename... A>
-    bool TryCall(R* out, A&&... args)
+    bool TryCall(R* pOut, A&&... args)
     {
         cell_t result = 0;
         const Source2ModScriptArg list[sizeof...(A) + 1] = { source2mod_script_detail::ToArg(static_cast<A&&>(args))..., Source2ModScriptArg() };
         const bool ok = Invoke(list, static_cast<int>(sizeof...(A)), &result);
-        if (out)
-            *out = ok ? FromCell<R>(result) : R{};
+        if (pOut)
+            *pOut = ok ? FromCell<R>(result) : R{};
         return ok;
     }
 
 private:
     template <typename R>
-    R FromCell(cell_t value) const
+    R FromCell(cell_t nValue) const
     {
         if constexpr (std::is_void_v<R>)
             return;
         else if constexpr (std::is_same_v<R, bool>)
-            return value != 0;
+            return nValue != 0;
         else if constexpr (std::is_integral_v<R> || std::is_enum_v<R>)
-            return static_cast<R>(value);
+            return static_cast<R>(nValue);
         else if constexpr (std::is_floating_point_v<R>)
-            return static_cast<R>(sp_ctof(value));
+            return static_cast<R>(sp_ctof(nValue));
         else if constexpr (std::is_pointer_v<R> && std::is_class_v<std::remove_pointer_t<R>>)
         {
             static_assert(std::is_base_of_v<CEntityInstance, std::remove_cv_t<std::remove_pointer_t<R>>>, "a pointer result must be an entity (CEntityInstance or derived)");
-            return static_cast<R>(EntityFromCell(value));
+            return static_cast<R>(EntityFromCell(nValue));
         }
         else
             static_assert(source2mod_script_detail::kAlwaysFalse<R>, "this result type has no script equivalent");
@@ -412,11 +412,11 @@ public:
      * list still goes in.
      *
      * @param owner     The plugin; the overload without it passes this plugin
-     * @param natives   Name and function pairs, ending in { nullptr, nullptr };
+     * @param pNatives   Name and function pairs, ending in { nullptr, nullptr };
      *                  copied, the array need not outlive the call
      * @return          false when any of them was refused
      */
-    virtual bool AddNatives(const sp_nativeinfo_t* natives) = 0;
+    virtual bool AddNatives(const sp_nativeinfo_t* pNatives) = 0;
 
     /**
      * @brief Registers a library, what LibraryExists() and OnLibraryAdded()
@@ -427,17 +427,17 @@ public:
      *
      * @return false on an empty name
      */
-    virtual bool RegisterLibrary(const char* name) = 0;
+    virtual bool RegisterLibrary(const char* pszName) = 0;
 
     /// @brief Whether a plugin (script or native) registered this library.
-    virtual bool LibraryExists(const char* name) = 0;
+    virtual bool LibraryExists(const char* pszName) = 0;
 
     /**
      * @brief The script plugin a native was called from.
      *
      * @return Its plugin id, 0 when the context is no script's
      */
-    virtual PluginId GetScriptPlugin(SourcePawn::IPluginContext* ctx) = 0;
+    virtual PluginId GetScriptPlugin(SourcePawn::IPluginContext* pCtx) = 0;
 
     /**
      * @brief SourceMod's format, as Format() and PrintToServer() do it: the
@@ -445,17 +445,17 @@ public:
      *
      * @return false after reporting the error to the script
      */
-    virtual bool FormatString(SourcePawn::IPluginContext* ctx, const cell_t* params, int fmtParam,
-                              char* buffer, size_t maxlen, size_t* written = nullptr) = 0;
+    virtual bool FormatString(SourcePawn::IPluginContext* pCtx, const cell_t* pParams, int nFmtParam,
+                              char* pszBuffer, size_t nMaxlen, size_t* pWritten = nullptr) = 0;
 
     /**
      * @brief Registers a handle type for the objects this plugin hands out.
      *
-     * @param destroy   Called with the object when its last handle is closed
+     * @param pfnDestroy   Called with the object when its last handle is closed
      *                  (CloseHandle / delete, the owning script unloading);
      *                  may be nullptr
      */
-    virtual Source2ModHandleType CreateHandleType(const char* name, Source2ModHandleDestructor destroy) = 0;
+    virtual Source2ModHandleType CreateHandleType(const char* pszName, Source2ModHandleDestructor pfnDestroy) = 0;
 
     /**
      * @brief A new handle to `object`, owned by the script that `ctx` is --
@@ -463,7 +463,7 @@ public:
      *
      * @return The handle, 0 on an unknown type or a full handle table
      */
-    virtual cell_t CreateHandle(Source2ModHandleType type, void* object, SourcePawn::IPluginContext* ctx) = 0;
+    virtual cell_t CreateHandle(Source2ModHandleType nType, void* pObject, SourcePawn::IPluginContext* pCtx) = 0;
 
     /**
      * @brief The object behind a handle of this type.
@@ -471,10 +471,10 @@ public:
      * @return The object, or nullptr after reporting SourceMod's
      *         "Invalid Handle" error to the script
      */
-    virtual void* ReadHandle(SourcePawn::IPluginContext* ctx, cell_t handle, Source2ModHandleType type) = 0;
+    virtual void* ReadHandle(SourcePawn::IPluginContext* pCtx, cell_t nHandle, Source2ModHandleType nType) = 0;
 
     /// @brief Closes a handle whoever owns it.
-    virtual bool CloseHandle(cell_t handle) = 0;
+    virtual bool CloseHandle(cell_t nHandle) = 0;
 
     // ---- 002: scripts' natives, forwards and libraries from C++ ----------
 
@@ -487,10 +487,10 @@ public:
      * script serves it now; a native a C++ plugin registered is not
      * available here (call that plugin's code directly).
      */
-    virtual ISource2ModScriptNative* FindScriptNative(const char* name) = 0;
+    virtual ISource2ModScriptNative* FindScriptNative(const char* pszName) = 0;
 
     /// @brief A global forward by name (see ISource2ModScriptForward); never nullptr for a non-empty name.
-    virtual ISource2ModScriptForward* FindScriptForward(const char* name) = 0;
+    virtual ISource2ModScriptForward* FindScriptForward(const char* pszName) = 0;
 
     /**
      * @brief Hooks a script global forward: the handler runs whenever a
@@ -500,8 +500,8 @@ public:
      *
      * @return The hook's id, 0 on an empty name or handler
      */
-    virtual Source2ModHookId HookScriptForward(const char* name, Source2ModScriptForwardHandler handler) = 0;
-    virtual bool UnhookScriptForward(Source2ModHookId id) = 0;
+    virtual Source2ModHookId HookScriptForward(const char* pszName, Source2ModScriptForwardHandler handler) = 0;
+    virtual bool UnhookScriptForward(Source2ModHookId nId) = 0;
 
     /**
      * @brief Tells about libraries coming and going -- a script's
@@ -510,17 +510,17 @@ public:
      * that registered it unloads; by then that plugin's natives no longer
      * answer (a call from the handler is refused).
      *
-     * @param replay    Call the handler now for every library already there
+     * @param bReplay    Call the handler now for every library already there
      * @return          The listener's id, 0 on an empty handler
      */
-    virtual Source2ModHookId AddLibraryListener(Source2ModLibraryHandler handler, bool replay = true) = 0;
-    virtual bool RemoveLibraryListener(Source2ModHookId id) = 0;
+    virtual Source2ModHookId AddLibraryListener(Source2ModLibraryHandler handler, bool bReplay = true) = 0;
+    virtual bool RemoveLibraryListener(Source2ModHookId nId) = 0;
 
     /// @brief The live entity a script's entity cell names (natives, forward arguments); nullptr for NULL_ENTITY or a removed one.
-    virtual CEntityInstance* EntityFromScriptCell(cell_t value) = 0;
+    virtual CEntityInstance* EntityFromScriptCell(cell_t nValue) = 0;
 
     /// @brief An entity as a script's entity methodmap value; -1 (NULL_ENTITY) for nullptr.
-    virtual cell_t ScriptCellFromEntity(CEntityInstance* entity) = 0;
+    virtual cell_t ScriptCellFromEntity(CEntityInstance* pEntity) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_NATIVES_H

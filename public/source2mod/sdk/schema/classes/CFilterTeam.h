@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iFilterTeam);
 
 public:
-    static CFilterTeam* New(const char* className)
+    static CFilterTeam* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFilterTeam>(className);
+        return CBaseEntity::New<CFilterTeam>(pszClassName);
     }
 
-    static CFilterTeam* FromIndex(int iIndex)
+    static CFilterTeam* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFilterTeam>(iIndex);
+        return CBaseEntity::FromIndex<CFilterTeam>(nIndex);
     }
 
     static CFilterTeam* FromIndex(CEntityIndex index)

@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(float, m_flCompareValue);
 
 public:
-    static CLogicCompare* New(const char* className)
+    static CLogicCompare* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicCompare>(className);
+        return CBaseEntity::New<CLogicCompare>(pszClassName);
     }
 
-    static CLogicCompare* FromIndex(int iIndex)
+    static CLogicCompare* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicCompare>(iIndex);
+        return CBaseEntity::FromIndex<CLogicCompare>(nIndex);
     }
 
     static CLogicCompare* FromIndex(CEntityIndex index)

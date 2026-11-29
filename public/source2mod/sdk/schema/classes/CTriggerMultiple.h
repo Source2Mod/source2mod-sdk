@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnTrigger);
 
 public:
-    static CTriggerMultiple* New(const char* className)
+    static CTriggerMultiple* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerMultiple>(className);
+        return CBaseEntity::New<CTriggerMultiple>(pszClassName);
     }
 
-    static CTriggerMultiple* FromIndex(int iIndex)
+    static CTriggerMultiple* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerMultiple>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerMultiple>(nIndex);
     }
 
     static CTriggerMultiple* FromIndex(CEntityIndex index)

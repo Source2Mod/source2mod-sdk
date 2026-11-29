@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(bool, m_bIsEnabled);
 
 public:
-    static CPlayerVisibility* New(const char* className)
+    static CPlayerVisibility* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPlayerVisibility>(className);
+        return CBaseEntity::New<CPlayerVisibility>(pszClassName);
     }
 
-    static CPlayerVisibility* FromIndex(int iIndex)
+    static CPlayerVisibility* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPlayerVisibility>(iIndex);
+        return CBaseEntity::FromIndex<CPlayerVisibility>(nIndex);
     }
 
     static CPlayerVisibility* FromIndex(CEntityIndex index)

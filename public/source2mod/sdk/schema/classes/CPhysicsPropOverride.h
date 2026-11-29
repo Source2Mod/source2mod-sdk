@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPhysicsPropOverride* New(const char* className)
+    static CPhysicsPropOverride* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsPropOverride>(className);
+        return CBaseEntity::New<CPhysicsPropOverride>(pszClassName);
     }
 
-    static CPhysicsPropOverride* FromIndex(int iIndex)
+    static CPhysicsPropOverride* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropOverride>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropOverride>(nIndex);
     }
 
     static CPhysicsPropOverride* FromIndex(CEntityIndex index)

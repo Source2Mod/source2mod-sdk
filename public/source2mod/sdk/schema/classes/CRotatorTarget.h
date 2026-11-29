@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CRotatorTarget* New(const char* className)
+    static CRotatorTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRotatorTarget>(className);
+        return CBaseEntity::New<CRotatorTarget>(pszClassName);
     }
 
-    static CRotatorTarget* FromIndex(int iIndex)
+    static CRotatorTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRotatorTarget>(iIndex);
+        return CBaseEntity::FromIndex<CRotatorTarget>(nIndex);
     }
 
     static CRotatorTarget* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CBrokenGlassTrap* New(const char* className)
+    static CBrokenGlassTrap* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBrokenGlassTrap>(className);
+        return CBaseEntity::New<CBrokenGlassTrap>(pszClassName);
     }
 
-    static CBrokenGlassTrap* FromIndex(int iIndex)
+    static CBrokenGlassTrap* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBrokenGlassTrap>(iIndex);
+        return CBaseEntity::FromIndex<CBrokenGlassTrap>(nIndex);
     }
 
     static CBrokenGlassTrap* FromIndex(CEntityIndex index)

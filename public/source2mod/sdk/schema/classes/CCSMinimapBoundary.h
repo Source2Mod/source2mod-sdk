@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CCSMinimapBoundary* New(const char* className)
+    static CCSMinimapBoundary* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSMinimapBoundary>(className);
+        return CBaseEntity::New<CCSMinimapBoundary>(pszClassName);
     }
 
-    static CCSMinimapBoundary* FromIndex(int iIndex)
+    static CCSMinimapBoundary* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSMinimapBoundary>(iIndex);
+        return CBaseEntity::FromIndex<CCSMinimapBoundary>(nIndex);
     }
 
     static CCSMinimapBoundary* FromIndex(CEntityIndex index)

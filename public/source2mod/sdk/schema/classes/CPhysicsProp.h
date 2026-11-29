@@ -109,14 +109,14 @@ public:
     SCHEMA_FIELD(bool, m_bAttachedToReferenceFrame);
 
 public:
-    static CPhysicsProp* New(const char* className)
+    static CPhysicsProp* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsProp>(className);
+        return CBaseEntity::New<CPhysicsProp>(pszClassName);
     }
 
-    static CPhysicsProp* FromIndex(int iIndex)
+    static CPhysicsProp* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsProp>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsProp>(nIndex);
     }
 
     static CPhysicsProp* FromIndex(CEntityIndex index)

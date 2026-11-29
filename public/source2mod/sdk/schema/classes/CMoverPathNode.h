@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CMoverPathNode* New(const char* className)
+    static CMoverPathNode* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMoverPathNode>(className);
+        return CBaseEntity::New<CMoverPathNode>(pszClassName);
     }
 
-    static CMoverPathNode* FromIndex(int iIndex)
+    static CMoverPathNode* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMoverPathNode>(iIndex);
+        return CBaseEntity::FromIndex<CMoverPathNode>(nIndex);
     }
 
     static CMoverPathNode* FromIndex(CEntityIndex index)

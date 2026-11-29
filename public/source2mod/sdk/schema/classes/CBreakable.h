@@ -89,14 +89,14 @@ public:
     SCHEMA_FIELD(float, m_flLastPhysicsInfluenceTime);
 
 public:
-    static CBreakable* New(const char* className)
+    static CBreakable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBreakable>(className);
+        return CBaseEntity::New<CBreakable>(pszClassName);
     }
 
-    static CBreakable* FromIndex(int iIndex)
+    static CBreakable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBreakable>(iIndex);
+        return CBaseEntity::FromIndex<CBreakable>(nIndex);
     }
 
     static CBreakable* FromIndex(CEntityIndex index)

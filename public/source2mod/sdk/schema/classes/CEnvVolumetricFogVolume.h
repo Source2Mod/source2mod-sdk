@@ -82,14 +82,14 @@ public:
     SCHEMA_FIELD(bool, m_bOverrideNoiseStrength);
 
 public:
-    static CEnvVolumetricFogVolume* New(const char* className)
+    static CEnvVolumetricFogVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvVolumetricFogVolume>(className);
+        return CBaseEntity::New<CEnvVolumetricFogVolume>(pszClassName);
     }
 
-    static CEnvVolumetricFogVolume* FromIndex(int iIndex)
+    static CEnvVolumetricFogVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvVolumetricFogVolume>(iIndex);
+        return CBaseEntity::FromIndex<CEnvVolumetricFogVolume>(nIndex);
     }
 
     static CEnvVolumetricFogVolume* FromIndex(CEntityIndex index)

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CAK47* New(const char* className)
+    static CAK47* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CAK47>(className);
+        return CBaseEntity::New<CAK47>(pszClassName);
     }
 
-    static CAK47* FromIndex(int iIndex)
+    static CAK47* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CAK47>(iIndex);
+        return CBaseEntity::FromIndex<CAK47>(nIndex);
     }
 
     static CAK47* FromIndex(CEntityIndex index)

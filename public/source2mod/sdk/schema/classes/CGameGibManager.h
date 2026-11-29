@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iLastFrame);
 
 public:
-    static CGameGibManager* New(const char* className)
+    static CGameGibManager* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGameGibManager>(className);
+        return CBaseEntity::New<CGameGibManager>(pszClassName);
     }
 
-    static CGameGibManager* FromIndex(int iIndex)
+    static CGameGibManager* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGameGibManager>(iIndex);
+        return CBaseEntity::FromIndex<CGameGibManager>(nIndex);
     }
 
     static CGameGibManager* FromIndex(CEntityIndex index)

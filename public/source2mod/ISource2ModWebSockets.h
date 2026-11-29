@@ -114,25 +114,25 @@ public:
     virtual ~ISource2ModWebSocketListener() = default;
 
     /// The handshake went through. @p reconnected for every open after the first.
-    virtual void OnWebSocketOpen(ISource2ModWebSocket* socket, bool reconnected) {}
+    virtual void OnWebSocketOpen(ISource2ModWebSocket* pSocket, bool bReconnected) {}
 
     /// A whole message. @p data is valid only for this call; a text message is
     /// also null-terminated.
-    virtual void OnWebSocketMessage(ISource2ModWebSocket* socket, const char* data, size_t length, bool binary) {}
+    virtual void OnWebSocketMessage(ISource2ModWebSocket* pSocket, const char* pszData, size_t nLength, bool bBinary) {}
 
     /**
     * @brief The connection is gone.
     *
-    * @param code The close code either side sent, 1006 when the connection
+    * @param nCode The close code either side sent, 1006 when the connection
     *        was lost without one.
     * @note Unless it was closed from here or m_bAutoReconnect is off, the
     *       socket is Connecting again after this, and OnWebSocketOpen follows
     *       once it is back.
     */
-    virtual void OnWebSocketClose(ISource2ModWebSocket* socket, int code, const char* reason) {}
+    virtual void OnWebSocketClose(ISource2ModWebSocket* pSocket, int nCode, const char* pszReason) {}
 
     /// Why connecting or the connection failed, for logging.
-    virtual void OnWebSocketError(ISource2ModWebSocket* socket, const char* error) {}
+    virtual void OnWebSocketError(ISource2ModWebSocket* pSocket, const char* pszError) {}
 };
 
 /// One connection. Valid until Destroy(), or until its owner unloads.
@@ -140,14 +140,14 @@ class ISource2ModWebSocket
 {
 public:
     /// Sends a text message. Queued in order; false while the socket is not Open.
-    virtual bool Send(const char* text) = 0;
+    virtual bool Send(const char* pszText) = 0;
 
     /// Sends a binary message; otherwise like Send().
-    virtual bool SendBinary(const void* data, size_t length) = 0;
+    virtual bool SendBinary(const void* pData, size_t nLength) = 0;
 
     /// Closes the connection with @p code; it is not opened again.
     /// OnWebSocketClose follows once the server answered.
-    virtual void Close(int code = 1000, const char* reason = "") = 0;
+    virtual void Close(int nCode = 1000, const char* pszReason = "") = 0;
 
     virtual ESource2ModWebSocketState GetState() const = 0;
 
@@ -172,11 +172,11 @@ public:
     /**
     * @brief Opens a WebSocket to @p url.
     *
-    * @param url ws:// or wss://, with a port and a path when needed.
-    * @param listener Where the socket reports; must outlive it.
+    * @param pszUrl ws:// or wss://, with a port and a path when needed.
+    * @param pListener Where the socket reports; must outlive it.
     * @return The socket, Connecting; nullptr for a URL that is not ws:// or wss://.
     */
-    virtual ISource2ModWebSocket* Connect(const char* url, ISource2ModWebSocketListener* listener,
+    virtual ISource2ModWebSocket* Connect(const char* pszUrl, ISource2ModWebSocketListener* pListener,
                                           const Source2ModWebSocketOptions& options = Source2ModWebSocketOptions()) = 0;
 };
 

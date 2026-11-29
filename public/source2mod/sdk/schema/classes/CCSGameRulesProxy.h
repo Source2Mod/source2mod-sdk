@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CCSGameRules*, m_pGameRules);
 
 public:
-    static CCSGameRulesProxy* New(const char* className)
+    static CCSGameRulesProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGameRulesProxy>(className);
+        return CBaseEntity::New<CCSGameRulesProxy>(pszClassName);
     }
 
-    static CCSGameRulesProxy* FromIndex(int iIndex)
+    static CCSGameRulesProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGameRulesProxy>(iIndex);
+        return CBaseEntity::FromIndex<CCSGameRulesProxy>(nIndex);
     }
 
     static CCSGameRulesProxy* FromIndex(CEntityIndex index)

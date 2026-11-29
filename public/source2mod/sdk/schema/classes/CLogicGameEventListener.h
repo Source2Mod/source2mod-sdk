@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(bool, m_bStartDisabled);
 
 public:
-    static CLogicGameEventListener* New(const char* className)
+    static CLogicGameEventListener* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicGameEventListener>(className);
+        return CBaseEntity::New<CLogicGameEventListener>(pszClassName);
     }
 
-    static CLogicGameEventListener* FromIndex(int iIndex)
+    static CLogicGameEventListener* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicGameEventListener>(iIndex);
+        return CBaseEntity::FromIndex<CLogicGameEventListener>(nIndex);
     }
 
     static CLogicGameEventListener* FromIndex(CEntityIndex index)

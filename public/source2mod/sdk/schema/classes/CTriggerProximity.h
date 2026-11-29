@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nTouchers);
 
 public:
-    static CTriggerProximity* New(const char* className)
+    static CTriggerProximity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerProximity>(className);
+        return CBaseEntity::New<CTriggerProximity>(pszClassName);
     }
 
-    static CTriggerProximity* FromIndex(int iIndex)
+    static CTriggerProximity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerProximity>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerProximity>(nIndex);
     }
 
     static CTriggerProximity* FromIndex(CEntityIndex index)

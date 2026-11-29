@@ -143,9 +143,9 @@ public:
     *
     * @return False when every slot is taken.
       */
-    virtual bool AddListener(ISource2ModCrashListener* listener) = 0;
+    virtual bool AddListener(ISource2ModCrashListener* pListener) = 0;
 
-    virtual void RemoveListener(ISource2ModCrashListener* listener) = 0;
+    virtual void RemoveListener(ISource2ModCrashListener* pListener) = 0;
 };
 
 #endif // _INCLUDE_ISOURCE2MOD_CRASH_H

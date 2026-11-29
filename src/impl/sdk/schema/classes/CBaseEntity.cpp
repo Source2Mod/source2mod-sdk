@@ -136,10 +136,10 @@ void CBaseEntity::Teleport(const Vector* pPosition, const QAngle* pAngles, const
                              pPosition, pAngles, pVelocity);
 }
 
-void CBaseEntity::SetMoveType(MoveType_t nMoveType)
+void CBaseEntity::SetMoveType(MoveType_t eMoveType)
 {
-    m_MoveType = nMoveType;
-    m_nActualMoveType = nMoveType;
+    m_MoveType = eMoveType;
+    m_nActualMoveType = eMoveType;
 }
 
 uint8 CBaseEntity::GetCollisionGroup()

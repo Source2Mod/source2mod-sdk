@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoInstructorHintBombTargetB* New(const char* className)
+    static CInfoInstructorHintBombTargetB* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoInstructorHintBombTargetB>(className);
+        return CBaseEntity::New<CInfoInstructorHintBombTargetB>(pszClassName);
     }
 
-    static CInfoInstructorHintBombTargetB* FromIndex(int iIndex)
+    static CInfoInstructorHintBombTargetB* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoInstructorHintBombTargetB>(iIndex);
+        return CBaseEntity::FromIndex<CInfoInstructorHintBombTargetB>(nIndex);
     }
 
     static CInfoInstructorHintBombTargetB* FromIndex(CEntityIndex index)

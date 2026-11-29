@@ -84,14 +84,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_sMaster);
 
 public:
-    static CBaseToggle* New(const char* className)
+    static CBaseToggle* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseToggle>(className);
+        return CBaseEntity::New<CBaseToggle>(pszClassName);
     }
 
-    static CBaseToggle* FromIndex(int iIndex)
+    static CBaseToggle* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseToggle>(iIndex);
+        return CBaseEntity::FromIndex<CBaseToggle>(nIndex);
     }
 
     static CBaseToggle* FromIndex(CEntityIndex index)

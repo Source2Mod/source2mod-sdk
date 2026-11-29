@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nLastAttackTick);
 
 public:
-    static CWeaponTaser* New(const char* className)
+    static CWeaponTaser* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponTaser>(className);
+        return CBaseEntity::New<CWeaponTaser>(pszClassName);
     }
 
-    static CWeaponTaser* FromIndex(int iIndex)
+    static CWeaponTaser* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponTaser>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponTaser>(nIndex);
     }
 
     static CWeaponTaser* FromIndex(CEntityIndex index)

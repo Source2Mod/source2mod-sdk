@@ -65,14 +65,14 @@ public:
     SCHEMA_FIELD(bool, m_bDisabled);
 
 public:
-    static CLogicGameStateReport* New(const char* className)
+    static CLogicGameStateReport* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicGameStateReport>(className);
+        return CBaseEntity::New<CLogicGameStateReport>(pszClassName);
     }
 
-    static CLogicGameStateReport* FromIndex(int iIndex)
+    static CLogicGameStateReport* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicGameStateReport>(iIndex);
+        return CBaseEntity::FromIndex<CLogicGameStateReport>(nIndex);
     }
 
     static CLogicGameStateReport* FromIndex(CEntityIndex index)

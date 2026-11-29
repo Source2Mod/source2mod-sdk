@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iCustomDamageType);
 
 public:
-    static CEntityFlame* New(const char* className)
+    static CEntityFlame* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEntityFlame>(className);
+        return CBaseEntity::New<CEntityFlame>(pszClassName);
     }
 
-    static CEntityFlame* FromIndex(int iIndex)
+    static CEntityFlame* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEntityFlame>(iIndex);
+        return CBaseEntity::FromIndex<CEntityFlame>(nIndex);
     }
 
     static CEntityFlame* FromIndex(CEntityIndex index)

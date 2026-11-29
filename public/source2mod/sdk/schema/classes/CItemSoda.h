@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CItemSoda* New(const char* className)
+    static CItemSoda* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemSoda>(className);
+        return CBaseEntity::New<CItemSoda>(pszClassName);
     }
 
-    static CItemSoda* FromIndex(int iIndex)
+    static CItemSoda* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemSoda>(iIndex);
+        return CBaseEntity::FromIndex<CItemSoda>(nIndex);
     }
 
     static CItemSoda* FromIndex(CEntityIndex index)

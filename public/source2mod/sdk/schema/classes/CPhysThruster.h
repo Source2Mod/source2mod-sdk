@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(Vector, m_localOrigin);
 
 public:
-    static CPhysThruster* New(const char* className)
+    static CPhysThruster* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysThruster>(className);
+        return CBaseEntity::New<CPhysThruster>(pszClassName);
     }
 
-    static CPhysThruster* FromIndex(int iIndex)
+    static CPhysThruster* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysThruster>(iIndex);
+        return CBaseEntity::FromIndex<CPhysThruster>(nIndex);
     }
 
     static CPhysThruster* FromIndex(CEntityIndex index)

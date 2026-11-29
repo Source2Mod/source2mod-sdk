@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncMoveLinearAlias_momentary_door* New(const char* className)
+    static CFuncMoveLinearAlias_momentary_door* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncMoveLinearAlias_momentary_door>(className);
+        return CBaseEntity::New<CFuncMoveLinearAlias_momentary_door>(pszClassName);
     }
 
-    static CFuncMoveLinearAlias_momentary_door* FromIndex(int iIndex)
+    static CFuncMoveLinearAlias_momentary_door* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncMoveLinearAlias_momentary_door>(iIndex);
+        return CBaseEntity::FromIndex<CFuncMoveLinearAlias_momentary_door>(nIndex);
     }
 
     static CFuncMoveLinearAlias_momentary_door* FromIndex(CEntityIndex index)

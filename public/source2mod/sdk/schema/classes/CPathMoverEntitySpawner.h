@@ -91,14 +91,14 @@ public:
     SCHEMA_FIELD(bool, m_bRunningDebugThink);
 
 public:
-    static CPathMoverEntitySpawner* New(const char* className)
+    static CPathMoverEntitySpawner* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathMoverEntitySpawner>(className);
+        return CBaseEntity::New<CPathMoverEntitySpawner>(pszClassName);
     }
 
-    static CPathMoverEntitySpawner* FromIndex(int iIndex)
+    static CPathMoverEntitySpawner* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathMoverEntitySpawner>(iIndex);
+        return CBaseEntity::FromIndex<CPathMoverEntitySpawner>(nIndex);
     }
 
     static CPathMoverEntitySpawner* FromIndex(CEntityIndex index)

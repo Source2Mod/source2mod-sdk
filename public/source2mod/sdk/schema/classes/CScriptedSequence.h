@@ -150,14 +150,14 @@ public:
     SCHEMA_FIELD(bool, m_bSkipFadeIn);
 
 public:
-    static CScriptedSequence* New(const char* className)
+    static CScriptedSequence* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CScriptedSequence>(className);
+        return CBaseEntity::New<CScriptedSequence>(pszClassName);
     }
 
-    static CScriptedSequence* FromIndex(int iIndex)
+    static CScriptedSequence* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CScriptedSequence>(iIndex);
+        return CBaseEntity::FromIndex<CScriptedSequence>(nIndex);
     }
 
     static CScriptedSequence* FromIndex(CEntityIndex index)

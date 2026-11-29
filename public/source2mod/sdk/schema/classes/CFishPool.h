@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(CountdownTimer, m_visTimer);
 
 public:
-    static CFishPool* New(const char* className)
+    static CFishPool* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFishPool>(className);
+        return CBaseEntity::New<CFishPool>(pszClassName);
     }
 
-    static CFishPool* FromIndex(int iIndex)
+    static CFishPool* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFishPool>(iIndex);
+        return CBaseEntity::FromIndex<CFishPool>(nIndex);
     }
 
     static CFishPool* FromIndex(CEntityIndex index)

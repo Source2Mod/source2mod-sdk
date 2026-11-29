@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(float, m_HoldTime);
 
 public:
-    static CRevertSaved* New(const char* className)
+    static CRevertSaved* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRevertSaved>(className);
+        return CBaseEntity::New<CRevertSaved>(pszClassName);
     }
 
-    static CRevertSaved* FromIndex(int iIndex)
+    static CRevertSaved* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRevertSaved>(iIndex);
+        return CBaseEntity::FromIndex<CRevertSaved>(nIndex);
     }
 
     static CRevertSaved* FromIndex(CEntityIndex index)

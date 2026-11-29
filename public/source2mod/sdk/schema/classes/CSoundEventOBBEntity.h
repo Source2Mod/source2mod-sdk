@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(Vector, m_vMaxs);
 
 public:
-    static CSoundEventOBBEntity* New(const char* className)
+    static CSoundEventOBBEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventOBBEntity>(className);
+        return CBaseEntity::New<CSoundEventOBBEntity>(pszClassName);
     }
 
-    static CSoundEventOBBEntity* FromIndex(int iIndex)
+    static CSoundEventOBBEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventOBBEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventOBBEntity>(nIndex);
     }
 
     static CSoundEventOBBEntity* FromIndex(CEntityIndex index)

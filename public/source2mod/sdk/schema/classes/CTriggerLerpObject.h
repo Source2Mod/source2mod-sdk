@@ -84,14 +84,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDetached);
 
 public:
-    static CTriggerLerpObject* New(const char* className)
+    static CTriggerLerpObject* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerLerpObject>(className);
+        return CBaseEntity::New<CTriggerLerpObject>(pszClassName);
     }
 
-    static CTriggerLerpObject* FromIndex(int iIndex)
+    static CTriggerLerpObject* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerLerpObject>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerLerpObject>(nIndex);
     }
 
     static CTriggerLerpObject* FromIndex(CEntityIndex index)

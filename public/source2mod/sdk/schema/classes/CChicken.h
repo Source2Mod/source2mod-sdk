@@ -97,14 +97,14 @@ public:
     SCHEMA_FIELD(bool, m_bSpawnDyingParticles);
 
 public:
-    static CChicken* New(const char* className)
+    static CChicken* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CChicken>(className);
+        return CBaseEntity::New<CChicken>(pszClassName);
     }
 
-    static CChicken* FromIndex(int iIndex)
+    static CChicken* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CChicken>(iIndex);
+        return CBaseEntity::FromIndex<CChicken>(nIndex);
     }
 
     static CChicken* FromIndex(CEntityIndex index)

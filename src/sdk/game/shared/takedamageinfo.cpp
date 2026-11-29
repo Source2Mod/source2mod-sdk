@@ -81,12 +81,12 @@ CTakeDamageInfo::CTakeDamageInfo()
         ConstructTakeDamageInfo(this, nullptr, nullptr, nullptr, 0.f, static_cast<DamageTypes_t>(0));
 }
 
-CTakeDamageInfo::CTakeDamageInfo(CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t bitsDamageType)
+CTakeDamageInfo::CTakeDamageInfo(CBaseEntity* pInflictor, CBaseEntity* pAttacker, CBaseEntity* pAbility, float flDamage, DamageTypes_t eDamageType)
 {
     static const bool s_bChecked = (CheckStorage("CTakeDamageInfo", sizeof(*this)), true);
     (void)s_bChecked;
 
-    ConstructTakeDamageInfo(this, pInflictor, pAttacker, pAbility, flDamage, bitsDamageType);
+    ConstructTakeDamageInfo(this, pInflictor, pAttacker, pAbility, flDamage, eDamageType);
 }
 
 CTakeDamageInfo::~CTakeDamageInfo()

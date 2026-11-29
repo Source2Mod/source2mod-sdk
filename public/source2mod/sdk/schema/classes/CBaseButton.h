@@ -95,14 +95,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_szDisplayText);
 
 public:
-    static CBaseButton* New(const char* className)
+    static CBaseButton* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseButton>(className);
+        return CBaseEntity::New<CBaseButton>(pszClassName);
     }
 
-    static CBaseButton* FromIndex(int iIndex)
+    static CBaseButton* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseButton>(iIndex);
+        return CBaseEntity::FromIndex<CBaseButton>(nIndex);
     }
 
     static CBaseButton* FromIndex(CEntityIndex index)

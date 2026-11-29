@@ -142,19 +142,19 @@ static int get_prot(void* pAddr, size_t nSize)
 	return 0;
 }
 
-void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int iPatchSize)
+void Plat_WriteMemory(void* pPatchAddress, uint8_t* pPatch, int nPatchSize)
 {
-	int old_prot = get_prot(pPatchAddress, iPatchSize);
+	int old_prot = get_prot(pPatchAddress, nPatchSize);
 
 	uintptr_t page_size = sysconf(_SC_PAGESIZE);
 	uint8_t* align_addr = (uint8_t*)((uintptr_t)pPatchAddress & ~(page_size - 1));
 
-	uint8_t* end = (uint8_t*)pPatchAddress + iPatchSize;
+	uint8_t* end = (uint8_t*)pPatchAddress + nPatchSize;
 	uintptr_t align_size = end - align_addr;
 
 	int result = mprotect(align_addr, align_size, PROT_READ | PROT_WRITE);
 
-	memcpy(pPatchAddress, pPatch, iPatchSize);
+	memcpy(pPatchAddress, pPatch, nPatchSize);
 
 	result = mprotect(align_addr, align_size, old_prot);
 }

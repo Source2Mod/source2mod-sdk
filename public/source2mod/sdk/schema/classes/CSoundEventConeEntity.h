@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszParameterName);
 
 public:
-    static CSoundEventConeEntity* New(const char* className)
+    static CSoundEventConeEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventConeEntity>(className);
+        return CBaseEntity::New<CSoundEventConeEntity>(pszClassName);
     }
 
-    static CSoundEventConeEntity* FromIndex(int iIndex)
+    static CSoundEventConeEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventConeEntity>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventConeEntity>(nIndex);
     }
 
     static CSoundEventConeEntity* FromIndex(CEntityIndex index)

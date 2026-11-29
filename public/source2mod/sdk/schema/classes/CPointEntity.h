@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CPointEntity* New(const char* className)
+    static CPointEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointEntity>(className);
+        return CBaseEntity::New<CPointEntity>(pszClassName);
     }
 
-    static CPointEntity* FromIndex(int iIndex)
+    static CPointEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointEntity>(iIndex);
+        return CBaseEntity::FromIndex<CPointEntity>(nIndex);
     }
 
     static CPointEntity* FromIndex(CEntityIndex index)

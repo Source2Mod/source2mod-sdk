@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(bool, m_bCanTakeDamage);
 
 public:
-    static CRagdollManager* New(const char* className)
+    static CRagdollManager* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollManager>(className);
+        return CBaseEntity::New<CRagdollManager>(pszClassName);
     }
 
-    static CRagdollManager* FromIndex(int iIndex)
+    static CRagdollManager* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollManager>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollManager>(nIndex);
     }
 
     static CRagdollManager* FromIndex(CEntityIndex index)

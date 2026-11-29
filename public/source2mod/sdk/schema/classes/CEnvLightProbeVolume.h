@@ -86,14 +86,14 @@ public:
     SCHEMA_FIELD(bool, m_Entity_bEnabled);
 
 public:
-    static CEnvLightProbeVolume* New(const char* className)
+    static CEnvLightProbeVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvLightProbeVolume>(className);
+        return CBaseEntity::New<CEnvLightProbeVolume>(pszClassName);
     }
 
-    static CEnvLightProbeVolume* FromIndex(int iIndex)
+    static CEnvLightProbeVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvLightProbeVolume>(iIndex);
+        return CBaseEntity::FromIndex<CEnvLightProbeVolume>(nIndex);
     }
 
     static CEnvLightProbeVolume* FromIndex(CEntityIndex index)

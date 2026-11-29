@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(bool, m_bPhysStartAsleep);
 
 public:
-    static CItem* New(const char* className)
+    static CItem* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItem>(className);
+        return CBaseEntity::New<CItem>(pszClassName);
     }
 
-    static CItem* FromIndex(int iIndex)
+    static CItem* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItem>(iIndex);
+        return CBaseEntity::FromIndex<CItem>(nIndex);
     }
 
     static CItem* FromIndex(CEntityIndex index)

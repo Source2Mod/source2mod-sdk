@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bMagazineRemoved);
 
 public:
-    static CWeaponCZ75a* New(const char* className)
+    static CWeaponCZ75a* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CWeaponCZ75a>(className);
+        return CBaseEntity::New<CWeaponCZ75a>(pszClassName);
     }
 
-    static CWeaponCZ75a* FromIndex(int iIndex)
+    static CWeaponCZ75a* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CWeaponCZ75a>(iIndex);
+        return CBaseEntity::FromIndex<CWeaponCZ75a>(nIndex);
     }
 
     static CWeaponCZ75a* FromIndex(CEntityIndex index)

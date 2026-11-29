@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_flVerticalFOV);
 
 public:
-    static CPointCameraVFOV* New(const char* className)
+    static CPointCameraVFOV* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointCameraVFOV>(className);
+        return CBaseEntity::New<CPointCameraVFOV>(pszClassName);
     }
 
-    static CPointCameraVFOV* FromIndex(int iIndex)
+    static CPointCameraVFOV* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointCameraVFOV>(iIndex);
+        return CBaseEntity::FromIndex<CPointCameraVFOV>(nIndex);
     }
 
     static CPointCameraVFOV* FromIndex(CEntityIndex index)

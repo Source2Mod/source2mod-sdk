@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnPlayerOutZone);
 
 public:
-    static CGamePlayerZone* New(const char* className)
+    static CGamePlayerZone* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CGamePlayerZone>(className);
+        return CBaseEntity::New<CGamePlayerZone>(pszClassName);
     }
 
-    static CGamePlayerZone* FromIndex(int iIndex)
+    static CGamePlayerZone* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CGamePlayerZone>(iIndex);
+        return CBaseEntity::FromIndex<CGamePlayerZone>(nIndex);
     }
 
     static CGamePlayerZone* FromIndex(CEntityIndex index)

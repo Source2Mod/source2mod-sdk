@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CSoundEventEntityAlias_snd_event_point* New(const char* className)
+    static CSoundEventEntityAlias_snd_event_point* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSoundEventEntityAlias_snd_event_point>(className);
+        return CBaseEntity::New<CSoundEventEntityAlias_snd_event_point>(pszClassName);
     }
 
-    static CSoundEventEntityAlias_snd_event_point* FromIndex(int iIndex)
+    static CSoundEventEntityAlias_snd_event_point* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSoundEventEntityAlias_snd_event_point>(iIndex);
+        return CBaseEntity::FromIndex<CSoundEventEntityAlias_snd_event_point>(nIndex);
     }
 
     static CSoundEventEntityAlias_snd_event_point* FromIndex(CEntityIndex index)

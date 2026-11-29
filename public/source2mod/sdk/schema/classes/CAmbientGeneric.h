@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(CEntityIndex, m_nSoundSourceEntIndex);
 
 public:
-    static CAmbientGeneric* New(const char* className)
+    static CAmbientGeneric* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CAmbientGeneric>(className);
+        return CBaseEntity::New<CAmbientGeneric>(pszClassName);
     }
 
-    static CAmbientGeneric* FromIndex(int iIndex)
+    static CAmbientGeneric* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CAmbientGeneric>(iIndex);
+        return CBaseEntity::FromIndex<CAmbientGeneric>(nIndex);
     }
 
     static CAmbientGeneric* FromIndex(CEntityIndex index)

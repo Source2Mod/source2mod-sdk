@@ -102,14 +102,14 @@ public:
     SCHEMA_FIELD(CHandle<CItemGenericTriggerHelper>, m_hTriggerHelper);
 
 public:
-    static CItemGeneric* New(const char* className)
+    static CItemGeneric* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemGeneric>(className);
+        return CBaseEntity::New<CItemGeneric>(pszClassName);
     }
 
-    static CItemGeneric* FromIndex(int iIndex)
+    static CItemGeneric* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemGeneric>(iIndex);
+        return CBaseEntity::FromIndex<CItemGeneric>(nIndex);
     }
 
     static CItemGeneric* FromIndex(CEntityIndex index)

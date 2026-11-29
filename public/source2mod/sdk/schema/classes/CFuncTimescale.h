@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(bool, m_isStarted);
 
 public:
-    static CFuncTimescale* New(const char* className)
+    static CFuncTimescale* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTimescale>(className);
+        return CBaseEntity::New<CFuncTimescale>(pszClassName);
     }
 
-    static CFuncTimescale* FromIndex(int iIndex)
+    static CFuncTimescale* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTimescale>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTimescale>(nIndex);
     }
 
     static CFuncTimescale* FromIndex(CEntityIndex index)

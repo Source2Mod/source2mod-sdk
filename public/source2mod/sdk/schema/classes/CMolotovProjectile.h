@@ -75,14 +75,14 @@ public:
     static CMolotovProjectile* EmitGrenade(const Vector& vecPosition, const QAngle& angAngle, const Vector& vecVelocity, CBaseEntity* pOwner, uint32_t nItemDefIndex, HookChain eChain = HookChain::Run);
 
 public:
-    static CMolotovProjectile* New(const char* className)
+    static CMolotovProjectile* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMolotovProjectile>(className);
+        return CBaseEntity::New<CMolotovProjectile>(pszClassName);
     }
 
-    static CMolotovProjectile* FromIndex(int iIndex)
+    static CMolotovProjectile* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMolotovProjectile>(iIndex);
+        return CBaseEntity::FromIndex<CMolotovProjectile>(nIndex);
     }
 
     static CMolotovProjectile* FromIndex(CEntityIndex index)

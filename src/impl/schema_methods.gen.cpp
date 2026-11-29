@@ -204,9 +204,9 @@ namespace
         return self->SetCollisionGroup(nCollisionGroup);
     }
 
-    void Thunk30(CBaseEntity* self, MoveType_t nMoveType)
+    void Thunk30(CBaseEntity* self, MoveType_t eMoveType)
     {
-        return self->SetMoveType(nMoveType);
+        return self->SetMoveType(eMoveType);
     }
 
     void Thunk31(CBaseEntity* self, const Vector* pPosition, const QAngle* pAngles, const Vector* pVelocity, HookChain eChain)
@@ -494,9 +494,9 @@ namespace
         return CCSNavArea::GetClosestNavArea(vecPosition, flMaximumDistance);
     }
 
-    CCSNavArea* Thunk88(const Vector& vecPosition, float* pflDistanceOut, float flMaximumDistance)
+    CCSNavArea* Thunk88(const Vector& vecPosition, float* pPflDistanceOut, float flMaximumDistance)
     {
-        return CCSNavArea::GetClosestNavArea(vecPosition, pflDistanceOut, flMaximumDistance);
+        return CCSNavArea::GetClosestNavArea(vecPosition, pPflDistanceOut, flMaximumDistance);
     }
 
     Vector Thunk89(const CCSNavArea* self, const Vector& vecPosition)
@@ -584,9 +584,9 @@ namespace
         return CCSPlayerController::FromSlot(slot);
     }
 
-    CCSPlayerController * Thunk106(int iSlot)
+    CCSPlayerController * Thunk106(int nSlot)
     {
-        return CCSPlayerController::FromSlot(iSlot);
+        return CCSPlayerController::FromSlot(nSlot);
     }
 
     CCSPlayerController * Thunk107(CSteamID steamId)
@@ -594,9 +594,9 @@ namespace
         return CCSPlayerController::FromSteamId(steamId);
     }
 
-    CCSPlayerController * Thunk108(uint64 uSteamId)
+    CCSPlayerController * Thunk108(uint64 nSteamId)
     {
-        return CCSPlayerController::FromSteamId(uSteamId);
+        return CCSPlayerController::FromSteamId(nSteamId);
     }
 
     CCSPlayerController * Thunk109(CPlayerUserId userId)
@@ -604,9 +604,9 @@ namespace
         return CCSPlayerController::FromUserId(userId);
     }
 
-    CCSPlayerController * Thunk110(int iUserId)
+    CCSPlayerController * Thunk110(int nUserId)
     {
-        return CCSPlayerController::FromUserId(iUserId);
+        return CCSPlayerController::FromUserId(nUserId);
     }
 
     int Thunk111(CCSPlayerController* self)
@@ -634,9 +634,9 @@ namespace
         return self->GetPlayerPawnState();
     }
 
-    void Thunk116(CCSPlayerController* self, const char* pszMessage, int iDuration, bool bMenu)
+    void Thunk116(CCSPlayerController* self, const char* pszMessage, int nDuration, bool bMenu)
     {
-        return self->PrintToCenterHtml(pszMessage, iDuration, bMenu);
+        return self->PrintToCenterHtml(pszMessage, nDuration, bMenu);
     }
 
     void Thunk117(CCSPlayerController* self, HookChain eChain)
@@ -664,9 +664,9 @@ namespace
         return self->SwitchTeam(nTeam, eChain);
     }
 
-    void Thunk122(CCSPlayerController* self, CCSPlayerController* pAttacker, int iDamage, DamageTypes_t bitsDamageType, HookChain eChain)
+    void Thunk122(CCSPlayerController* self, CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain)
     {
-        return self->TakeDamage(pAttacker, iDamage, bitsDamageType, eChain);
+        return self->TakeDamage(pAttacker, nDamage, eDamageType, eChain);
     }
 
     CCSPlayer_MovementServices* Thunk123(CCSPlayerLegacyJump* self)
@@ -789,49 +789,49 @@ namespace
         return self->GetHitGroup();
     }
 
-    void Thunk147(uintptr_t pNetworkVarChainer, uint nLocalOffset)
+    void Thunk147(uintptr_t nNetworkVarChainer, uint nLocalOffset)
     {
-        return ChainNetworkStateChanged(pNetworkVarChainer, nLocalOffset);
+        return ChainNetworkStateChanged(nNetworkVarChainer, nLocalOffset);
     }
 
-    void Thunk148(uintptr_t pEntity, uint nOffset)
+    void Thunk148(uintptr_t nEntity, uint nOffset)
     {
-        return EntityNetworkStateChanged(pEntity, nOffset);
+        return EntityNetworkStateChanged(nEntity, nOffset);
     }
 
-    void Thunk149(uintptr_t pNetworkVar, uint32_t nOffset, uint32 p2)
+    void Thunk149(uintptr_t nNetworkVar, uint32_t nOffset, uint32 p2)
     {
-        return NetworkVarStateChanged(pNetworkVar, nOffset, p2);
+        return NetworkVarStateChanged(nNetworkVar, nOffset, p2);
     }
 
-    int16_t Thunk150(const char* className)
+    int16_t Thunk150(const char* pszClassName)
     {
-        return schema::FindChainOffset(className);
+        return schema::FindChainOffset(pszClassName);
     }
 
-    int16_t Thunk151(const char* className, uint32_t classNameHash)
+    int16_t Thunk151(const char* pszClassName, uint32_t nClassNameHash)
     {
-        return schema::FindChainOffset(className, classNameHash);
+        return schema::FindChainOffset(pszClassName, nClassNameHash);
     }
 
-    schema::ClassNsc Thunk152(const char* className, uint32_t classNameHash)
+    schema::ClassNsc Thunk152(const char* pszClassName, uint32_t nClassNameHash)
     {
-        return schema::GetClassNsc(className, classNameHash);
+        return schema::GetClassNsc(pszClassName, nClassNameHash);
     }
 
-    SchemaGenClassOpsFn_t Thunk153(const char* className)
+    SchemaGenClassOpsFn_t Thunk153(const char* pszClassName)
     {
-        return schema::GetClassOps(className);
+        return schema::GetClassOps(pszClassName);
     }
 
-    int32_t Thunk154(const char* className)
+    int32_t Thunk154(const char* pszClassName)
     {
-        return schema::GetClassSize(className);
+        return schema::GetClassSize(pszClassName);
     }
 
-    SchemaKey Thunk155(const char* className, uint32_t classKey, const char* memberName, uint32_t memberKey)
+    SchemaKey Thunk155(const char* pszClassName, uint32_t nClassKey, const char* pszMemberName, uint32_t nMemberKey)
     {
-        return schema::GetOffset(className, classKey, memberName, memberKey);
+        return schema::GetOffset(pszClassName, nClassKey, pszMemberName, nMemberKey);
     }
 
     int32_t Thunk156(const char* pszClassName, const char* pszPropName)
@@ -839,19 +839,19 @@ namespace
         return schema::GetServerOffset(pszClassName, pszPropName);
     }
 
-    void* Thunk157(size_t size)
+    void* Thunk157(size_t nSize)
     {
-        return schema::MissingFieldStorage(size);
+        return schema::MissingFieldStorage(nSize);
     }
 
-    bool Thunk158(uintptr_t object, uint32_t offset)
+    bool Thunk158(uintptr_t object, uint32_t nOffset)
     {
-        return schema::NetworkVarStateChanged(object, offset);
+        return schema::NetworkVarStateChanged(object, nOffset);
     }
 
-    void Thunk159(CEntityInstance* entity, const char* className, const char* propName)
+    void Thunk159(CEntityInstance* entity, const char* pszClassName, const char* pszPropName)
     {
-        return schema::SetStateChanged(entity, className, propName);
+        return schema::SetStateChanged(entity, pszClassName, pszPropName);
     }
 
 }

@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CHEGrenade* New(const char* className)
+    static CHEGrenade* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CHEGrenade>(className);
+        return CBaseEntity::New<CHEGrenade>(pszClassName);
     }
 
-    static CHEGrenade* FromIndex(int iIndex)
+    static CHEGrenade* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CHEGrenade>(iIndex);
+        return CBaseEntity::FromIndex<CHEGrenade>(nIndex);
     }
 
     static CHEGrenade* FromIndex(CEntityIndex index)

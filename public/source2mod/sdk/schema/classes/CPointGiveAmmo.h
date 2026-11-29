@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_pActivator);
 
 public:
-    static CPointGiveAmmo* New(const char* className)
+    static CPointGiveAmmo* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointGiveAmmo>(className);
+        return CBaseEntity::New<CPointGiveAmmo>(pszClassName);
     }
 
-    static CPointGiveAmmo* FromIndex(int iIndex)
+    static CPointGiveAmmo* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointGiveAmmo>(iIndex);
+        return CBaseEntity::FromIndex<CPointGiveAmmo>(nIndex);
     }
 
     static CPointGiveAmmo* FromIndex(CEntityIndex index)

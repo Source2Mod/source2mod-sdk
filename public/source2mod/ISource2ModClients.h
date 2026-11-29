@@ -96,10 +96,10 @@ public:
 
     /**
      * @brief A client's SteamID as text.
-     * @param validated Only once Steam has confirmed it (else empty).
+     * @param bValidated Only once Steam has confirmed it (else empty).
      * @return Empty for a bot or no client.
      */
-    virtual std::string GetAuthId(CPlayerSlot slot, ESource2ModAuthId form, bool validated = true) = 0;
+    virtual std::string GetAuthId(CPlayerSlot slot, ESource2ModAuthId eForm, bool bValidated = true) = 0;
 
     /// The client's IPv4 address without the port; empty for a bot or no client.
     virtual std::string GetIpAddress(CPlayerSlot slot) = 0;
@@ -109,7 +109,7 @@ public:
     virtual float GetConnectionTime(CPlayerSlot slot) = 0;
 
     /// A cvar the client sent (cl_language, ...); empty when it did not.
-    virtual std::string GetClientConVar(CPlayerSlot slot, const char* name) = 0;
+    virtual std::string GetClientConVar(CPlayerSlot slot, const char* pszName) = 0;
 
     /**
      * @brief Asks a client for any of its ConVars (SVC_GetCvarValue).
@@ -124,7 +124,7 @@ public:
      * @return A cookie the callback is handed back, or -1 (a bot, no client,
      *         no net channel) -- the callback is then never called.
      */
-    virtual int QueryClientConVar(CPlayerSlot slot, const char* name, ClientConVarQueryCallback callback) = 0;
+    virtual int QueryClientConVar(CPlayerSlot slot, const char* pszName, ClientConVarQueryCallback callback) = 0;
 
     /**
      * @brief Sets a replicated ConVar's value on one client only (NET_SetConVar);
@@ -132,46 +132,46 @@ public:
      * ISource2ModConVars::ReplicateConVar is the same call.
      * @return false when the slot has no net channel (a bot, no client).
      */
-    virtual bool ReplicateConVar(CPlayerSlot slot, const char* name, const char* value) = 0;
+    virtual bool ReplicateConVar(CPlayerSlot slot, const char* pszName, const char* pszValue) = 0;
 
     /// Text on one client (TextMsg): its console (a newline is added), chat,
     /// center text or center alert.
-    virtual void PrintToConsole(CPlayerSlot slot, const char* message) = 0;
-    virtual void PrintToChat(CPlayerSlot slot, const char* message) = 0;
-    virtual void PrintToCenter(CPlayerSlot slot, const char* message) = 0;
-    virtual void PrintToCenterAlert(CPlayerSlot slot, const char* message) = 0;
+    virtual void PrintToConsole(CPlayerSlot slot, const char* pszMessage) = 0;
+    virtual void PrintToChat(CPlayerSlot slot, const char* pszMessage) = 0;
+    virtual void PrintToCenter(CPlayerSlot slot, const char* pszMessage) = 0;
+    virtual void PrintToCenterAlert(CPlayerSlot slot, const char* pszMessage) = 0;
 
     /**
      * @brief CS2's HTML center text (show_survival_respawn_status) on one client.
-     * @param menu false: left out while the player has a menu open, so the
+     * @param bMenu false: left out while the player has a menu open, so the
      *             text cannot paint over it; a menu draws itself with true.
      */
-    virtual void PrintToCenterHtml(CPlayerSlot slot, const char* message, int duration = 5, bool menu = false) = 0;
+    virtual void PrintToCenterHtml(CPlayerSlot slot, const char* pszMessage, int nDuration = 5, bool bMenu = false) = 0;
 
     /// Runs a command on the client's own console, as if typed there.
-    virtual void ExecuteClientCommand(CPlayerSlot slot, const char* command) = 0;
+    virtual void ExecuteClientCommand(CPlayerSlot slot, const char* pszCommand) = 0;
     /// Runs a server ConCommand on the client's behalf (its slot as the
     /// command context); nothing goes over the wire. Both are on
     /// ISource2ModCommands too.
-    virtual void ExecuteClientCommandFromServer(CPlayerSlot slot, const char* command) = 0;
+    virtual void ExecuteClientCommandFromServer(CPlayerSlot slot, const char* pszCommand) = 0;
 
     /// Fires @p event to this client's legacy listener only. Does not take
     /// ownership: the caller still frees it. ISource2ModEvents::FireEventToClient
     /// is the same call.
-    virtual void FireEventToClient(CPlayerSlot slot, IGameEvent* event) = 0;
+    virtual void FireEventToClient(CPlayerSlot slot, IGameEvent* pEvent) = 0;
 
     /**
      * @brief Disconnects a client, on the next frame: safe to call from inside
      * that client's own hooks (its string commands, its net messages). Its open
      * menu is closed right away.
-     * @param reason         What CS2 shows the client, in its own text
+     * @param eReason         What CS2 shows the client, in its own text
      *                       (NETWORK_DISCONNECT_KICKED for a kick).
-     * @param internalReason What the server logs; nullptr for none.
+     * @param pszInternalReason What the server logs; nullptr for none.
      */
-    virtual void Disconnect(CPlayerSlot slot, ENetworkDisconnectionReason reason, const char* internalReason = nullptr) = 0;
+    virtual void Disconnect(CPlayerSlot slot, ENetworkDisconnectionReason eReason, const char* pszInternalReason = nullptr) = 0;
 
     /// Clients on the server, bots included.
-    virtual int GetClientCount(bool inGameOnly = true) = 0;
+    virtual int GetClientCount(bool bInGameOnly = true) = 0;
 };
 
 #endif //_INCLUDE_ISOURCE2MOD_CLIENTS_H

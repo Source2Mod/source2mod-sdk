@@ -234,11 +234,11 @@ std::vector<CCSNavArea*> CCSNavArea::GetAllNavAreas()
 	return areas;
 }
 
-CCSNavArea* CCSNavArea::GetClosestNavArea(const Vector& vecPosition, float* pflDistanceOut,
+CCSNavArea* CCSNavArea::GetClosestNavArea(const Vector& vecPosition, float* pPflDistanceOut,
 										  float flMaximumDistance)
 {
-	if (pflDistanceOut)
-		*pflDistanceOut = std::numeric_limits<float>::max();
+	if (pPflDistanceOut)
+		*pPflDistanceOut = std::numeric_limits<float>::max();
 
 	const float flMaximumDistanceSquared = flMaximumDistance > 0.0f
 		? flMaximumDistance * flMaximumDistance
@@ -261,8 +261,8 @@ CCSNavArea* CCSNavArea::GetClosestNavArea(const Vector& vecPosition, float* pflD
 		}
 	}
 
-	if (pClosest && pflDistanceOut)
-		*pflDistanceOut = std::sqrt(flClosestDistanceSquared);
+	if (pClosest && pPflDistanceOut)
+		*pPflDistanceOut = std::sqrt(flClosestDistanceSquared);
 
 	return pClosest;
 }

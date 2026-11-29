@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnFail);
 
 public:
-    static CBaseFilter* New(const char* className)
+    static CBaseFilter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseFilter>(className);
+        return CBaseEntity::New<CBaseFilter>(pszClassName);
     }
 
-    static CBaseFilter* FromIndex(int iIndex)
+    static CBaseFilter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseFilter>(iIndex);
+        return CBaseEntity::FromIndex<CBaseFilter>(nIndex);
     }
 
     static CBaseFilter* FromIndex(CEntityIndex index)

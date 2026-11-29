@@ -72,14 +72,14 @@ public:
     SCHEMA_FIELD(bool, m_bIgnoreParentRotation);
 
 public:
-    static CPathWithDynamicNodes* New(const char* className)
+    static CPathWithDynamicNodes* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathWithDynamicNodes>(className);
+        return CBaseEntity::New<CPathWithDynamicNodes>(pszClassName);
     }
 
-    static CPathWithDynamicNodes* FromIndex(int iIndex)
+    static CPathWithDynamicNodes* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathWithDynamicNodes>(iIndex);
+        return CBaseEntity::FromIndex<CPathWithDynamicNodes>(nIndex);
     }
 
     static CPathWithDynamicNodes* FromIndex(CEntityIndex index)

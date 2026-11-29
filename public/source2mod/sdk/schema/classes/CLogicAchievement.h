@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnFired);
 
 public:
-    static CLogicAchievement* New(const char* className)
+    static CLogicAchievement* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicAchievement>(className);
+        return CBaseEntity::New<CLogicAchievement>(pszClassName);
     }
 
-    static CLogicAchievement* FromIndex(int iIndex)
+    static CLogicAchievement* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAchievement>(iIndex);
+        return CBaseEntity::FromIndex<CLogicAchievement>(nIndex);
     }
 
     static CLogicAchievement* FromIndex(CEntityIndex index)

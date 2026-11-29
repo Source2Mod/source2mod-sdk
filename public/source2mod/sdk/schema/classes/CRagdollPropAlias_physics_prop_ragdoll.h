@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CRagdollPropAlias_physics_prop_ragdoll* New(const char* className)
+    static CRagdollPropAlias_physics_prop_ragdoll* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollPropAlias_physics_prop_ragdoll>(className);
+        return CBaseEntity::New<CRagdollPropAlias_physics_prop_ragdoll>(pszClassName);
     }
 
-    static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(int iIndex)
+    static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollPropAlias_physics_prop_ragdoll>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollPropAlias_physics_prop_ragdoll>(nIndex);
     }
 
     static CRagdollPropAlias_physics_prop_ragdoll* FromIndex(CEntityIndex index)

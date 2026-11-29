@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CDEagle* New(const char* className)
+    static CDEagle* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDEagle>(className);
+        return CBaseEntity::New<CDEagle>(pszClassName);
     }
 
-    static CDEagle* FromIndex(int iIndex)
+    static CDEagle* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDEagle>(iIndex);
+        return CBaseEntity::FromIndex<CDEagle>(nIndex);
     }
 
     static CDEagle* FromIndex(CEntityIndex index)

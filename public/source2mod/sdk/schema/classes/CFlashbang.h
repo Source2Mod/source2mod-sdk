@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFlashbang* New(const char* className)
+    static CFlashbang* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFlashbang>(className);
+        return CBaseEntity::New<CFlashbang>(pszClassName);
     }
 
-    static CFlashbang* FromIndex(int iIndex)
+    static CFlashbang* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFlashbang>(iIndex);
+        return CBaseEntity::FromIndex<CFlashbang>(nIndex);
     }
 
     static CFlashbang* FromIndex(CEntityIndex index)

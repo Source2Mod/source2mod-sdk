@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncTrackAuto* New(const char* className)
+    static CFuncTrackAuto* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTrackAuto>(className);
+        return CBaseEntity::New<CFuncTrackAuto>(pszClassName);
     }
 
-    static CFuncTrackAuto* FromIndex(int iIndex)
+    static CFuncTrackAuto* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrackAuto>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTrackAuto>(nIndex);
     }
 
     static CFuncTrackAuto* FromIndex(CEntityIndex index)

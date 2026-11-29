@@ -80,14 +80,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_pOutputOnFailedSpawn);
 
 public:
-    static CEnvEntityMaker* New(const char* className)
+    static CEnvEntityMaker* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvEntityMaker>(className);
+        return CBaseEntity::New<CEnvEntityMaker>(pszClassName);
     }
 
-    static CEnvEntityMaker* FromIndex(int iIndex)
+    static CEnvEntityMaker* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvEntityMaker>(iIndex);
+        return CBaseEntity::FromIndex<CEnvEntityMaker>(nIndex);
     }
 
     static CEnvEntityMaker* FromIndex(CEntityIndex index)

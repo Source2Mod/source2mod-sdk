@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CInfoParticleTarget* New(const char* className)
+    static CInfoParticleTarget* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoParticleTarget>(className);
+        return CBaseEntity::New<CInfoParticleTarget>(pszClassName);
     }
 
-    static CInfoParticleTarget* FromIndex(int iIndex)
+    static CInfoParticleTarget* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoParticleTarget>(iIndex);
+        return CBaseEntity::FromIndex<CInfoParticleTarget>(nIndex);
     }
 
     static CInfoParticleTarget* FromIndex(CEntityIndex index)

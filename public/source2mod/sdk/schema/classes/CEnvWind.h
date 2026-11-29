@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CEnvWindShared, m_EnvWindShared);
 
 public:
-    static CEnvWind* New(const char* className)
+    static CEnvWind* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvWind>(className);
+        return CBaseEntity::New<CEnvWind>(pszClassName);
     }
 
-    static CEnvWind* FromIndex(int iIndex)
+    static CEnvWind* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvWind>(iIndex);
+        return CBaseEntity::FromIndex<CEnvWind>(nIndex);
     }
 
     static CEnvWind* FromIndex(CEntityIndex index)

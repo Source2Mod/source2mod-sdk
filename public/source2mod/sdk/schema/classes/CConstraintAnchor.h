@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(float, m_massScale);
 
 public:
-    static CConstraintAnchor* New(const char* className)
+    static CConstraintAnchor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CConstraintAnchor>(className);
+        return CBaseEntity::New<CConstraintAnchor>(pszClassName);
     }
 
-    static CConstraintAnchor* FromIndex(int iIndex)
+    static CConstraintAnchor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CConstraintAnchor>(iIndex);
+        return CBaseEntity::FromIndex<CConstraintAnchor>(nIndex);
     }
 
     static CConstraintAnchor* FromIndex(CEntityIndex index)

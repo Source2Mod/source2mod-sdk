@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszInteractsWith);
 
 public:
-    static CFuncInteractionLayerClip* New(const char* className)
+    static CFuncInteractionLayerClip* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncInteractionLayerClip>(className);
+        return CBaseEntity::New<CFuncInteractionLayerClip>(pszClassName);
     }
 
-    static CFuncInteractionLayerClip* FromIndex(int iIndex)
+    static CFuncInteractionLayerClip* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncInteractionLayerClip>(iIndex);
+        return CBaseEntity::FromIndex<CFuncInteractionLayerClip>(nIndex);
     }
 
     static CFuncInteractionLayerClip* FromIndex(CEntityIndex index)

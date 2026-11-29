@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD_POINTER(char, m_messageText);
 
 public:
-    static CPointClientUIWorldTextPanel* New(const char* className)
+    static CPointClientUIWorldTextPanel* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointClientUIWorldTextPanel>(className);
+        return CBaseEntity::New<CPointClientUIWorldTextPanel>(pszClassName);
     }
 
-    static CPointClientUIWorldTextPanel* FromIndex(int iIndex)
+    static CPointClientUIWorldTextPanel* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointClientUIWorldTextPanel>(iIndex);
+        return CBaseEntity::FromIndex<CPointClientUIWorldTextPanel>(nIndex);
     }
 
     static CPointClientUIWorldTextPanel* FromIndex(CEntityIndex index)

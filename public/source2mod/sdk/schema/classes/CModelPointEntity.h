@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CModelPointEntity* New(const char* className)
+    static CModelPointEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CModelPointEntity>(className);
+        return CBaseEntity::New<CModelPointEntity>(pszClassName);
     }
 
-    static CModelPointEntity* FromIndex(int iIndex)
+    static CModelPointEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CModelPointEntity>(iIndex);
+        return CBaseEntity::FromIndex<CModelPointEntity>(nIndex);
     }
 
     static CModelPointEntity* FromIndex(CEntityIndex index)

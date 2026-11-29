@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(ConstraintSoundInfo, m_soundInfo);
 
 public:
-    static CPhysSlideConstraint* New(const char* className)
+    static CPhysSlideConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysSlideConstraint>(className);
+        return CBaseEntity::New<CPhysSlideConstraint>(pszClassName);
     }
 
-    static CPhysSlideConstraint* FromIndex(int iIndex)
+    static CPhysSlideConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysSlideConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CPhysSlideConstraint>(nIndex);
     }
 
     static CPhysSlideConstraint* FromIndex(CEntityIndex index)

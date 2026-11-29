@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlString, m_strStateBlob);
 
 public:
-    static CPulseGameBlackboard* New(const char* className)
+    static CPulseGameBlackboard* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPulseGameBlackboard>(className);
+        return CBaseEntity::New<CPulseGameBlackboard>(pszClassName);
     }
 
-    static CPulseGameBlackboard* FromIndex(int iIndex)
+    static CPulseGameBlackboard* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPulseGameBlackboard>(iIndex);
+        return CBaseEntity::FromIndex<CPulseGameBlackboard>(nIndex);
     }
 
     static CPulseGameBlackboard* FromIndex(CEntityIndex index)

@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlString, m_strMinimapName);
 
 public:
-    static CCSMinimapVolume* New(const char* className)
+    static CCSMinimapVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSMinimapVolume>(className);
+        return CBaseEntity::New<CCSMinimapVolume>(pszClassName);
     }
 
-    static CCSMinimapVolume* FromIndex(int iIndex)
+    static CCSMinimapVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSMinimapVolume>(iIndex);
+        return CBaseEntity::FromIndex<CCSMinimapVolume>(nIndex);
     }
 
     static CCSMinimapVolume* FromIndex(CEntityIndex index)

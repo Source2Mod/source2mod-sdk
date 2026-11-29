@@ -175,16 +175,16 @@ public:
     virtual ~ISource2ModConfigListener() = default;
 
     /// Which configs the plugin has. Called once, from AddListener().
-    virtual void OnDeclareConfigs(ISource2ModConfigDeclarations* configs) {}
+    virtual void OnDeclareConfigs(ISource2ModConfigDeclarations* pConfigs) {}
 
     /**
     * @brief Checks a freshly read file before it goes live.
     *
-    * @param root The new document, already merged with the defaults.
+    * @param pRoot The new document, already merged with the defaults.
     * @return False to refuse it, with the reason in error: a reload keeps the
     *         previous document, the first read fails AddListener().
     */
-    virtual bool OnConfigValidate(ISource2ModConfig* config, const ISource2ModJSONValue* root, char* error, size_t maxlen)
+    virtual bool OnConfigValidate(ISource2ModConfig* pConfig, const ISource2ModJSONValue* pRoot, char* pszError, size_t nMaxlen)
     {
         return true;
     }
@@ -195,7 +195,7 @@ public:
     * Copy what you need into your own variables here: the nodes of the
     * previous document are gone after the next frame.
     */
-    virtual void OnConfigChanged(ISource2ModConfig* config, ConfigChange reason) {}
+    virtual void OnConfigChanged(ISource2ModConfig* pConfig, ConfigChange eReason) {}
 };
 
 /**
@@ -254,11 +254,11 @@ public:
     * The previous file is kept as <name>.json.bak. The admin's comments do not
     * survive the rewrite. Does not trigger a reload.
     */
-    virtual bool Save(char* error, size_t maxlen) = 0;
+    virtual bool Save(char* pszError, size_t nMaxlen) = 0;
 
     /// Reads the file again now; OnConfigChanged(ConfigChange::Reload) when it
     /// went live. False with the reason when it did not (the old one stays).
-    virtual bool Reload(char* error, size_t maxlen) = 0;
+    virtual bool Reload(char* pszError, size_t nMaxlen) = 0;
 };
 
 #define SOURCE2MOD_CONFIGS_INTERFACE "ISource2ModConfigs003"
@@ -276,15 +276,15 @@ public:
     * OnConfigValidate() and calls OnConfigChanged(ConfigChange::Loaded) -- all
     * before it returns, so Load() can use the values right after.
     *
-    * @param listener Usually the plugin object itself; its plugin owns the configs.
+    * @param pListener Usually the plugin object itself; its plugin owns the configs.
     * @return False with the reason when a declaration is broken (name,
     *         defaults, a duplicate), a REQUIRED file does not parse or
     *         OnConfigValidate() refused the first read.
     */
-    virtual bool AddListener(ISource2ModConfigListener* listener, char* error, size_t maxlen) = 0;
+    virtual bool AddListener(ISource2ModConfigListener* pListener, char* pszError, size_t nMaxlen) = 0;
 
     /// Optional; the unload drops it anyway. The configs stay readable.
-    virtual void RemoveListener(ISource2ModConfigListener* listener) = 0;
+    virtual void RemoveListener(ISource2ModConfigListener* pListener) = 0;
 
     /**
     * @brief A config outside the declaration step, e.g. one per map.
@@ -296,10 +296,10 @@ public:
     * @return The config, or null with the reason (as AddListener()).
     */
     virtual ISource2ModConfig* Register(const char* pszName, const char* pszDefaults, uint32_t nFlags,
-                                        ISource2ModConfigListener* listener, char* error, size_t maxlen) = 0;
+                                        ISource2ModConfigListener* pListener, char* pszError, size_t nMaxlen) = 0;
 
     /// Forgets a config (the files stay). The handle is gone afterwards.
-    virtual void Unregister(ISource2ModConfig* config) = 0;
+    virtual void Unregister(ISource2ModConfig* pConfig) = 0;
 
     /// A config by owner and name, this plugin's or another one's (plugin ids
     /// as OnPluginLoad reports them); null when there is none.
@@ -331,52 +331,52 @@ public:
 class Source2ModConfigDefaults
 {
 public:
-    Source2ModConfigDefaults& Add(const char* key, const char* value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, const char* pszValue, const char* pszComment = nullptr)
     {
-        return Set(key, Quote(value ? value : ""), comment);
+        return Set(pszKey, Quote(pszValue ? pszValue : ""), pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, const std::string& value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, const std::string& strValue, const char* pszComment = nullptr)
     {
-        return Set(key, Quote(value), comment);
+        return Set(pszKey, Quote(strValue), pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, bool value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, bool bValue, const char* pszComment = nullptr)
     {
-        return Set(key, value ? "true" : "false", comment);
+        return Set(pszKey, bValue ? "true" : "false", pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, int value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, int nValue, const char* pszComment = nullptr)
     {
-        return Set(key, std::to_string(value), comment);
+        return Set(pszKey, std::to_string(nValue), pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, int64_t value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, int64_t nValue, const char* pszComment = nullptr)
     {
-        return Set(key, std::to_string(value), comment);
+        return Set(pszKey, std::to_string(nValue), pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, double value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, double flValue, const char* pszComment = nullptr)
     {
         char text[64];
-        snprintf(text, sizeof(text), "%.15g", value);
+        snprintf(text, sizeof(text), "%.15g", flValue);
         std::string number(text);
         // Written as a fraction even when whole, so it reads as the float it is.
         if (number.find_first_of(".eEn") == std::string::npos)
             number += ".0";
-        return Set(key, number, comment);
+        return Set(pszKey, number, pszComment);
     }
 
-    Source2ModConfigDefaults& Add(const char* key, float value, const char* comment = nullptr)
+    Source2ModConfigDefaults& Add(const char* pszKey, float flValue, const char* pszComment = nullptr)
     {
-        return Add(key, static_cast<double>(value), comment);
+        return Add(pszKey, static_cast<double>(flValue), pszComment);
     }
 
     /// Any JSON value as text: an array, an object, null. Invalid text makes
     /// the whole defaults invalid, which Add() / Register() report.
-    Source2ModConfigDefaults& AddJSON(const char* key, const char* json, const char* comment = nullptr)
+    Source2ModConfigDefaults& AddJSON(const char* pszKey, const char* pszJson, const char* pszComment = nullptr)
     {
-        return Set(key, json && *json ? json : "null", comment);
+        return Set(pszKey, pszJson && *pszJson ? pszJson : "null", pszComment);
     }
 
     /// The defaults as JSON text, comments included.
@@ -402,16 +402,16 @@ private:
 
     struct NodeMember
     {
-        NodeMember(const std::string& key, Node node) : first(key), second(std::move(node)) {}
+        NodeMember(const std::string& strKey, Node node) : first(strKey), second(std::move(node)) {}
 
         std::string first;
         Node second;
     };
 
-    static std::string Quote(const std::string& in)
+    static std::string Quote(const std::string& strIn)
     {
         std::string out = "\"";
-        for (unsigned char c : in)
+        for (unsigned char c : strIn)
         {
             switch (c)
             {
@@ -436,29 +436,29 @@ private:
         return out + "\"";
     }
 
-    static Node& Member(Node& parent, const std::string& key)
+    static Node& Member(Node& parent, const std::string& strKey)
     {
         for (auto& member : parent.members)
         {
-            if (member.first == key)
+            if (member.first == strKey)
                 return member.second;
         }
-        parent.members.emplace_back(key, Node());
+        parent.members.emplace_back(strKey, Node());
         return parent.members.back().second;
     }
 
-    Source2ModConfigDefaults& Set(const char* key, const std::string& value, const char* comment)
+    Source2ModConfigDefaults& Set(const char* pszKey, const std::string& strValue, const char* pszComment)
     {
-        if (!key || !*key)
+        if (!pszKey || !*pszKey)
             return *this;
 
         // "/a/b" walks objects; "a" is a member of the root. ~1 and ~0 are
         // '/' and '~' as in a JSON pointer.
         std::vector<std::string> path;
-        if (*key == '/')
+        if (*pszKey == '/')
         {
             std::string token;
-            for (const char* p = key + 1;; p++)
+            for (const char* p = pszKey + 1;; p++)
             {
                 if (*p == '/' || !*p)
                 {
@@ -475,7 +475,7 @@ private:
         }
         else
         {
-            path.emplace_back(key);
+            path.emplace_back(pszKey);
         }
 
         Node* node = &m_root;
@@ -492,13 +492,13 @@ private:
 
         node->object = false;
         node->members.clear();
-        node->value = value;
-        if (comment && *comment)
-            node->comment = comment;
+        node->value = strValue;
+        if (pszComment && *pszComment)
+            node->comment = pszComment;
         return *this;
     }
 
-    void Write(const Node& node, int depth)
+    void Write(const Node& node, int nDepth)
     {
         if (!node.object)
         {
@@ -512,7 +512,7 @@ private:
             return;
         }
 
-        const std::string indent(static_cast<size_t>(depth + 1) * 4, ' ');
+        const std::string indent(static_cast<size_t>(nDepth + 1) * 4, ' ');
         m_text += "{\n";
         for (size_t i = 0; i < node.members.size(); i++)
         {
@@ -531,10 +531,10 @@ private:
                 }
             }
             m_text += indent + Quote(member.first) + ": ";
-            Write(member.second, depth + 1);
+            Write(member.second, nDepth + 1);
             m_text += (i + 1 < node.members.size()) ? ",\n" : "\n";
         }
-        m_text += std::string(static_cast<size_t>(depth) * 4, ' ') + "}";
+        m_text += std::string(static_cast<size_t>(nDepth) * 4, ' ') + "}";
     }
 
     Node m_root;

@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD(float, m_flStartTime);
 
 public:
-    static CTestEffect* New(const char* className)
+    static CTestEffect* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTestEffect>(className);
+        return CBaseEntity::New<CTestEffect>(pszClassName);
     }
 
-    static CTestEffect* FromIndex(int iIndex)
+    static CTestEffect* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTestEffect>(iIndex);
+        return CBaseEntity::FromIndex<CTestEffect>(nIndex);
     }
 
     static CTestEffect* FromIndex(CEntityIndex index)

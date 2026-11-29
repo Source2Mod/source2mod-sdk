@@ -92,14 +92,14 @@ public:
     SCHEMA_FIELD(Color, m_clrTint);
 
 public:
-    static CParticleSystem* New(const char* className)
+    static CParticleSystem* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CParticleSystem>(className);
+        return CBaseEntity::New<CParticleSystem>(pszClassName);
     }
 
-    static CParticleSystem* FromIndex(int iIndex)
+    static CParticleSystem* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CParticleSystem>(iIndex);
+        return CBaseEntity::FromIndex<CParticleSystem>(nIndex);
     }
 
     static CParticleSystem* FromIndex(CEntityIndex index)

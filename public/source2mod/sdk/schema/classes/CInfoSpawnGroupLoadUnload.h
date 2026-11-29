@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(bool, m_bQueueFinishLoading);
 
 public:
-    static CInfoSpawnGroupLoadUnload* New(const char* className)
+    static CInfoSpawnGroupLoadUnload* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoSpawnGroupLoadUnload>(className);
+        return CBaseEntity::New<CInfoSpawnGroupLoadUnload>(pszClassName);
     }
 
-    static CInfoSpawnGroupLoadUnload* FromIndex(int iIndex)
+    static CInfoSpawnGroupLoadUnload* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoSpawnGroupLoadUnload>(iIndex);
+        return CBaseEntity::FromIndex<CInfoSpawnGroupLoadUnload>(nIndex);
     }
 
     static CInfoSpawnGroupLoadUnload* FromIndex(CEntityIndex index)

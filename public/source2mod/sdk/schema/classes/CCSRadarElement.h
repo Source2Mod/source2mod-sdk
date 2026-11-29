@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_nTeamFilter);
 
 public:
-    static CCSRadarElement* New(const char* className)
+    static CCSRadarElement* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSRadarElement>(className);
+        return CBaseEntity::New<CCSRadarElement>(pszClassName);
     }
 
-    static CCSRadarElement* FromIndex(int iIndex)
+    static CCSRadarElement* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSRadarElement>(iIndex);
+        return CBaseEntity::FromIndex<CCSRadarElement>(nIndex);
     }
 
     static CCSRadarElement* FromIndex(CEntityIndex index)

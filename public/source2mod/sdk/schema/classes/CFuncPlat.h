@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_sNoise);
 
 public:
-    static CFuncPlat* New(const char* className)
+    static CFuncPlat* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncPlat>(className);
+        return CBaseEntity::New<CFuncPlat>(pszClassName);
     }
 
-    static CFuncPlat* FromIndex(int iIndex)
+    static CFuncPlat* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncPlat>(iIndex);
+        return CBaseEntity::FromIndex<CFuncPlat>(nIndex);
     }
 
     static CFuncPlat* FromIndex(CEntityIndex index)

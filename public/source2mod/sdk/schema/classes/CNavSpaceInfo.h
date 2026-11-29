@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CNavSpaceInfo* New(const char* className)
+    static CNavSpaceInfo* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CNavSpaceInfo>(className);
+        return CBaseEntity::New<CNavSpaceInfo>(pszClassName);
     }
 
-    static CNavSpaceInfo* FromIndex(int iIndex)
+    static CNavSpaceInfo* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CNavSpaceInfo>(iIndex);
+        return CBaseEntity::FromIndex<CNavSpaceInfo>(nIndex);
     }
 
     static CNavSpaceInfo* FromIndex(CEntityIndex index)

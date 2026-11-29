@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CCSGO_EndOfMatchLineupEnd* New(const char* className)
+    static CCSGO_EndOfMatchLineupEnd* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSGO_EndOfMatchLineupEnd>(className);
+        return CBaseEntity::New<CCSGO_EndOfMatchLineupEnd>(pszClassName);
     }
 
-    static CCSGO_EndOfMatchLineupEnd* FromIndex(int iIndex)
+    static CCSGO_EndOfMatchLineupEnd* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSGO_EndOfMatchLineupEnd>(iIndex);
+        return CBaseEntity::FromIndex<CCSGO_EndOfMatchLineupEnd>(nIndex);
     }
 
     static CCSGO_EndOfMatchLineupEnd* FromIndex(CEntityIndex index)

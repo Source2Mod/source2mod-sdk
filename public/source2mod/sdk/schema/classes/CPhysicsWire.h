@@ -65,14 +65,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nDensity);
 
 public:
-    static CPhysicsWire* New(const char* className)
+    static CPhysicsWire* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsWire>(className);
+        return CBaseEntity::New<CPhysicsWire>(pszClassName);
     }
 
-    static CPhysicsWire* FromIndex(int iIndex)
+    static CPhysicsWire* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsWire>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsWire>(nIndex);
     }
 
     static CPhysicsWire* FromIndex(CEntityIndex index)

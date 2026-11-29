@@ -88,14 +88,14 @@ public:
     void SetMessage(const char* pszMessage);
 
 public:
-    static CPointWorldText* New(const char* className)
+    static CPointWorldText* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointWorldText>(className);
+        return CBaseEntity::New<CPointWorldText>(pszClassName);
     }
 
-    static CPointWorldText* FromIndex(int iIndex)
+    static CPointWorldText* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointWorldText>(iIndex);
+        return CBaseEntity::FromIndex<CPointWorldText>(nIndex);
     }
 
     static CPointWorldText* FromIndex(CEntityIndex index)

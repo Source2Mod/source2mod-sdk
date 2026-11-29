@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(float, m_zfriction);
 
 public:
-    static CRagdollConstraint* New(const char* className)
+    static CRagdollConstraint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollConstraint>(className);
+        return CBaseEntity::New<CRagdollConstraint>(pszClassName);
     }
 
-    static CRagdollConstraint* FromIndex(int iIndex)
+    static CRagdollConstraint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollConstraint>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollConstraint>(nIndex);
     }
 
     static CRagdollConstraint* FromIndex(CEntityIndex index)

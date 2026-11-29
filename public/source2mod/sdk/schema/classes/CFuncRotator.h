@@ -108,14 +108,14 @@ public:
     SCHEMA_FIELD(bool, m_bQueueStop);
 
 public:
-    static CFuncRotator* New(const char* className)
+    static CFuncRotator* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncRotator>(className);
+        return CBaseEntity::New<CFuncRotator>(pszClassName);
     }
 
-    static CFuncRotator* FromIndex(int iIndex)
+    static CFuncRotator* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncRotator>(iIndex);
+        return CBaseEntity::FromIndex<CFuncRotator>(nIndex);
     }
 
     static CFuncRotator* FromIndex(CEntityIndex index)

@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hTarget);
 
 public:
-    static CInstancedSceneEntity* New(const char* className)
+    static CInstancedSceneEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInstancedSceneEntity>(className);
+        return CBaseEntity::New<CInstancedSceneEntity>(pszClassName);
     }
 
-    static CInstancedSceneEntity* FromIndex(int iIndex)
+    static CInstancedSceneEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInstancedSceneEntity>(iIndex);
+        return CBaseEntity::FromIndex<CInstancedSceneEntity>(nIndex);
     }
 
     static CInstancedSceneEntity* FromIndex(CEntityIndex index)

@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(CHandle<CCSPlayerPawn>, m_KillingPlayer);
 
 public:
-    static CItemDogtags* New(const char* className)
+    static CItemDogtags* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CItemDogtags>(className);
+        return CBaseEntity::New<CItemDogtags>(pszClassName);
     }
 
-    static CItemDogtags* FromIndex(int iIndex)
+    static CItemDogtags* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CItemDogtags>(iIndex);
+        return CBaseEntity::FromIndex<CItemDogtags>(nIndex);
     }
 
     static CItemDogtags* FromIndex(CEntityIndex index)

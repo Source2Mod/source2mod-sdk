@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnDetectedExplosion);
 
 public:
-    static CTriggerDetectExplosion* New(const char* className)
+    static CTriggerDetectExplosion* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerDetectExplosion>(className);
+        return CBaseEntity::New<CTriggerDetectExplosion>(pszClassName);
     }
 
-    static CTriggerDetectExplosion* FromIndex(int iIndex)
+    static CTriggerDetectExplosion* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerDetectExplosion>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerDetectExplosion>(nIndex);
     }
 
     static CTriggerDetectExplosion* FromIndex(CEntityIndex index)

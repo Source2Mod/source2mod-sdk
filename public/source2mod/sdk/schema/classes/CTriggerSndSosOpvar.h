@@ -81,14 +81,14 @@ public:
     SCHEMA_FIELD(float, m_flNormCenterSize);
 
 public:
-    static CTriggerSndSosOpvar* New(const char* className)
+    static CTriggerSndSosOpvar* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerSndSosOpvar>(className);
+        return CBaseEntity::New<CTriggerSndSosOpvar>(pszClassName);
     }
 
-    static CTriggerSndSosOpvar* FromIndex(int iIndex)
+    static CTriggerSndSosOpvar* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerSndSosOpvar>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerSndSosOpvar>(nIndex);
     }
 
     static CTriggerSndSosOpvar* FromIndex(CEntityIndex index)

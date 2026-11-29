@@ -77,14 +77,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iOldOwnerClass);
 
 public:
-    static CEconEntity* New(const char* className)
+    static CEconEntity* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEconEntity>(className);
+        return CBaseEntity::New<CEconEntity>(pszClassName);
     }
 
-    static CEconEntity* FromIndex(int iIndex)
+    static CEconEntity* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEconEntity>(iIndex);
+        return CBaseEntity::FromIndex<CEconEntity>(nIndex);
     }
 
     static CEconEntity* FromIndex(CEntityIndex index)

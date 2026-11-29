@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(float, m_SpotRadius);
 
 public:
-    static CDynamicLight* New(const char* className)
+    static CDynamicLight* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicLight>(className);
+        return CBaseEntity::New<CDynamicLight>(pszClassName);
     }
 
-    static CDynamicLight* FromIndex(int iIndex)
+    static CDynamicLight* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicLight>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicLight>(nIndex);
     }
 
     static CDynamicLight* FromIndex(CEntityIndex index)

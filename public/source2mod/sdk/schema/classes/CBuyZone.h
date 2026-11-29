@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_LegacyTeamNum);
 
 public:
-    static CBuyZone* New(const char* className)
+    static CBuyZone* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBuyZone>(className);
+        return CBaseEntity::New<CBuyZone>(pszClassName);
     }
 
-    static CBuyZone* FromIndex(int iIndex)
+    static CBuyZone* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBuyZone>(iIndex);
+        return CBaseEntity::FromIndex<CBuyZone>(nIndex);
     }
 
     static CBuyZone* FromIndex(CEntityIndex index)

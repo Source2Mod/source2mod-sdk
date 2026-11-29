@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CEnvSoundscapeTriggerable* New(const char* className)
+    static CEnvSoundscapeTriggerable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSoundscapeTriggerable>(className);
+        return CBaseEntity::New<CEnvSoundscapeTriggerable>(pszClassName);
     }
 
-    static CEnvSoundscapeTriggerable* FromIndex(int iIndex)
+    static CEnvSoundscapeTriggerable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscapeTriggerable>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscapeTriggerable>(nIndex);
     }
 
     static CEnvSoundscapeTriggerable* FromIndex(CEntityIndex index)

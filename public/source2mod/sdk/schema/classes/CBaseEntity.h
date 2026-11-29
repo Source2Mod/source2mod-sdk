@@ -207,9 +207,9 @@ public:
     }
     /// <summary>Get entity by index.</summary>
     template<typename T>
-    static T* FromIndex(int iIndex)
+    static T* FromIndex(int nIndex)
     {    
-        return reinterpret_cast<T*>(GetEntitySystem()->GetEntityInstance(CEntityIndex(iIndex)));
+        return reinterpret_cast<T*>(GetEntitySystem()->GetEntityInstance(CEntityIndex(nIndex)));
     }
     /// <summary>Get entity by entity index.</summary>
     template<typename T>
@@ -246,7 +246,7 @@ public:
     /// <summary>Teleport entity.</summary>
     void Teleport(const Vector* pPosition, const QAngle* pAngles, const Vector* pVelocity, HookChain eChain = HookChain::Run);
     /// <summary>Set move type.</summary>
-    void SetMoveType(MoveType_t nMoveType);
+    void SetMoveType(MoveType_t eMoveType);
     /// <summary>Get collision group.</summary>
     uint8 GetCollisionGroup();
     /// <summary>Set collision group.</summary>

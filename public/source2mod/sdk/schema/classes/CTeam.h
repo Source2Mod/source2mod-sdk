@@ -71,14 +71,14 @@ public:
     SCHEMA_FIELD_POINTER(char, m_szTeamname);
 
 public:
-    static CTeam* New(const char* className)
+    static CTeam* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTeam>(className);
+        return CBaseEntity::New<CTeam>(pszClassName);
     }
 
-    static CTeam* FromIndex(int iIndex)
+    static CTeam* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTeam>(iIndex);
+        return CBaseEntity::FromIndex<CTeam>(nIndex);
     }
 
     static CTeam* FromIndex(CEntityIndex index)

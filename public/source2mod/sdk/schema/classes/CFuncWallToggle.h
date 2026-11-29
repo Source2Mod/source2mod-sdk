@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncWallToggle* New(const char* className)
+    static CFuncWallToggle* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncWallToggle>(className);
+        return CBaseEntity::New<CFuncWallToggle>(pszClassName);
     }
 
-    static CFuncWallToggle* FromIndex(int iIndex)
+    static CFuncWallToggle* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncWallToggle>(iIndex);
+        return CBaseEntity::FromIndex<CFuncWallToggle>(nIndex);
     }
 
     static CFuncWallToggle* FromIndex(CEntityIndex index)

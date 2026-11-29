@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(Vector, m_vBoxMaxs);
 
 public:
-    static CInfoDynamicShadowHintBox* New(const char* className)
+    static CInfoDynamicShadowHintBox* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoDynamicShadowHintBox>(className);
+        return CBaseEntity::New<CInfoDynamicShadowHintBox>(pszClassName);
     }
 
-    static CInfoDynamicShadowHintBox* FromIndex(int iIndex)
+    static CInfoDynamicShadowHintBox* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoDynamicShadowHintBox>(iIndex);
+        return CBaseEntity::FromIndex<CInfoDynamicShadowHintBox>(nIndex);
     }
 
     static CInfoDynamicShadowHintBox* FromIndex(CEntityIndex index)

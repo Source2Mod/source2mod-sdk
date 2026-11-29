@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD(float, m_flRespawnDuration);
 
 public:
-    static CPhysicsPropRespawnable* New(const char* className)
+    static CPhysicsPropRespawnable* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysicsPropRespawnable>(className);
+        return CBaseEntity::New<CPhysicsPropRespawnable>(pszClassName);
     }
 
-    static CPhysicsPropRespawnable* FromIndex(int iIndex)
+    static CPhysicsPropRespawnable* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysicsPropRespawnable>(iIndex);
+        return CBaseEntity::FromIndex<CPhysicsPropRespawnable>(nIndex);
     }
 
     static CPhysicsPropRespawnable* FromIndex(CEntityIndex index)

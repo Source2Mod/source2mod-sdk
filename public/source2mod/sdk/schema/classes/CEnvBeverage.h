@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(int32_t, m_nBeverageType);
 
 public:
-    static CEnvBeverage* New(const char* className)
+    static CEnvBeverage* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvBeverage>(className);
+        return CBaseEntity::New<CEnvBeverage>(pszClassName);
     }
 
-    static CEnvBeverage* FromIndex(int iIndex)
+    static CEnvBeverage* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvBeverage>(iIndex);
+        return CBaseEntity::FromIndex<CEnvBeverage>(nIndex);
     }
 
     static CEnvBeverage* FromIndex(CEntityIndex index)

@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(NavScopeFlags_t, m_nScopes);
 
 public:
-    static CMarkupVolumeTagged_Nav* New(const char* className)
+    static CMarkupVolumeTagged_Nav* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMarkupVolumeTagged_Nav>(className);
+        return CBaseEntity::New<CMarkupVolumeTagged_Nav>(pszClassName);
     }
 
-    static CMarkupVolumeTagged_Nav* FromIndex(int iIndex)
+    static CMarkupVolumeTagged_Nav* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMarkupVolumeTagged_Nav>(iIndex);
+        return CBaseEntity::FromIndex<CMarkupVolumeTagged_Nav>(nIndex);
     }
 
     static CMarkupVolumeTagged_Nav* FromIndex(CEntityIndex index)

@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(float, m_flMaxConnectionDistance);
 
 public:
-    static CDynamicNavConnectionsVolume* New(const char* className)
+    static CDynamicNavConnectionsVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CDynamicNavConnectionsVolume>(className);
+        return CBaseEntity::New<CDynamicNavConnectionsVolume>(pszClassName);
     }
 
-    static CDynamicNavConnectionsVolume* FromIndex(int iIndex)
+    static CDynamicNavConnectionsVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CDynamicNavConnectionsVolume>(iIndex);
+        return CBaseEntity::FromIndex<CDynamicNavConnectionsVolume>(nIndex);
     }
 
     static CDynamicNavConnectionsVolume* FromIndex(CEntityIndex index)

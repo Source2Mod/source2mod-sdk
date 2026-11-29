@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(Vector, m_axis);
 
 public:
-    static CPhysTorque* New(const char* className)
+    static CPhysTorque* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysTorque>(className);
+        return CBaseEntity::New<CPhysTorque>(pszClassName);
     }
 
-    static CPhysTorque* FromIndex(int iIndex)
+    static CPhysTorque* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysTorque>(iIndex);
+        return CBaseEntity::FromIndex<CPhysTorque>(nIndex);
     }
 
     static CPhysTorque* FromIndex(CEntityIndex index)

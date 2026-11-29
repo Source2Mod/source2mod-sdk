@@ -108,14 +108,14 @@ public:
     SCHEMA_FIELD(float, m_flNextMPSoundTime);
 
 public:
-    static CFuncTrackTrain* New(const char* className)
+    static CFuncTrackTrain* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTrackTrain>(className);
+        return CBaseEntity::New<CFuncTrackTrain>(pszClassName);
     }
 
-    static CFuncTrackTrain* FromIndex(int iIndex)
+    static CFuncTrackTrain* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrackTrain>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTrackTrain>(nIndex);
     }
 
     static CFuncTrackTrain* FromIndex(CEntityIndex index)

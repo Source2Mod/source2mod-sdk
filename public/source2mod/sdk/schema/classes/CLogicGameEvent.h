@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(CUtlSymbolLarge, m_iszEventName);
 
 public:
-    static CLogicGameEvent* New(const char* className)
+    static CLogicGameEvent* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicGameEvent>(className);
+        return CBaseEntity::New<CLogicGameEvent>(pszClassName);
     }
 
-    static CLogicGameEvent* FromIndex(int iIndex)
+    static CLogicGameEvent* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicGameEvent>(iIndex);
+        return CBaseEntity::FromIndex<CLogicGameEvent>(nIndex);
     }
 
     static CLogicGameEvent* FromIndex(CEntityIndex index)

@@ -95,14 +95,14 @@ private:
     void StateChanged(CCSPlayerController* pController);
 
 public:
-    static CCSCustomHudLayout* New(const char* className)
+    static CCSCustomHudLayout* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSCustomHudLayout>(className);
+        return CBaseEntity::New<CCSCustomHudLayout>(pszClassName);
     }
 
-    static CCSCustomHudLayout* FromIndex(int iIndex)
+    static CCSCustomHudLayout* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSCustomHudLayout>(iIndex);
+        return CBaseEntity::FromIndex<CCSCustomHudLayout>(nIndex);
     }
 
     static CCSCustomHudLayout* FromIndex(CEntityIndex index)

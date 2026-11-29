@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(int32_t, m_counter);
 
 public:
-    static CEnvGlobal* New(const char* className)
+    static CEnvGlobal* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvGlobal>(className);
+        return CBaseEntity::New<CEnvGlobal>(pszClassName);
     }
 
-    static CEnvGlobal* FromIndex(int iIndex)
+    static CEnvGlobal* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvGlobal>(iIndex);
+        return CBaseEntity::FromIndex<CEnvGlobal>(nIndex);
     }
 
     static CEnvGlobal* FromIndex(CEntityIndex index)

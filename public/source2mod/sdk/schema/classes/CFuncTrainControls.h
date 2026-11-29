@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CFuncTrainControls* New(const char* className)
+    static CFuncTrainControls* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncTrainControls>(className);
+        return CBaseEntity::New<CFuncTrainControls>(pszClassName);
     }
 
-    static CFuncTrainControls* FromIndex(int iIndex)
+    static CFuncTrainControls* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncTrainControls>(iIndex);
+        return CBaseEntity::FromIndex<CFuncTrainControls>(nIndex);
     }
 
     static CFuncTrainControls* FromIndex(CEntityIndex index)

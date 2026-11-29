@@ -82,14 +82,14 @@ public:
     SCHEMA_FIELD(bool, m_bUseAsyncQueries);
 
 public:
-    static CBaseTrigger* New(const char* className)
+    static CBaseTrigger* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBaseTrigger>(className);
+        return CBaseEntity::New<CBaseTrigger>(pszClassName);
     }
 
-    static CBaseTrigger* FromIndex(int iIndex)
+    static CBaseTrigger* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBaseTrigger>(iIndex);
+        return CBaseEntity::FromIndex<CBaseTrigger>(nIndex);
     }
 
     static CBaseTrigger* FromIndex(CEntityIndex index)

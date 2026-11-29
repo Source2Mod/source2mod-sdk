@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(float, m_LastExitTime);
 
 public:
-    static CColorCorrectionVolume* New(const char* className)
+    static CColorCorrectionVolume* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CColorCorrectionVolume>(className);
+        return CBaseEntity::New<CColorCorrectionVolume>(pszClassName);
     }
 
-    static CColorCorrectionVolume* FromIndex(int iIndex)
+    static CColorCorrectionVolume* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CColorCorrectionVolume>(iIndex);
+        return CBaseEntity::FromIndex<CColorCorrectionVolume>(nIndex);
     }
 
     static CColorCorrectionVolume* FromIndex(CEntityIndex index)

@@ -109,14 +109,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnAjarOpen);
 
 public:
-    static CBasePropDoor* New(const char* className)
+    static CBasePropDoor* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CBasePropDoor>(className);
+        return CBaseEntity::New<CBasePropDoor>(pszClassName);
     }
 
-    static CBasePropDoor* FromIndex(int iIndex)
+    static CBasePropDoor* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CBasePropDoor>(iIndex);
+        return CBaseEntity::FromIndex<CBasePropDoor>(nIndex);
     }
 
     static CBasePropDoor* FromIndex(CEntityIndex index)

@@ -64,14 +64,14 @@ public:
 
 
 public:
-    static CEnableMotionFixup* New(const char* className)
+    static CEnableMotionFixup* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnableMotionFixup>(className);
+        return CBaseEntity::New<CEnableMotionFixup>(pszClassName);
     }
 
-    static CEnableMotionFixup* FromIndex(int iIndex)
+    static CEnableMotionFixup* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnableMotionFixup>(iIndex);
+        return CBaseEntity::FromIndex<CEnableMotionFixup>(nIndex);
     }
 
     static CEnableMotionFixup* FromIndex(CEntityIndex index)

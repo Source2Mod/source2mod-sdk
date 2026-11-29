@@ -70,14 +70,14 @@ public:
     SCHEMA_FIELD_POINTER(CHandle<CBaseEntity>, m_hScenes);
 
 public:
-    static CSceneListManager* New(const char* className)
+    static CSceneListManager* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CSceneListManager>(className);
+        return CBaseEntity::New<CSceneListManager>(pszClassName);
     }
 
-    static CSceneListManager* FromIndex(int iIndex)
+    static CSceneListManager* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CSceneListManager>(iIndex);
+        return CBaseEntity::FromIndex<CSceneListManager>(nIndex);
     }
 
     static CSceneListManager* FromIndex(CEntityIndex index)

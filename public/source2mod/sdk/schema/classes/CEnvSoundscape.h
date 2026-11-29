@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(uint32_t, m_soundEventHash);
 
 public:
-    static CEnvSoundscape* New(const char* className)
+    static CEnvSoundscape* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvSoundscape>(className);
+        return CBaseEntity::New<CEnvSoundscape>(pszClassName);
     }
 
-    static CEnvSoundscape* FromIndex(int iIndex)
+    static CEnvSoundscape* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvSoundscape>(iIndex);
+        return CBaseEntity::FromIndex<CEnvSoundscape>(nIndex);
     }
 
     static CEnvSoundscape* FromIndex(CEntityIndex index)

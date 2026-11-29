@@ -67,14 +67,14 @@ public:
     SCHEMA_FIELD(bool, m_bDisabled);
 
 public:
-    static CPointGamestatsCounter* New(const char* className)
+    static CPointGamestatsCounter* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPointGamestatsCounter>(className);
+        return CBaseEntity::New<CPointGamestatsCounter>(pszClassName);
     }
 
-    static CPointGamestatsCounter* FromIndex(int iIndex)
+    static CPointGamestatsCounter* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPointGamestatsCounter>(iIndex);
+        return CBaseEntity::FromIndex<CPointGamestatsCounter>(nIndex);
     }
 
     static CPointGamestatsCounter* FromIndex(CEntityIndex index)

@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnPass);
 
 public:
-    static CPathCorner* New(const char* className)
+    static CPathCorner* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathCorner>(className);
+        return CBaseEntity::New<CPathCorner>(pszClassName);
     }
 
-    static CPathCorner* FromIndex(int iIndex)
+    static CPathCorner* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathCorner>(iIndex);
+        return CBaseEntity::FromIndex<CPathCorner>(nIndex);
     }
 
     static CPathCorner* FromIndex(CEntityIndex index)

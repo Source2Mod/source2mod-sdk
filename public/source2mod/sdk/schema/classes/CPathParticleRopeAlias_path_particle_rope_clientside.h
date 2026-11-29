@@ -65,14 +65,14 @@ public:
 
 
 public:
-    static CPathParticleRopeAlias_path_particle_rope_clientside* New(const char* className)
+    static CPathParticleRopeAlias_path_particle_rope_clientside* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathParticleRopeAlias_path_particle_rope_clientside>(className);
+        return CBaseEntity::New<CPathParticleRopeAlias_path_particle_rope_clientside>(pszClassName);
     }
 
-    static CPathParticleRopeAlias_path_particle_rope_clientside* FromIndex(int iIndex)
+    static CPathParticleRopeAlias_path_particle_rope_clientside* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathParticleRopeAlias_path_particle_rope_clientside>(iIndex);
+        return CBaseEntity::FromIndex<CPathParticleRopeAlias_path_particle_rope_clientside>(nIndex);
     }
 
     static CPathParticleRopeAlias_path_particle_rope_clientside* FromIndex(CEntityIndex index)

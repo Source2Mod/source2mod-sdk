@@ -89,14 +89,14 @@ public:
     SCHEMA_FIELD(CEntityIOOutput, m_OnTouchedByEntity);
 
 public:
-    static CEnvBeam* New(const char* className)
+    static CEnvBeam* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvBeam>(className);
+        return CBaseEntity::New<CEnvBeam>(pszClassName);
     }
 
-    static CEnvBeam* FromIndex(int iIndex)
+    static CEnvBeam* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvBeam>(iIndex);
+        return CBaseEntity::FromIndex<CEnvBeam>(nIndex);
     }
 
     static CEnvBeam* FromIndex(CEntityIndex index)

@@ -79,14 +79,14 @@ public:
     SCHEMA_FIELD(int32_t, m_iLastUpdateSentAt);
 
 public:
-    static CCSTeam* New(const char* className)
+    static CCSTeam* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CCSTeam>(className);
+        return CBaseEntity::New<CCSTeam>(pszClassName);
     }
 
-    static CCSTeam* FromIndex(int iIndex)
+    static CCSTeam* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CCSTeam>(iIndex);
+        return CBaseEntity::FromIndex<CCSTeam>(nIndex);
     }
 
     static CCSTeam* FromIndex(CEntityIndex index)

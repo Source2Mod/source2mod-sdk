@@ -69,14 +69,14 @@ public:
     SCHEMA_FIELD(Vector, m_axis);
 
 public:
-    static CRagdollMagnet* New(const char* className)
+    static CRagdollMagnet* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CRagdollMagnet>(className);
+        return CBaseEntity::New<CRagdollMagnet>(pszClassName);
     }
 
-    static CRagdollMagnet* FromIndex(int iIndex)
+    static CRagdollMagnet* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CRagdollMagnet>(iIndex);
+        return CBaseEntity::FromIndex<CRagdollMagnet>(nIndex);
     }
 
     static CRagdollMagnet* FromIndex(CEntityIndex index)

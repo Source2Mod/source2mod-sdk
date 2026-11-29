@@ -84,14 +84,14 @@ public:
     SCHEMA_FIELD(CHandle<CBaseEntity>, m_hEntityIgnore);
 
 public:
-    static CEnvExplosion* New(const char* className)
+    static CEnvExplosion* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvExplosion>(className);
+        return CBaseEntity::New<CEnvExplosion>(pszClassName);
     }
 
-    static CEnvExplosion* FromIndex(int iIndex)
+    static CEnvExplosion* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvExplosion>(iIndex);
+        return CBaseEntity::FromIndex<CEnvExplosion>(nIndex);
     }
 
     static CEnvExplosion* FromIndex(CEntityIndex index)

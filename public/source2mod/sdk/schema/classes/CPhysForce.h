@@ -76,14 +76,14 @@ public:
     SCHEMA_FIELD(CConstantForceController, m_integrator);
 
 public:
-    static CPhysForce* New(const char* className)
+    static CPhysForce* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPhysForce>(className);
+        return CBaseEntity::New<CPhysForce>(pszClassName);
     }
 
-    static CPhysForce* FromIndex(int iIndex)
+    static CPhysForce* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPhysForce>(iIndex);
+        return CBaseEntity::FromIndex<CPhysForce>(nIndex);
     }
 
     static CPhysForce* FromIndex(CEntityIndex index)

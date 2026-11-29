@@ -75,14 +75,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CLightEntity>>, m_vecLights);
 
 public:
-    static CMultiLightProxy* New(const char* className)
+    static CMultiLightProxy* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CMultiLightProxy>(className);
+        return CBaseEntity::New<CMultiLightProxy>(pszClassName);
     }
 
-    static CMultiLightProxy* FromIndex(int iIndex)
+    static CMultiLightProxy* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CMultiLightProxy>(iIndex);
+        return CBaseEntity::FromIndex<CMultiLightProxy>(nIndex);
     }
 
     static CMultiLightProxy* FromIndex(CEntityIndex index)

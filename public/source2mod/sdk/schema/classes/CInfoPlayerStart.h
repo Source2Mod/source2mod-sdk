@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(CGlobalSymbol, m_pPawnSubclass);
 
 public:
-    static CInfoPlayerStart* New(const char* className)
+    static CInfoPlayerStart* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CInfoPlayerStart>(className);
+        return CBaseEntity::New<CInfoPlayerStart>(pszClassName);
     }
 
-    static CInfoPlayerStart* FromIndex(int iIndex)
+    static CInfoPlayerStart* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CInfoPlayerStart>(iIndex);
+        return CBaseEntity::FromIndex<CInfoPlayerStart>(nIndex);
     }
 
     static CInfoPlayerStart* FromIndex(CEntityIndex index)

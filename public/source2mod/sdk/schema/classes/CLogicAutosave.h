@@ -68,14 +68,14 @@ public:
     SCHEMA_FIELD(int32_t, m_minHitPointsToCommit);
 
 public:
-    static CLogicAutosave* New(const char* className)
+    static CLogicAutosave* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CLogicAutosave>(className);
+        return CBaseEntity::New<CLogicAutosave>(pszClassName);
     }
 
-    static CLogicAutosave* FromIndex(int iIndex)
+    static CLogicAutosave* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CLogicAutosave>(iIndex);
+        return CBaseEntity::FromIndex<CLogicAutosave>(nIndex);
     }
 
     static CLogicAutosave* FromIndex(CEntityIndex index)

@@ -58,16 +58,16 @@ CCSPlayerController *CCSPlayerController::FromPawn(CCSPlayerPawn* pPawn)
     return static_cast<CCSPlayerController*>(pPawn->m_hController().Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromSlot(int iSlot)
+CCSPlayerController *CCSPlayerController::FromSlot(int nSlot)
 {
     // Not bounded by maxClients: some servers report 0 there with players in
     // game (a Windows DS started through metamod-launcher). The class check
     // below is what keeps a slot past the players from handing out another
     // entity as a controller.
-    if (iSlot < 0 || iSlot >= ABSOLUTE_PLAYER_LIMIT || !GetEntitySystem())
+    if (nSlot < 0 || nSlot >= ABSOLUTE_PLAYER_LIMIT || !GetEntitySystem())
         return nullptr;
 
-    CBaseEntity* entity = FromIndex(iSlot + 1);
+    CBaseEntity* entity = FromIndex(nSlot + 1);
     const char* classname = entity ? entity->GetClassname() : nullptr;
     if (!classname || V_strcmp(classname, "cs_player_controller") != 0)
         return nullptr;
@@ -83,7 +83,7 @@ CCSPlayerController *CCSPlayerController::FromSlot(CPlayerSlot slot)
     return FromSlot(slot.Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromUserId(int iUserId)
+CCSPlayerController *CCSPlayerController::FromUserId(int nUserId)
 {
     for (int i = 0; i < GetGlobalVars()->maxClients; ++i)
     {
@@ -91,7 +91,7 @@ CCSPlayerController *CCSPlayerController::FromUserId(int iUserId)
         if (!controller)
             continue;
 
-        if (iUserId == GetEngineServer()->GetPlayerUserId(i).Get()) return controller;
+        if (nUserId == GetEngineServer()->GetPlayerUserId(i).Get()) return controller;
     }
     return nullptr;
 }
@@ -101,7 +101,7 @@ CCSPlayerController *CCSPlayerController::FromUserId(CPlayerUserId userId)
     return FromUserId(userId.Get());
 }
 
-CCSPlayerController *CCSPlayerController::FromSteamId(uint64 uSteamId)
+CCSPlayerController *CCSPlayerController::FromSteamId(uint64 nSteamId)
 {
     for (int i = 0; i < GetGlobalVars()->maxClients; ++i)
     {
@@ -109,7 +109,7 @@ CCSPlayerController *CCSPlayerController::FromSteamId(uint64 uSteamId)
         if (!controller)
             continue;
 
-        if (uSteamId == controller->m_steamID()) return controller;
+        if (nSteamId == controller->m_steamID()) return controller;
     }
     return nullptr;
 }
@@ -119,12 +119,12 @@ CCSPlayerController *CCSPlayerController::FromSteamId(CSteamID steamId)
     return FromSteamId(steamId.ConvertToUint64());
 }
 
-void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int iDuration, bool bMenu)
+void CCSPlayerController::PrintToCenterHtml(const char* pszMessage, int nDuration, bool bMenu)
 {
-    g_pSource2ModClients->PrintToCenterHtml(GetPlayerSlot(), pszMessage, iDuration, bMenu);
+    g_pSource2ModClients->PrintToCenterHtml(GetPlayerSlot(), pszMessage, nDuration, bMenu);
 }
 
-void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int iDamage, DamageTypes_t bitsDamageType, HookChain eChain)
+void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int nDamage, DamageTypes_t eDamageType, HookChain eChain)
 {
     if (!m_bPawnIsAlive || m_iConnected() != PlayerConnectedState::Connected || !pAttacker || pAttacker->m_iConnected() != PlayerConnectedState::Connected)
         return;
@@ -135,9 +135,9 @@ void CCSPlayerController::TakeDamage(CCSPlayerController* pAttacker, int iDamage
     CCSPlayerPawn* pAttackerPawn = pAttacker->GetPlayerPawn();
     if (!pAttackerPawn) return;
 
-    auto flDamage = static_cast<float>(iDamage);
+    auto flDamage = static_cast<float>(nDamage);
 
-    CTakeDamageInfo info(pVictimPawn, pAttackerPawn, nullptr, flDamage, bitsDamageType);
+    CTakeDamageInfo info(pVictimPawn, pAttackerPawn, nullptr, flDamage, eDamageType);
     // 64-bit flags: the old int casts dropped everything above bit 31.
     info.m_nDamageFlags = static_cast<TakeDamageFlags_t>(static_cast<uint64_t>(info.m_nDamageFlags()) | DFLAG_SUPPRESS_DAMAGE_MODIFICATION);
 

@@ -73,14 +73,14 @@ public:
     SCHEMA_FIELD(CHandle<CPathWithDynamicNodes>, m_hPath);
 
 public:
-    static CPathNode* New(const char* className)
+    static CPathNode* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CPathNode>(className);
+        return CBaseEntity::New<CPathNode>(pszClassName);
     }
 
-    static CPathNode* FromIndex(int iIndex)
+    static CPathNode* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CPathNode>(iIndex);
+        return CBaseEntity::FromIndex<CPathNode>(nIndex);
     }
 
     static CPathNode* FromIndex(CEntityIndex index)

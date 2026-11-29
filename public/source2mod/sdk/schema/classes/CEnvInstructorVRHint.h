@@ -74,14 +74,14 @@ public:
     SCHEMA_FIELD(float, m_flHeightOffset);
 
 public:
-    static CEnvInstructorVRHint* New(const char* className)
+    static CEnvInstructorVRHint* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CEnvInstructorVRHint>(className);
+        return CBaseEntity::New<CEnvInstructorVRHint>(pszClassName);
     }
 
-    static CEnvInstructorVRHint* FromIndex(int iIndex)
+    static CEnvInstructorVRHint* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CEnvInstructorVRHint>(iIndex);
+        return CBaseEntity::FromIndex<CEnvInstructorVRHint>(nIndex);
     }
 
     static CEnvInstructorVRHint* FromIndex(CEntityIndex index)

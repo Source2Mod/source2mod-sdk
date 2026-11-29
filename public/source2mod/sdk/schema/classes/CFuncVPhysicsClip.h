@@ -66,14 +66,14 @@ public:
     SCHEMA_FIELD(bool, m_bDisabled);
 
 public:
-    static CFuncVPhysicsClip* New(const char* className)
+    static CFuncVPhysicsClip* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CFuncVPhysicsClip>(className);
+        return CBaseEntity::New<CFuncVPhysicsClip>(pszClassName);
     }
 
-    static CFuncVPhysicsClip* FromIndex(int iIndex)
+    static CFuncVPhysicsClip* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CFuncVPhysicsClip>(iIndex);
+        return CBaseEntity::FromIndex<CFuncVPhysicsClip>(nIndex);
     }
 
     static CFuncVPhysicsClip* FromIndex(CEntityIndex index)

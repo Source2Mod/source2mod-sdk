@@ -83,14 +83,14 @@ public:
     SCHEMA_FIELD(CUtlVector<CHandle<CBaseEntity>>, m_hurtEntities);
 
 public:
-    static CTriggerHurt* New(const char* className)
+    static CTriggerHurt* New(const char* pszClassName)
     {
-        return CBaseEntity::New<CTriggerHurt>(className);
+        return CBaseEntity::New<CTriggerHurt>(pszClassName);
     }
 
-    static CTriggerHurt* FromIndex(int iIndex)
+    static CTriggerHurt* FromIndex(int nIndex)
     {
-        return CBaseEntity::FromIndex<CTriggerHurt>(iIndex);
+        return CBaseEntity::FromIndex<CTriggerHurt>(nIndex);
     }
 
     static CTriggerHurt* FromIndex(CEntityIndex index)
