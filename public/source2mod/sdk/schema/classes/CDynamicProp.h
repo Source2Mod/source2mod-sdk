@@ -96,6 +96,14 @@ public:
         return CBaseEntity::New<CDynamicProp>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CDynamicProp* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CDynamicProp>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CDynamicProp* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CDynamicProp>(nIndex);

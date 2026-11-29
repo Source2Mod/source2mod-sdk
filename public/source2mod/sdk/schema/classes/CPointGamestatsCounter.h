@@ -72,6 +72,14 @@ public:
         return CBaseEntity::New<CPointGamestatsCounter>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPointGamestatsCounter* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPointGamestatsCounter>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPointGamestatsCounter* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPointGamestatsCounter>(nIndex);

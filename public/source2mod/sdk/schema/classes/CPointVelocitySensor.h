@@ -77,6 +77,14 @@ public:
         return CBaseEntity::New<CPointVelocitySensor>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPointVelocitySensor* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPointVelocitySensor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPointVelocitySensor* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPointVelocitySensor>(nIndex);

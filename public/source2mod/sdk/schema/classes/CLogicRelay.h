@@ -78,6 +78,14 @@ public:
         return CBaseEntity::New<CLogicRelay>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CLogicRelay* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CLogicRelay>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CLogicRelay* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CLogicRelay>(nIndex);

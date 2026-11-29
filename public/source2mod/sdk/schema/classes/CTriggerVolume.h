@@ -74,6 +74,14 @@ public:
         return CBaseEntity::New<CTriggerVolume>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CTriggerVolume* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CTriggerVolume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CTriggerVolume* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CTriggerVolume>(nIndex);

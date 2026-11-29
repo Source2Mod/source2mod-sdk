@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CHEGrenade>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CHEGrenade* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CHEGrenade>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CHEGrenade* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CHEGrenade>(nIndex);

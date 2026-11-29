@@ -77,6 +77,14 @@ public:
         return CBaseEntity::New<CMarkupVolumeTagged>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CMarkupVolumeTagged* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CMarkupVolumeTagged>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CMarkupVolumeTagged* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CMarkupVolumeTagged>(nIndex);

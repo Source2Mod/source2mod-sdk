@@ -69,6 +69,14 @@ public:
         return CBaseEntity::New<CPointEntity>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPointEntity* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPointEntity>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPointEntity* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPointEntity>(nIndex);

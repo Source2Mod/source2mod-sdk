@@ -88,6 +88,14 @@ public:
         return CBaseEntity::New<CTriggerHurt>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CTriggerHurt* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CTriggerHurt>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CTriggerHurt* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CTriggerHurt>(nIndex);

@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CPhysHingeAlias_phys_hinge_local>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPhysHingeAlias_phys_hinge_local* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPhysHingeAlias_phys_hinge_local>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPhysHingeAlias_phys_hinge_local* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPhysHingeAlias_phys_hinge_local>(nIndex);

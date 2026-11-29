@@ -75,6 +75,14 @@ public:
         return CBaseEntity::New<CSceneListManager>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CSceneListManager* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CSceneListManager>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CSceneListManager* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CSceneListManager>(nIndex);

@@ -89,6 +89,14 @@ public:
         return CBaseEntity::New<CTriggerLerpObject>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CTriggerLerpObject* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CTriggerLerpObject>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CTriggerLerpObject* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CTriggerLerpObject>(nIndex);

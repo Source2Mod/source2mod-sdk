@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CEnvSoundscapeProxyAlias_snd_soundscape_proxy* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CEnvSoundscapeProxyAlias_snd_soundscape_proxy* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CEnvSoundscapeProxyAlias_snd_soundscape_proxy>(nIndex);

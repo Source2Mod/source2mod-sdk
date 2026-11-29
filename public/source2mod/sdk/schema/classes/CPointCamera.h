@@ -95,6 +95,14 @@ public:
         return CBaseEntity::New<CPointCamera>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPointCamera* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPointCamera>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPointCamera* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPointCamera>(nIndex);

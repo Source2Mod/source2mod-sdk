@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CInfoTargetServerOnly>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CInfoTargetServerOnly* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CInfoTargetServerOnly>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CInfoTargetServerOnly* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CInfoTargetServerOnly>(nIndex);

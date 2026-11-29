@@ -71,6 +71,14 @@ public:
         return CBaseEntity::New<CRotDoor>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CRotDoor* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CRotDoor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CRotDoor* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CRotDoor>(nIndex);

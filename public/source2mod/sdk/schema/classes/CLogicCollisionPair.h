@@ -77,6 +77,14 @@ public:
         return CBaseEntity::New<CLogicCollisionPair>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CLogicCollisionPair* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CLogicCollisionPair>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CLogicCollisionPair* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CLogicCollisionPair>(nIndex);

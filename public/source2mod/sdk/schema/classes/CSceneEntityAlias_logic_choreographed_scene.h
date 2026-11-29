@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CSceneEntityAlias_logic_choreographed_scene>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CSceneEntityAlias_logic_choreographed_scene* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CSceneEntityAlias_logic_choreographed_scene>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CSceneEntityAlias_logic_choreographed_scene* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CSceneEntityAlias_logic_choreographed_scene>(nIndex);

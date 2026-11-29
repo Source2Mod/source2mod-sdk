@@ -81,6 +81,14 @@ public:
         return CBaseEntity::New<CEnvSoundscape>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CEnvSoundscape* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CEnvSoundscape>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CEnvSoundscape* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CEnvSoundscape>(nIndex);

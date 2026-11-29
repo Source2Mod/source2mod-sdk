@@ -69,6 +69,14 @@ public:
         return CBaseEntity::New<CInfoLadderDismount>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CInfoLadderDismount* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CInfoLadderDismount>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CInfoLadderDismount* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CInfoLadderDismount>(nIndex);

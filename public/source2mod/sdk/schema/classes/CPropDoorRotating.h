@@ -93,6 +93,14 @@ public:
         return CBaseEntity::New<CPropDoorRotating>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CPropDoorRotating* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CPropDoorRotating>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CPropDoorRotating* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CPropDoorRotating>(nIndex);

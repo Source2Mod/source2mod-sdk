@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CInfoInstructorHintBombTargetB>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CInfoInstructorHintBombTargetB* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CInfoInstructorHintBombTargetB>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CInfoInstructorHintBombTargetB* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CInfoInstructorHintBombTargetB>(nIndex);

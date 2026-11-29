@@ -83,6 +83,14 @@ public:
         return CBaseEntity::New<CFuncConveyor>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CFuncConveyor* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CFuncConveyor>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CFuncConveyor* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CFuncConveyor>(nIndex);

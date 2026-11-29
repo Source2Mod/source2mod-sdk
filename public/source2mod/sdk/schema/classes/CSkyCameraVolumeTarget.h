@@ -73,6 +73,14 @@ public:
         return CBaseEntity::New<CSkyCameraVolumeTarget>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CSkyCameraVolumeTarget* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CSkyCameraVolumeTarget>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CSkyCameraVolumeTarget* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CSkyCameraVolumeTarget>(nIndex);

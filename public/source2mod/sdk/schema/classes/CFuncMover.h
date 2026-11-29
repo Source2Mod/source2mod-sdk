@@ -190,6 +190,14 @@ public:
         return CBaseEntity::New<CFuncMover>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CFuncMover* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CFuncMover>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CFuncMover* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CFuncMover>(nIndex);

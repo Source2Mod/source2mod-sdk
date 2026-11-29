@@ -71,6 +71,14 @@ public:
         return CBaseEntity::New<CFuncVPhysicsClip>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CFuncVPhysicsClip* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CFuncVPhysicsClip>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CFuncVPhysicsClip* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CFuncVPhysicsClip>(nIndex);

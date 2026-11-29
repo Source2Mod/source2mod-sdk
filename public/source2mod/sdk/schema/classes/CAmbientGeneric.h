@@ -84,6 +84,14 @@ public:
         return CBaseEntity::New<CAmbientGeneric>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CAmbientGeneric* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CAmbientGeneric>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CAmbientGeneric* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CAmbientGeneric>(nIndex);

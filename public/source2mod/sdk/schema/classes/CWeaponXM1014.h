@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CWeaponXM1014>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CWeaponXM1014* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CWeaponXM1014>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CWeaponXM1014* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CWeaponXM1014>(nIndex);

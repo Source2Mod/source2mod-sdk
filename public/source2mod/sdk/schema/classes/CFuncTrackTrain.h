@@ -113,6 +113,14 @@ public:
         return CBaseEntity::New<CFuncTrackTrain>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CFuncTrackTrain* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CFuncTrackTrain>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CFuncTrackTrain* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CFuncTrackTrain>(nIndex);

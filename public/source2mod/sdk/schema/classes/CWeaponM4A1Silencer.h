@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CWeaponM4A1Silencer>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CWeaponM4A1Silencer* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CWeaponM4A1Silencer>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CWeaponM4A1Silencer* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CWeaponM4A1Silencer>(nIndex);

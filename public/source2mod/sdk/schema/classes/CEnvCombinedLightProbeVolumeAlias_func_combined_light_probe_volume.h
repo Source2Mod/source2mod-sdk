@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume>(nIndex);

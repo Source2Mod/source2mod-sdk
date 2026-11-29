@@ -78,6 +78,14 @@ public:
         return CBaseEntity::New<CMultiSource>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CMultiSource* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CMultiSource>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CMultiSource* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CMultiSource>(nIndex);

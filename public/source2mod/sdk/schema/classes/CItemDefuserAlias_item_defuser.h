@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CItemDefuserAlias_item_defuser>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CItemDefuserAlias_item_defuser* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CItemDefuserAlias_item_defuser>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CItemDefuserAlias_item_defuser* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CItemDefuserAlias_item_defuser>(nIndex);

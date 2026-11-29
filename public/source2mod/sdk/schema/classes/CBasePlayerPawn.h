@@ -121,6 +121,14 @@ public:
         return CBaseEntity::New<CBasePlayerPawn>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CBasePlayerPawn* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CBasePlayerPawn>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CBasePlayerPawn* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CBasePlayerPawn>(nIndex);

@@ -73,6 +73,14 @@ public:
         return CBaseEntity::New<CAI_ChangeHintGroup>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CAI_ChangeHintGroup* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CAI_ChangeHintGroup>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CAI_ChangeHintGroup* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CAI_ChangeHintGroup>(nIndex);

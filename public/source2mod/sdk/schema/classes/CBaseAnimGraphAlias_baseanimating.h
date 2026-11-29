@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CBaseAnimGraphAlias_baseanimating>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CBaseAnimGraphAlias_baseanimating* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CBaseAnimGraphAlias_baseanimating>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CBaseAnimGraphAlias_baseanimating* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CBaseAnimGraphAlias_baseanimating>(nIndex);

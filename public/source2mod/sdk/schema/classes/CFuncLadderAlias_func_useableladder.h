@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CFuncLadderAlias_func_useableladder>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CFuncLadderAlias_func_useableladder* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CFuncLadderAlias_func_useableladder>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CFuncLadderAlias_func_useableladder* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CFuncLadderAlias_func_useableladder>(nIndex);

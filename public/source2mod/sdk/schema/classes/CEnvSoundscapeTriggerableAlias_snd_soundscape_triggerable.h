@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CEnvSoundscapeTriggerableAlias_snd_soundscape_triggerable>(nIndex);

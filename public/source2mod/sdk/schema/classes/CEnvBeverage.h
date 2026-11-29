@@ -71,6 +71,14 @@ public:
         return CBaseEntity::New<CEnvBeverage>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CEnvBeverage* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CEnvBeverage>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CEnvBeverage* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CEnvBeverage>(nIndex);

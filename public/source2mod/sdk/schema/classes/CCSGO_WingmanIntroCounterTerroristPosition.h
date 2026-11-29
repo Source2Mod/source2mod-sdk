@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CCSGO_WingmanIntroCounterTerroristPosition>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CCSGO_WingmanIntroCounterTerroristPosition* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CCSGO_WingmanIntroCounterTerroristPosition>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CCSGO_WingmanIntroCounterTerroristPosition* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CCSGO_WingmanIntroCounterTerroristPosition>(nIndex);

@@ -73,6 +73,14 @@ public:
         return CBaseEntity::New<CTriggerGameEvent>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CTriggerGameEvent* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CTriggerGameEvent>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CTriggerGameEvent* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CTriggerGameEvent>(nIndex);

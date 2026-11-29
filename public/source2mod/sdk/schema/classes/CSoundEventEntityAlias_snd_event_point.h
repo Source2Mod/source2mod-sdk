@@ -70,6 +70,14 @@ public:
         return CBaseEntity::New<CSoundEventEntityAlias_snd_event_point>(pszClassName);
     }
 
+    /// <summary>CBaseEntity::New with key values (origin, angles, fnKeyValues), for this class:
+    /// a New of its own hides the base's overloads.</summary>
+    static CSoundEventEntityAlias_snd_event_point* New(const char* pszClassName, bool bSpawn, const Vector* pOrigin = nullptr, const QAngle* pAngles = nullptr,
+                     const std::function<void(CEntityKeyValues*)>& fnKeyValues = nullptr)
+    {
+        return CBaseEntity::New<CSoundEventEntityAlias_snd_event_point>(pszClassName, bSpawn, pOrigin, pAngles, fnKeyValues);
+    }
+
     static CSoundEventEntityAlias_snd_event_point* FromIndex(int nIndex)
     {
         return CBaseEntity::FromIndex<CSoundEventEntityAlias_snd_event_point>(nIndex);
