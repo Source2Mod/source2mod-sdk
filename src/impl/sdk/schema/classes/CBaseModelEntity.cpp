@@ -76,7 +76,7 @@ void CBaseModelEntity::SetModel(const char* pszModel, HookChain eChain)
 
 // The engine's own setter, the one its "SetBodyGroup" input ends in -- without
 // going through the input system and a "name,value" string.
-void CBaseModelEntity::SetBodyGroup(const char* pszName, int iValue)
+void CBaseModelEntity::SetBodyGroupByName(const char* pszName, int iValue)
 {
     SOURCE2MOD_CALL_FUNCTION(void(CBaseModelEntity*, const char*, int), "CBaseModelEntity::SetBodygroupByName", HookChain::Run, this,
                              pszName, iValue);
@@ -117,7 +117,7 @@ int CBaseModelEntity::GetBodyGroupByName(const char* pszGroupName)
     if (!pModel || !pszGroupName)
         return -1;
 
-    // The group's index in the model; the value is the entity's choice for it. SetBodyGroup only
+    // The group's index in the model; the value is the entity's choice for it. SetBodyGroupByName only
     // queues a request that the game applies later in the tick, so this reads the value before it.
     const int iGroup = pModel->FindBodyGroupByName(pszGroupName);
 

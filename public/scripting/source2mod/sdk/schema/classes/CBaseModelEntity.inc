@@ -157,5 +157,5 @@ methodmap CBaseModelEntity < CBaseEntity
 	public native int GetModelName(char[] buffer, int maxlen);
 	public native void GetEyePosition(float position[3]);
 	public native void SetModel(const char[] model, Source2ModHookChain chain = HookChain_Default);
-	public native void SetBodyGroup(const char[] name, int value);
+	public native void SetBodyGroupByName(const char[] name, int value);
 }

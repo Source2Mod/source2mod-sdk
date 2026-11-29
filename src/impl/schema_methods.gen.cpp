@@ -237,7 +237,7 @@ namespace
 
     void Thunk36(CBaseModelEntity* self, const char* pszName, int iValue)
     {
-        return self->SetBodyGroup(pszName, iValue);
+        return self->SetBodyGroupByName(pszName, iValue);
     }
 
     void Thunk37(CBaseModelEntity* self, const char* pszModel, HookChain eChain)
@@ -895,7 +895,7 @@ extern const Source2ModSchemaMethodEntry g_Source2ModSchemaMethodTable[] = {
     { "CBaseModelEntity::GetEyePosition()", reinterpret_cast<void*>(&Thunk33) },
     { "CBaseModelEntity::GetModel()", reinterpret_cast<void*>(&Thunk34) },
     { "CBaseModelEntity::GetModelName()", reinterpret_cast<void*>(&Thunk35) },
-    { "CBaseModelEntity::SetBodyGroup(const char*,int)", reinterpret_cast<void*>(&Thunk36) },
+    { "CBaseModelEntity::SetBodyGroupByName(const char*,int)", reinterpret_cast<void*>(&Thunk36) },
     { "CBaseModelEntity::SetModel(const char*,HookChain)", reinterpret_cast<void*>(&Thunk37) },
     { "CBasePlayerController::Disconnect(ENetworkDisconnectionReason,const char*)", reinterpret_cast<void*>(&Thunk38) },
     { "CBasePlayerController::ExecuteClientCommand(const char*)", reinterpret_cast<void*>(&Thunk39) },

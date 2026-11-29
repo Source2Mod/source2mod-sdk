@@ -616,7 +616,7 @@ MANUAL_METHODS: dict[str, list[str]] = {
         "/// <summary>Get model name.</summary>",
         "CUtlSymbolLarge GetModelName();",
         "/// <summary>Switch a bodygroup on the model.</summary>",
-        "void SetBodyGroup(const char* pszName, int iValue);",
+        "void SetBodyGroupByName(const char* pszName, int iValue);",
         "/// <summary>The bodygroup's current value (m_nBodyGroupChoices), -1 when the model has no such group.</summary>",
         "int GetBodyGroupByName(const char* pszGroupName);",
     ],

@@ -485,13 +485,13 @@ CUtlSymbolLarge CBaseModelEntity::GetModelName()
     return s_fn(this);
 }
 
-void CBaseModelEntity::SetBodyGroup(const char* pszName, int iValue)
+void CBaseModelEntity::SetBodyGroupByName(const char* pszName, int iValue)
 {
     using Fn = void (*)(CBaseModelEntity*, const char*, int);
     static Fn s_fn = nullptr;
     static bool s_resolved = false;
     if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseModelEntity::SetBodyGroup(const char*,int)", s_resolved));
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBaseModelEntity::SetBodyGroupByName(const char*,int)", s_resolved));
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
     return s_fn(this, pszName, iValue);
