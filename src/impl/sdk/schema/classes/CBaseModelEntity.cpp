@@ -39,7 +39,9 @@
 #include "source2mod/ISource2ModApi.h"
 #include "source2mod/ISource2ModPlugin.h"
 #include "source2mod/sdk/schema/classes/CBodyComponent.h"
+#include "source2mod/sdk/schema/classes/CCSPlayerPawn.h"
 #include "source2mod/sdk/schema/classes/CGameSceneNode.h"
+#include "source2mod/sdk/schema/classes/CPlayer_CameraServices.h"
 #include "source2mod/sdk/schema/classes/CModelState.h"
 #include "source2mod/sdk/schema/classes/CSkeletonInstance.h"
 SOURCE2MOD_GLOBALVARS();
@@ -55,29 +57,40 @@ CUtlSymbolLarge CBaseModelEntity::GetModelName()
     return CUtlSymbolLarge();
 }
 
+// As the engine's EyePosition (it returns by value, which a gamedata call
+// cannot take on both ABIs): a player looking through another entity
+// (camera services' m_hViewEntity) has that one's eyes; anything else its
+// origin plus its view offset.
 Vector CBaseModelEntity::GetEyePosition()
 {
-    Vector x = Vector(m_vecViewOffset().m_vecX, m_vecViewOffset().m_vecY, m_vecViewOffset().m_vecZ);
-    Vector m_vecOrigin = GetAbsOrigin();
-    return {
-        m_vecOrigin.x + x.x,
-        m_vecOrigin.y + x.y,
-        m_vecOrigin.z + x.z
-    };
+    if (CCSPlayerPawn* pPawn = IsPlayerPawn())
+    {
+        CPlayer_CameraServices* pCamera = pPawn->m_pCameraServices();
+        CBaseEntity* pView = pCamera ? pCamera->m_hViewEntity().Get() : nullptr;
+        if (pView && pView != this)
+        {
+            if (auto* pModel = dynamic_cast<CBaseModelEntity*>(pView))
+                return pModel->GetEyePosition();
+            return pView->GetAbsOrigin();
+        }
+    }
+
+    const Vector vecOffset(m_vecViewOffset().m_vecX, m_vecViewOffset().m_vecY, m_vecViewOffset().m_vecZ);
+    const Vector vecOrigin = GetAbsOrigin();
+    return { vecOrigin.x + vecOffset.x, vecOrigin.y + vecOffset.y, vecOrigin.z + vecOffset.z };
 }
 
-void CBaseModelEntity::SetModel(const char* pszModel, HookChain eChain) {
+void CBaseModelEntity::SetModel(const char* pszModel, HookChain eChain)
+{
     SOURCE2MOD_CALL_FUNCTION(void(CBaseModelEntity*, const char*), "CBaseModelEntity::SetModel", eChain, this, pszModel);
 }
 
+// The engine's own setter, the one its "SetBodyGroup" input ends in -- without
+// going through the input system and a "name,value" string.
 void CBaseModelEntity::SetBodyGroup(const char* pszName, int iValue)
 {
-    // The engine exposes no direct setter -- only an entity input taking
-    // "name,value".
-    char szValue[128];
-    V_snprintf(szValue, sizeof(szValue), "%s,%d", pszName, iValue);
-
-    AcceptInput("SetBodyGroup", this, this, szValue);
+    SOURCE2MOD_CALL_FUNCTION(void(CBaseModelEntity*, const char*, int), "CBaseModelEntity::SetBodygroupByName", HookChain::Run, this,
+                             pszName, iValue);
 }
 
 // As the game's CBaseEntity::GetModel: the skeleton's model state

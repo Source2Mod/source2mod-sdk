@@ -47,6 +47,8 @@
 #include "source2mod/sdk/schema/classes/CEntitySubclassVDataBase.h"
 #include "source2mod/sdk/schema/classes/CGameSceneNode.h"
 #include "source2mod/utils/virtual.h"
+
+#include <bspflags.h>
 SOURCE2MOD_GLOBALVARS();
 
 CBaseEntity* CBaseEntity::CreateEntityByName(const char* pszClassName)
@@ -92,27 +94,51 @@ QAngle CBaseEntity::GetAbsRotation()
 
 Vector CBaseEntity::GetAbsVelocity()
 {
+    // What the engine's GetAbsVelocity does short of a VPhysics body: that
+    // one returns by value, which a call through the gamedata cannot take on
+    // both ABIs, and m_vecAbsVelocity is what the body last left there. An
+    // abs velocity marked dirty (it no longer matches the local one and the
+    // parent's) is recomputed first, as there.
+    if (m_iEFlags() & EFL_DIRTY_ABSVELOCITY)
+        SOURCE2MOD_CALL_FUNCTION(void(CBaseEntity*), "CBaseEntity::CalcAbsoluteVelocity", HookChain::Run, this);
     return m_vecAbsVelocity;
 }
 
+// The engine's own: the scene node derives the local origin from the parent,
+// marks the transform dirty for the children, and a VPhysics body is moved
+// with it -- writing m_vecAbsOrigin did none of that.
 void CBaseEntity::SetAbsOrigin(Vector vecOrigin)
 {
-    m_CBodyComponent->m_pSceneNode->m_vecAbsOrigin = vecOrigin;
+    SOURCE2MOD_CALL_FUNCTION(void(CBaseEntity*, const Vector*), "CBaseEntity::SetAbsOrigin", HookChain::Run, this, &vecOrigin);
 }
 
+// The engine's SetAbsAngles cannot be told apart from SetLocalAngles by a
+// signature (same code, another callee), and Linux has the scene node's
+// setter inlined; Teleport with only angles is the engine's own way there,
+// VPhysics body included.
 void CBaseEntity::SetAbsRotation(QAngle angAbsRotation)
 {
-    m_CBodyComponent->m_pSceneNode->m_angAbsRotation = angAbsRotation;
+    Teleport(nullptr, &angAbsRotation, nullptr, HookChain::Run);
 }
 
+// Without a parent local and abs are the same: the engine's way above. With
+// one, the scene node's local rotation is written as before.
 void CBaseEntity::SetAngRotation(QAngle angRotation)
 {
-    m_CBodyComponent->m_pSceneNode->m_angRotation = angRotation;
+    CGameSceneNode* pNode = m_CBodyComponent->m_pSceneNode();
+    if (!pNode->m_pParent())
+    {
+        Teleport(nullptr, &angRotation, nullptr, HookChain::Run);
+        return;
+    }
+    pNode->m_angRotation = angRotation;
 }
 
+// The engine's own: a VPhysics body gets the velocity, otherwise the local
+// velocity (m_vecVelocity, the networked one) is derived from the parent's.
 void CBaseEntity::SetAbsVelocity(Vector vecVelocity)
 {
-    m_vecAbsVelocity = vecVelocity;
+    SOURCE2MOD_CALL_FUNCTION(void(CBaseEntity*, const Vector*), "CBaseEntity::SetAbsVelocity", HookChain::Run, this, &vecVelocity);
 }
 
 void CBaseEntity::SetBaseVelocity(Vector vecVelocity)
@@ -136,10 +162,16 @@ void CBaseEntity::Teleport(const Vector* pPosition, const QAngle* pAngles, const
                              pPosition, pAngles, pVelocity);
 }
 
+// As the engine's SetMoveType (inlined on Linux): m_MoveType with its network
+// notification, then UpdateActualMoveType derives m_nActualMoveType and does
+// what follows from it -- collision rules, the physics motion type, the
+// think requeue. Writing m_nActualMoveType directly skipped all of that.
 void CBaseEntity::SetMoveType(MoveType_t eMoveType)
 {
+    if (m_MoveType() == eMoveType)
+        return;
     m_MoveType = eMoveType;
-    m_nActualMoveType = eMoveType;
+    SOURCE2MOD_CALL_FUNCTION(void(CBaseEntity*), "CBaseEntity::UpdateActualMoveType", HookChain::Run, this);
 }
 
 uint8 CBaseEntity::GetCollisionGroup()
@@ -150,13 +182,29 @@ uint8 CBaseEntity::GetCollisionGroup()
     return m_pCollision->m_collisionAttribute().m_nCollisionGroup();
 }
 
+// As the engine's CCollisionProperty::SetCollisionGroup (on Linux only its
+// second half is a function): nothing when the group is the one set; else the
+// group in both places, and what the entity interacts as follows it -- debris
+// is CONTENTS_DEBRIS, triggers and weapons keep theirs, anything else is
+// CONTENTS_TOUCH_ALL. Then the collision rules are rebuilt.
 void CBaseEntity::SetCollisionGroup(uint8 uCollisionGroup)
 {
-    if (!m_pCollision())
+    CCollisionProperty* pCollision = m_pCollision();
+    if (!pCollision || pCollision->m_CollisionGroup() == uCollisionGroup)
         return;
 
-    m_pCollision->m_collisionAttribute().m_nCollisionGroup = uCollisionGroup;
-    m_pCollision->m_CollisionGroup = uCollisionGroup;
+    pCollision->m_CollisionGroup = uCollisionGroup;
+    VPhysicsCollisionAttribute_t& attr = pCollision->m_collisionAttribute();
+    attr.m_nCollisionGroup = uCollisionGroup;
+
+    uint64 uInteractsAs = attr.m_nInteractsAs();
+    if (uCollisionGroup == COLLISION_GROUP_DEBRIS)
+        uInteractsAs = (uInteractsAs & ~(CONTENTS_TOUCH_ALL | CONTENTS_DEBRIS)) | CONTENTS_DEBRIS;
+    else if (uCollisionGroup != COLLISION_GROUP_TRIGGER && uCollisionGroup != COLLISION_GROUP_WEAPON)
+        uInteractsAs = (uInteractsAs & ~(CONTENTS_TOUCH_ALL | CONTENTS_DEBRIS)) | CONTENTS_TOUCH_ALL;
+    if (uInteractsAs != attr.m_nInteractsAs())
+        attr.m_nInteractsAs = uInteractsAs;
+
     CollisionRulesChanged();
 }
 
@@ -213,14 +261,21 @@ bool CBaseEntity::IsAlive()
     return m_lifeState() == LIFE_ALIVE;
 }
 
+// The engine's AddFlag / RemoveFlag also keep the aim-assist target list for
+// FL_AIMTARGET (1 << 16); every other flag is the field and its network
+// notification, sent only on a change as there.
 void CBaseEntity::AddFlags(uint32_t uMask)
 {
-    m_fFlags(m_fFlags() | uMask);
+    const uint32_t uFlags = m_fFlags();
+    if ((uFlags | uMask) != uFlags)
+        m_fFlags(uFlags | uMask);
 }
 
 void CBaseEntity::ClearFlags(uint32_t uMask)
 {
-    m_fFlags(m_fFlags() & ~uMask);
+    const uint32_t uFlags = m_fFlags();
+    if ((uFlags & ~uMask) != uFlags)
+        m_fFlags(uFlags & ~uMask);
 }
 
 bool CBaseEntity::HasFlags(uint32_t uMask)
