@@ -169,20 +169,6 @@ public:
     SCHEMA_FIELD(bool, m_bFireBulletsSeedSynchronized);
 
 public:
-    /// <summary>Get controller from pawn.</summary>
-    static CCSPlayerController* FromPawn(CCSPlayerPawn* pPawn);
-    /// <summary>Get controller from slot.</summary>
-    static CCSPlayerController* FromSlot(int iSlot);
-    /// <summary>Get controller from slot.</summary>
-    static CCSPlayerController* FromSlot(CPlayerSlot slot);
-    /// <summary>Get controller from user id.</summary>
-    static CCSPlayerController* FromUserId(int iUserId);
-    /// <summary>Get controller from user id.</summary>
-    static CCSPlayerController* FromUserId(CPlayerUserId userId);
-    /// <summary>Get controller from steam id.</summary>
-    static CCSPlayerController* FromSteamId(uint64 uSteamId);
-    /// <summary>Get controller from steam id.</summary>
-    static CCSPlayerController* FromSteamId(CSteamID steamId);
     /// <summary>Print to center in HTML.</summary>
     void PrintToCenterHtml(const char* pszMessage, int iDuration = 5, bool bMenu = false);
     /// <summary>Take damage from player</summary>

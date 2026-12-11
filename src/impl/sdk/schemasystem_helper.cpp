@@ -100,7 +100,7 @@ static void SchemaWarn(const char* pszFormat, const char* pszArg1, const char* p
 
 static SchemaClassInfoData_t* FindServerClass(const char* pszClassName)
 {
-    CSchemaSystem* pSchemaSystem = GetSchemaSystem();
+    CSchemaSystem* pSchemaSystem = g_pSource2ModAPI->GetSchemaSystem();
     if (!pSchemaSystem)
         return nullptr;
 
@@ -113,7 +113,7 @@ static SchemaClassInfoData_t* FindServerClass(const char* pszClassName)
 // Null until the entity system exists.
 static CNetworkSerializerCodeGenDatabase* GetSerializerDatabase()
 {
-    CGameEntitySystem* pEntitySystem = GetEntitySystem();
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
     if (!pEntitySystem)
         return nullptr;
 
@@ -213,7 +213,7 @@ SchemaKey schema::GetOffset(const char* pszClassName, uint32_t uClassKey, const 
     if (it == g_SchemaClasses.end())
     {
         // Too early to tell whether the class exists; do not cache anything.
-        if (!GetSchemaSystem())
+        if (!g_pSource2ModAPI->GetSchemaSystem())
             return {};
 
         it = g_SchemaClasses.emplace(uClassKey, SchemaClassEntry()).first;
@@ -410,7 +410,7 @@ schema::ClassNsc schema::GetClassNsc(const char* pszClassName, uint32_t uClassNa
             return it->second;
     }
 
-    if (!GetSchemaSystem())
+    if (!g_pSource2ModAPI->GetSchemaSystem())
         return 0;
 
     SchemaClassInfoData_t* pClassInfo = FindServerClass(pszClassName);

@@ -265,349 +265,349 @@ namespace
         return self->FireEventToClient(pEvent);
     }
 
-    CUtlString Thunk42(CBasePlayerController* self)
+    CCSPlayerController * Thunk42(CCSPlayerPawn* pPawn)
+    {
+        return CBasePlayerController::FromPawn(pPawn);
+    }
+
+    CCSPlayerController * Thunk43(CPlayerSlot slot)
+    {
+        return CBasePlayerController::FromSlot(slot);
+    }
+
+    CCSPlayerController * Thunk44(int iSlot)
+    {
+        return CBasePlayerController::FromSlot(iSlot);
+    }
+
+    CCSPlayerController * Thunk45(CSteamID steamId)
+    {
+        return CBasePlayerController::FromSteamId(steamId);
+    }
+
+    CCSPlayerController * Thunk46(uint64 uSteamId)
+    {
+        return CBasePlayerController::FromSteamId(uSteamId);
+    }
+
+    CCSPlayerController * Thunk47(CPlayerUserId userId)
+    {
+        return CBasePlayerController::FromUserId(userId);
+    }
+
+    CCSPlayerController * Thunk48(int iUserId)
+    {
+        return CBasePlayerController::FromUserId(iUserId);
+    }
+
+    CUtlString Thunk49(CBasePlayerController* self)
     {
         return self->GetIpAddress();
     }
 
-    CBaseEntity* Thunk43(CBasePlayerController* self)
+    CBaseEntity* Thunk50(CBasePlayerController* self)
     {
         return self->GetObserverTarget();
     }
 
-    CCSPlayerPawn* Thunk44(CBasePlayerController* self)
+    CCSPlayerPawn* Thunk51(CBasePlayerController* self)
     {
         return self->GetPawn();
     }
 
-    CSPlayerState Thunk45(CBasePlayerController* self)
+    CSPlayerState Thunk52(CBasePlayerController* self)
     {
         return self->GetPawnState();
     }
 
-    CEntityIndex Thunk46(CBasePlayerController* self)
+    CEntityIndex Thunk53(CBasePlayerController* self)
     {
         return self->GetPlayerIndex();
     }
 
-    const char* Thunk47(CBasePlayerController* self)
+    const char* Thunk54(CBasePlayerController* self)
     {
         return self->GetPlayerName();
     }
 
-    CPlayerSlot Thunk48(CBasePlayerController* self)
+    CPlayerSlot Thunk55(CBasePlayerController* self)
     {
         return self->GetPlayerSlot();
     }
 
-    CSteamID Thunk49(CBasePlayerController* self)
+    CSteamID Thunk56(CBasePlayerController* self)
     {
         return self->GetPlayerSteamID();
     }
 
-    CPlayerUserId Thunk50(CBasePlayerController* self)
+    CPlayerUserId Thunk57(CBasePlayerController* self)
     {
         return self->GetPlayerUserID();
     }
 
-    CServerSideClient* Thunk51(CBasePlayerController* self)
+    CServerSideClient* Thunk58(CBasePlayerController* self)
     {
         return self->GetServerSideClient();
     }
 
-    int Thunk52(CBasePlayerController* self)
+    int Thunk59(CBasePlayerController* self)
     {
         return self->GetSlot();
     }
 
-    uint64 Thunk53(CBasePlayerController* self)
+    uint64 Thunk60(CBasePlayerController* self)
     {
         return self->GetSteamID();
     }
 
-    int Thunk54(CBasePlayerController* self)
+    int Thunk61(CBasePlayerController* self)
     {
         return self->GetUserID();
     }
 
-    bool Thunk55(CBasePlayerController* self)
+    bool Thunk62(CBasePlayerController* self)
     {
         return self->IsBot();
     }
 
-    bool Thunk56(CBasePlayerController* self)
+    bool Thunk63(CBasePlayerController* self)
     {
         return self->IsConnected();
     }
 
-    void Thunk57(CBasePlayerController* self, const char* pszMessage)
+    void Thunk64(CBasePlayerController* self, const char* pszMessage)
     {
         return self->PrintToCenter(pszMessage);
     }
 
-    void Thunk58(CBasePlayerController* self, const char* pszMessage)
+    void Thunk65(CBasePlayerController* self, const char* pszMessage)
     {
         return self->PrintToCenterAlert(pszMessage);
     }
 
-    void Thunk59(CBasePlayerController* self, const char* pszMessage)
+    void Thunk66(CBasePlayerController* self, const char* pszMessage)
     {
         return self->PrintToChat(pszMessage);
     }
 
-    void Thunk60(CBasePlayerController* self, const char* pszMessage)
+    void Thunk67(CBasePlayerController* self, const char* pszMessage)
     {
         return self->PrintToConsole(pszMessage);
     }
 
-    void Thunk61(CBasePlayerController* self, const char* pszConVar, const char* pszValue)
+    void Thunk68(CBasePlayerController* self, const char* pszConVar, const char* pszValue)
     {
         return self->ReplicateConVar(pszConVar, pszValue);
     }
 
-    void Thunk62(CBasePlayerController* self, CBasePlayerPawn* pPawn, HookChain eChain)
+    void Thunk69(CBasePlayerController* self, CBasePlayerPawn* pPawn, HookChain eChain)
     {
         return self->SetPawn(pPawn, eChain);
     }
 
-    void Thunk63(CBasePlayerController* self, const char* pszName)
+    void Thunk70(CBasePlayerController* self, const char* pszName)
     {
         return self->SetPlayerName(pszName);
     }
 
-    void Thunk64(CBasePlayerPawn* self, bool bExplode, bool bForce, HookChain eChain)
+    void Thunk71(CBasePlayerPawn* self, bool bExplode, bool bForce, HookChain eChain)
     {
         return self->CommitSuicide(bExplode, bForce, eChain);
     }
 
-    CCSPlayerController* Thunk65(CBasePlayerPawn* self)
+    CCSPlayerController* Thunk72(CBasePlayerPawn* self)
     {
         return self->GetController();
     }
 
-    CCSPlayerController* Thunk66(CBasePlayerPawn* self)
+    CCSPlayerController* Thunk73(CBasePlayerPawn* self)
     {
         return self->GetDefaultController();
     }
 
-    void Thunk67(CBasePlayerPawn* self, const QAngle& angEyeAngles, HookChain eChain)
+    void Thunk74(CBasePlayerPawn* self, const QAngle& angEyeAngles, HookChain eChain)
     {
         return self->SnapViewAngles(angEyeAngles, eChain);
     }
 
-    const char* Thunk68(CBasePlayerWeapon* self)
+    const char* Thunk75(CBasePlayerWeapon* self)
     {
         return self->GetWeaponClassname();
     }
 
-    CCSWeaponBaseVData* Thunk69(CBasePlayerWeapon* self)
+    CCSWeaponBaseVData* Thunk76(CBasePlayerWeapon* self)
     {
         return self->GetWeaponVData();
     }
 
-    CCSCustomHudLayout* Thunk70(const char* pszLayout, const char* pszTargetName)
+    CCSCustomHudLayout* Thunk77(const char* pszLayout, const char* pszTargetName)
     {
         return CCSCustomHudLayout::Create(pszLayout, pszTargetName);
     }
 
-    CCSCustomHudLayoutState& Thunk71(CCSCustomHudLayout* self, CCSPlayerController* pController)
+    CCSCustomHudLayoutState& Thunk78(CCSCustomHudLayout* self, CCSPlayerController* pController)
     {
         return self->GetLayoutState(pController);
     }
 
-    void Thunk72(CCSCustomHudLayout* self, std::function<void(CCSPlayerController*, CCSCustomHudLayout*, const char*)> callback)
+    void Thunk79(CCSCustomHudLayout* self, std::function<void(CCSPlayerController*, CCSCustomHudLayout*, const char*)> callback)
     {
         return self->HookClick(std::move(callback));
     }
 
-    bool Thunk73(CCSCustomHudLayout* self, CCSPlayerController* pController)
+    bool Thunk80(CCSCustomHudLayout* self, CCSPlayerController* pController)
     {
         return self->IsInputCaptureEnabled(pController);
     }
 
-    void Thunk74(CCSCustomHudLayout* self, const char* pszPanelId, const char* pszVariableName, const char* pszValue, CCSPlayerController* pController)
+    void Thunk81(CCSCustomHudLayout* self, const char* pszPanelId, const char* pszVariableName, const char* pszValue, CCSPlayerController* pController)
     {
         return self->SetDialogVariableString(pszPanelId, pszVariableName, pszValue, pController);
     }
 
-    void Thunk75(CCSCustomHudLayout* self, const char* pszPanelId, const char* pszClassName, bool bHasClass, CCSPlayerController* pController)
+    void Thunk82(CCSCustomHudLayout* self, const char* pszPanelId, const char* pszClassName, bool bHasClass, CCSPlayerController* pController)
     {
         return self->SetHasClass(pszPanelId, pszClassName, bHasClass, pController);
     }
 
-    void Thunk76(CCSCustomHudLayout* self, bool bEnable, CCSPlayerController* pController)
+    void Thunk83(CCSCustomHudLayout* self, bool bEnable, CCSPlayerController* pController)
     {
         return self->SetInputCaptureEnabled(bEnable, pController);
     }
 
-    void Thunk77(CCSCustomHudLayout* self)
+    void Thunk84(CCSCustomHudLayout* self)
     {
         return self->UnhookClicks();
     }
 
-    CBaseEntity* Thunk78(CCSGameRules* self, CBasePlayerController* pPlayer)
+    CBaseEntity* Thunk85(CCSGameRules* self, CBasePlayerController* pPlayer)
     {
         return self->FindPickerEntity(pPlayer);
     }
 
-    CCSPlayerController* Thunk79(CCSGameRules* self, CCSPlayerController* pPlayer)
+    CCSPlayerController* Thunk86(CCSGameRules* self, CCSPlayerController* pPlayer)
     {
         return self->GetClientAimTarget(pPlayer);
     }
 
-    void Thunk80(CCSGameRules* self, bool bAbortedMatch, HookChain eChain)
+    void Thunk87(CCSGameRules* self, bool bAbortedMatch, HookChain eChain)
     {
         return self->GoToIntermission(bAbortedMatch, eChain);
     }
 
-    void Thunk81(CCSGameRules* self, float flDelay, int32_t iRoundEndReason, uint32 uTeamId, HookChain eChain)
+    void Thunk88(CCSGameRules* self, float flDelay, int32_t iRoundEndReason, uint32 uTeamId, HookChain eChain)
     {
         return self->TerminateRound(flDelay, iRoundEndReason, uTeamId, eChain);
     }
 
-    float Thunk82(const CCSNavArea* self)
+    float Thunk89(const CCSNavArea* self)
     {
         return self->Area2D();
     }
 
-    const Vector& Thunk83(const CCSNavArea* self)
+    const Vector& Thunk90(const CCSNavArea* self)
     {
         return self->Center();
     }
 
-    bool Thunk84(const CCSNavArea* self, const Vector& vecMins, const Vector& vecMaxs, float flZTolerance)
+    bool Thunk91(const CCSNavArea* self, const Vector& vecMins, const Vector& vecMaxs, float flZTolerance)
     {
         return self->ContainsBox(vecMins, vecMaxs, flZTolerance);
     }
 
-    bool Thunk85(const CCSNavArea* self, const Vector& vecPosition, float flZTolerance)
+    bool Thunk92(const CCSNavArea* self, const Vector& vecPosition, float flZTolerance)
     {
         return self->ContainsPoint(vecPosition, flZTolerance);
     }
 
-    std::vector<CCSNavArea*> Thunk86()
+    std::vector<CCSNavArea*> Thunk93()
     {
         return CCSNavArea::GetAllNavAreas();
     }
 
-    CCSNavArea* Thunk87(const Vector& vecPosition, float flMaximumDistance)
+    CCSNavArea* Thunk94(const Vector& vecPosition, float flMaximumDistance)
     {
         return CCSNavArea::GetClosestNavArea(vecPosition, flMaximumDistance);
     }
 
-    CCSNavArea* Thunk88(const Vector& vecPosition, float* pPflDistanceOut, float flMaximumDistance)
+    CCSNavArea* Thunk95(const Vector& vecPosition, float* pPflDistanceOut, float flMaximumDistance)
     {
         return CCSNavArea::GetClosestNavArea(vecPosition, pPflDistanceOut, flMaximumDistance);
     }
 
-    Vector Thunk89(const CCSNavArea* self, const Vector& vecPosition)
+    Vector Thunk96(const CCSNavArea* self, const Vector& vecPosition)
     {
         return self->GetClosestPoint(vecPosition);
     }
 
-    float Thunk90(const CCSNavArea* self, const Vector& vecPosition)
+    float Thunk97(const CCSNavArea* self, const Vector& vecPosition)
     {
         return self->GetDistanceSquaredToPoint(vecPosition);
     }
 
-    float Thunk91(const CCSNavArea* self, const Vector& vecPosition)
+    float Thunk98(const CCSNavArea* self, const Vector& vecPosition)
     {
         return self->GetDistanceToPoint(vecPosition);
     }
 
-    float Thunk92(const CCSNavArea* self, float x, float y)
+    float Thunk99(const CCSNavArea* self, float x, float y)
     {
         return self->GetHeightAtPosition(x, y);
     }
 
-    float Thunk93(const CCSNavArea* self)
+    float Thunk100(const CCSNavArea* self)
     {
         return self->Height();
     }
 
-    uint32_t Thunk94(const CCSNavArea* self)
+    uint32_t Thunk101(const CCSNavArea* self)
     {
         return self->Id();
     }
 
-    bool Thunk95(const CCSNavArea* self, const Vector& vecMins, const Vector& vecMaxs, float flZTolerance)
+    bool Thunk102(const CCSNavArea* self, const Vector& vecMins, const Vector& vecMaxs, float flZTolerance)
     {
         return self->IntersectsBox(vecMins, vecMaxs, flZTolerance);
     }
 
-    bool Thunk96()
+    bool Thunk103()
     {
         return CCSNavArea::IsValidNavMesh();
     }
 
-    Vector Thunk97(const CCSNavArea* self)
+    Vector Thunk104(const CCSNavArea* self)
     {
         return self->Max();
     }
 
-    Vector Thunk98(const CCSNavArea* self)
+    Vector Thunk105(const CCSNavArea* self)
     {
         return self->Min();
     }
 
-    const Vector& Thunk99(const CCSNavArea* self)
+    const Vector& Thunk106(const CCSNavArea* self)
     {
         return self->Normal();
     }
 
-    float Thunk100(const CCSNavArea* self)
+    float Thunk107(const CCSNavArea* self)
     {
         return self->Width();
     }
 
-    void Thunk101(CCSPlayerController* self, int iDelta)
+    void Thunk108(CCSPlayerController* self, int iDelta)
     {
         return self->AddArmor(iDelta);
     }
 
-    void Thunk102(CCSPlayerController* self, int iDelta)
+    void Thunk109(CCSPlayerController* self, int iDelta)
     {
         return self->AddHealth(iDelta);
     }
 
-    void Thunk103(CCSPlayerController* self, int iTeam, HookChain eChain)
+    void Thunk110(CCSPlayerController* self, int iTeam, HookChain eChain)
     {
         return self->ChangeTeam(iTeam, eChain);
-    }
-
-    CCSPlayerController * Thunk104(CCSPlayerPawn* pPawn)
-    {
-        return CCSPlayerController::FromPawn(pPawn);
-    }
-
-    CCSPlayerController * Thunk105(CPlayerSlot slot)
-    {
-        return CCSPlayerController::FromSlot(slot);
-    }
-
-    CCSPlayerController * Thunk106(int iSlot)
-    {
-        return CCSPlayerController::FromSlot(iSlot);
-    }
-
-    CCSPlayerController * Thunk107(CSteamID steamId)
-    {
-        return CCSPlayerController::FromSteamId(steamId);
-    }
-
-    CCSPlayerController * Thunk108(uint64 uSteamId)
-    {
-        return CCSPlayerController::FromSteamId(uSteamId);
-    }
-
-    CCSPlayerController * Thunk109(CPlayerUserId userId)
-    {
-        return CCSPlayerController::FromUserId(userId);
-    }
-
-    CCSPlayerController * Thunk110(int iUserId)
-    {
-        return CCSPlayerController::FromUserId(iUserId);
     }
 
     int Thunk111(CCSPlayerController* self)
@@ -901,75 +901,75 @@ extern const Source2ModSchemaMethodEntry g_Source2ModSchemaMethodTable[] = {
     { "CBasePlayerController::ExecuteClientCommand(const char*)", reinterpret_cast<void*>(&Thunk39) },
     { "CBasePlayerController::ExecuteClientCommandFromServer(const char*)", reinterpret_cast<void*>(&Thunk40) },
     { "CBasePlayerController::FireEventToClient(IGameEvent*)", reinterpret_cast<void*>(&Thunk41) },
-    { "CBasePlayerController::GetIpAddress()", reinterpret_cast<void*>(&Thunk42) },
-    { "CBasePlayerController::GetObserverTarget()", reinterpret_cast<void*>(&Thunk43) },
-    { "CBasePlayerController::GetPawn()", reinterpret_cast<void*>(&Thunk44) },
-    { "CBasePlayerController::GetPawnState()", reinterpret_cast<void*>(&Thunk45) },
-    { "CBasePlayerController::GetPlayerIndex()", reinterpret_cast<void*>(&Thunk46) },
-    { "CBasePlayerController::GetPlayerName()", reinterpret_cast<void*>(&Thunk47) },
-    { "CBasePlayerController::GetPlayerSlot()", reinterpret_cast<void*>(&Thunk48) },
-    { "CBasePlayerController::GetPlayerSteamID()", reinterpret_cast<void*>(&Thunk49) },
-    { "CBasePlayerController::GetPlayerUserID()", reinterpret_cast<void*>(&Thunk50) },
-    { "CBasePlayerController::GetServerSideClient()", reinterpret_cast<void*>(&Thunk51) },
-    { "CBasePlayerController::GetSlot()", reinterpret_cast<void*>(&Thunk52) },
-    { "CBasePlayerController::GetSteamID()", reinterpret_cast<void*>(&Thunk53) },
-    { "CBasePlayerController::GetUserID()", reinterpret_cast<void*>(&Thunk54) },
-    { "CBasePlayerController::IsBot()", reinterpret_cast<void*>(&Thunk55) },
-    { "CBasePlayerController::IsConnected()", reinterpret_cast<void*>(&Thunk56) },
-    { "CBasePlayerController::PrintToCenter(const char*)", reinterpret_cast<void*>(&Thunk57) },
-    { "CBasePlayerController::PrintToCenterAlert(const char*)", reinterpret_cast<void*>(&Thunk58) },
-    { "CBasePlayerController::PrintToChat(const char*)", reinterpret_cast<void*>(&Thunk59) },
-    { "CBasePlayerController::PrintToConsole(const char*)", reinterpret_cast<void*>(&Thunk60) },
-    { "CBasePlayerController::ReplicateConVar(const char*,const char*)", reinterpret_cast<void*>(&Thunk61) },
-    { "CBasePlayerController::SetPawn(CBasePlayerPawn*,HookChain)", reinterpret_cast<void*>(&Thunk62) },
-    { "CBasePlayerController::SetPlayerName(const char*)", reinterpret_cast<void*>(&Thunk63) },
-    { "CBasePlayerPawn::CommitSuicide(bool,bool,HookChain)", reinterpret_cast<void*>(&Thunk64) },
-    { "CBasePlayerPawn::GetController()", reinterpret_cast<void*>(&Thunk65) },
-    { "CBasePlayerPawn::GetDefaultController()", reinterpret_cast<void*>(&Thunk66) },
-    { "CBasePlayerPawn::SnapViewAngles(const QAngle&,HookChain)", reinterpret_cast<void*>(&Thunk67) },
-    { "CBasePlayerWeapon::GetWeaponClassname()", reinterpret_cast<void*>(&Thunk68) },
-    { "CBasePlayerWeapon::GetWeaponVData()", reinterpret_cast<void*>(&Thunk69) },
-    { "CCSCustomHudLayout::Create(const char*,const char*)", reinterpret_cast<void*>(&Thunk70) },
-    { "CCSCustomHudLayout::GetLayoutState(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk71) },
-    { "CCSCustomHudLayout::HookClick(std::function<void(CCSPlayerController*,CCSCustomHudLayout*,const char*)>)", reinterpret_cast<void*>(&Thunk72) },
-    { "CCSCustomHudLayout::IsInputCaptureEnabled(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk73) },
-    { "CCSCustomHudLayout::SetDialogVariableString(const char*,const char*,const char*,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk74) },
-    { "CCSCustomHudLayout::SetHasClass(const char*,const char*,bool,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk75) },
-    { "CCSCustomHudLayout::SetInputCaptureEnabled(bool,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk76) },
-    { "CCSCustomHudLayout::UnhookClicks()", reinterpret_cast<void*>(&Thunk77) },
-    { "CCSGameRules::FindPickerEntity(CBasePlayerController*)", reinterpret_cast<void*>(&Thunk78) },
-    { "CCSGameRules::GetClientAimTarget(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk79) },
-    { "CCSGameRules::GoToIntermission(bool,HookChain)", reinterpret_cast<void*>(&Thunk80) },
-    { "CCSGameRules::TerminateRound(float,int32_t,uint32,HookChain)", reinterpret_cast<void*>(&Thunk81) },
-    { "CCSNavArea::Area2D() const", reinterpret_cast<void*>(&Thunk82) },
-    { "CCSNavArea::Center() const", reinterpret_cast<void*>(&Thunk83) },
-    { "CCSNavArea::ContainsBox(const Vector&,const Vector&,float) const", reinterpret_cast<void*>(&Thunk84) },
-    { "CCSNavArea::ContainsPoint(const Vector&,float) const", reinterpret_cast<void*>(&Thunk85) },
-    { "CCSNavArea::GetAllNavAreas()", reinterpret_cast<void*>(&Thunk86) },
-    { "CCSNavArea::GetClosestNavArea(const Vector&,float)", reinterpret_cast<void*>(&Thunk87) },
-    { "CCSNavArea::GetClosestNavArea(const Vector&,float*,float)", reinterpret_cast<void*>(&Thunk88) },
-    { "CCSNavArea::GetClosestPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk89) },
-    { "CCSNavArea::GetDistanceSquaredToPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk90) },
-    { "CCSNavArea::GetDistanceToPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk91) },
-    { "CCSNavArea::GetHeightAtPosition(float,float) const", reinterpret_cast<void*>(&Thunk92) },
-    { "CCSNavArea::Height() const", reinterpret_cast<void*>(&Thunk93) },
-    { "CCSNavArea::Id() const", reinterpret_cast<void*>(&Thunk94) },
-    { "CCSNavArea::IntersectsBox(const Vector&,const Vector&,float) const", reinterpret_cast<void*>(&Thunk95) },
-    { "CCSNavArea::IsValidNavMesh()", reinterpret_cast<void*>(&Thunk96) },
-    { "CCSNavArea::Max() const", reinterpret_cast<void*>(&Thunk97) },
-    { "CCSNavArea::Min() const", reinterpret_cast<void*>(&Thunk98) },
-    { "CCSNavArea::Normal() const", reinterpret_cast<void*>(&Thunk99) },
-    { "CCSNavArea::Width() const", reinterpret_cast<void*>(&Thunk100) },
-    { "CCSPlayerController::AddArmor(int)", reinterpret_cast<void*>(&Thunk101) },
-    { "CCSPlayerController::AddHealth(int)", reinterpret_cast<void*>(&Thunk102) },
-    { "CCSPlayerController::ChangeTeam(int,HookChain)", reinterpret_cast<void*>(&Thunk103) },
-    { "CCSPlayerController::FromPawn(CCSPlayerPawn*)", reinterpret_cast<void*>(&Thunk104) },
-    { "CCSPlayerController::FromSlot(CPlayerSlot)", reinterpret_cast<void*>(&Thunk105) },
-    { "CCSPlayerController::FromSlot(int)", reinterpret_cast<void*>(&Thunk106) },
-    { "CCSPlayerController::FromSteamId(CSteamID)", reinterpret_cast<void*>(&Thunk107) },
-    { "CCSPlayerController::FromSteamId(uint64)", reinterpret_cast<void*>(&Thunk108) },
-    { "CCSPlayerController::FromUserId(CPlayerUserId)", reinterpret_cast<void*>(&Thunk109) },
-    { "CCSPlayerController::FromUserId(int)", reinterpret_cast<void*>(&Thunk110) },
+    { "CBasePlayerController::FromPawn(CCSPlayerPawn*)", reinterpret_cast<void*>(&Thunk42) },
+    { "CBasePlayerController::FromSlot(CPlayerSlot)", reinterpret_cast<void*>(&Thunk43) },
+    { "CBasePlayerController::FromSlot(int)", reinterpret_cast<void*>(&Thunk44) },
+    { "CBasePlayerController::FromSteamId(CSteamID)", reinterpret_cast<void*>(&Thunk45) },
+    { "CBasePlayerController::FromSteamId(uint64)", reinterpret_cast<void*>(&Thunk46) },
+    { "CBasePlayerController::FromUserId(CPlayerUserId)", reinterpret_cast<void*>(&Thunk47) },
+    { "CBasePlayerController::FromUserId(int)", reinterpret_cast<void*>(&Thunk48) },
+    { "CBasePlayerController::GetIpAddress()", reinterpret_cast<void*>(&Thunk49) },
+    { "CBasePlayerController::GetObserverTarget()", reinterpret_cast<void*>(&Thunk50) },
+    { "CBasePlayerController::GetPawn()", reinterpret_cast<void*>(&Thunk51) },
+    { "CBasePlayerController::GetPawnState()", reinterpret_cast<void*>(&Thunk52) },
+    { "CBasePlayerController::GetPlayerIndex()", reinterpret_cast<void*>(&Thunk53) },
+    { "CBasePlayerController::GetPlayerName()", reinterpret_cast<void*>(&Thunk54) },
+    { "CBasePlayerController::GetPlayerSlot()", reinterpret_cast<void*>(&Thunk55) },
+    { "CBasePlayerController::GetPlayerSteamID()", reinterpret_cast<void*>(&Thunk56) },
+    { "CBasePlayerController::GetPlayerUserID()", reinterpret_cast<void*>(&Thunk57) },
+    { "CBasePlayerController::GetServerSideClient()", reinterpret_cast<void*>(&Thunk58) },
+    { "CBasePlayerController::GetSlot()", reinterpret_cast<void*>(&Thunk59) },
+    { "CBasePlayerController::GetSteamID()", reinterpret_cast<void*>(&Thunk60) },
+    { "CBasePlayerController::GetUserID()", reinterpret_cast<void*>(&Thunk61) },
+    { "CBasePlayerController::IsBot()", reinterpret_cast<void*>(&Thunk62) },
+    { "CBasePlayerController::IsConnected()", reinterpret_cast<void*>(&Thunk63) },
+    { "CBasePlayerController::PrintToCenter(const char*)", reinterpret_cast<void*>(&Thunk64) },
+    { "CBasePlayerController::PrintToCenterAlert(const char*)", reinterpret_cast<void*>(&Thunk65) },
+    { "CBasePlayerController::PrintToChat(const char*)", reinterpret_cast<void*>(&Thunk66) },
+    { "CBasePlayerController::PrintToConsole(const char*)", reinterpret_cast<void*>(&Thunk67) },
+    { "CBasePlayerController::ReplicateConVar(const char*,const char*)", reinterpret_cast<void*>(&Thunk68) },
+    { "CBasePlayerController::SetPawn(CBasePlayerPawn*,HookChain)", reinterpret_cast<void*>(&Thunk69) },
+    { "CBasePlayerController::SetPlayerName(const char*)", reinterpret_cast<void*>(&Thunk70) },
+    { "CBasePlayerPawn::CommitSuicide(bool,bool,HookChain)", reinterpret_cast<void*>(&Thunk71) },
+    { "CBasePlayerPawn::GetController()", reinterpret_cast<void*>(&Thunk72) },
+    { "CBasePlayerPawn::GetDefaultController()", reinterpret_cast<void*>(&Thunk73) },
+    { "CBasePlayerPawn::SnapViewAngles(const QAngle&,HookChain)", reinterpret_cast<void*>(&Thunk74) },
+    { "CBasePlayerWeapon::GetWeaponClassname()", reinterpret_cast<void*>(&Thunk75) },
+    { "CBasePlayerWeapon::GetWeaponVData()", reinterpret_cast<void*>(&Thunk76) },
+    { "CCSCustomHudLayout::Create(const char*,const char*)", reinterpret_cast<void*>(&Thunk77) },
+    { "CCSCustomHudLayout::GetLayoutState(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk78) },
+    { "CCSCustomHudLayout::HookClick(std::function<void(CCSPlayerController*,CCSCustomHudLayout*,const char*)>)", reinterpret_cast<void*>(&Thunk79) },
+    { "CCSCustomHudLayout::IsInputCaptureEnabled(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk80) },
+    { "CCSCustomHudLayout::SetDialogVariableString(const char*,const char*,const char*,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk81) },
+    { "CCSCustomHudLayout::SetHasClass(const char*,const char*,bool,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk82) },
+    { "CCSCustomHudLayout::SetInputCaptureEnabled(bool,CCSPlayerController*)", reinterpret_cast<void*>(&Thunk83) },
+    { "CCSCustomHudLayout::UnhookClicks()", reinterpret_cast<void*>(&Thunk84) },
+    { "CCSGameRules::FindPickerEntity(CBasePlayerController*)", reinterpret_cast<void*>(&Thunk85) },
+    { "CCSGameRules::GetClientAimTarget(CCSPlayerController*)", reinterpret_cast<void*>(&Thunk86) },
+    { "CCSGameRules::GoToIntermission(bool,HookChain)", reinterpret_cast<void*>(&Thunk87) },
+    { "CCSGameRules::TerminateRound(float,int32_t,uint32,HookChain)", reinterpret_cast<void*>(&Thunk88) },
+    { "CCSNavArea::Area2D() const", reinterpret_cast<void*>(&Thunk89) },
+    { "CCSNavArea::Center() const", reinterpret_cast<void*>(&Thunk90) },
+    { "CCSNavArea::ContainsBox(const Vector&,const Vector&,float) const", reinterpret_cast<void*>(&Thunk91) },
+    { "CCSNavArea::ContainsPoint(const Vector&,float) const", reinterpret_cast<void*>(&Thunk92) },
+    { "CCSNavArea::GetAllNavAreas()", reinterpret_cast<void*>(&Thunk93) },
+    { "CCSNavArea::GetClosestNavArea(const Vector&,float)", reinterpret_cast<void*>(&Thunk94) },
+    { "CCSNavArea::GetClosestNavArea(const Vector&,float*,float)", reinterpret_cast<void*>(&Thunk95) },
+    { "CCSNavArea::GetClosestPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk96) },
+    { "CCSNavArea::GetDistanceSquaredToPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk97) },
+    { "CCSNavArea::GetDistanceToPoint(const Vector&) const", reinterpret_cast<void*>(&Thunk98) },
+    { "CCSNavArea::GetHeightAtPosition(float,float) const", reinterpret_cast<void*>(&Thunk99) },
+    { "CCSNavArea::Height() const", reinterpret_cast<void*>(&Thunk100) },
+    { "CCSNavArea::Id() const", reinterpret_cast<void*>(&Thunk101) },
+    { "CCSNavArea::IntersectsBox(const Vector&,const Vector&,float) const", reinterpret_cast<void*>(&Thunk102) },
+    { "CCSNavArea::IsValidNavMesh()", reinterpret_cast<void*>(&Thunk103) },
+    { "CCSNavArea::Max() const", reinterpret_cast<void*>(&Thunk104) },
+    { "CCSNavArea::Min() const", reinterpret_cast<void*>(&Thunk105) },
+    { "CCSNavArea::Normal() const", reinterpret_cast<void*>(&Thunk106) },
+    { "CCSNavArea::Width() const", reinterpret_cast<void*>(&Thunk107) },
+    { "CCSPlayerController::AddArmor(int)", reinterpret_cast<void*>(&Thunk108) },
+    { "CCSPlayerController::AddHealth(int)", reinterpret_cast<void*>(&Thunk109) },
+    { "CCSPlayerController::ChangeTeam(int,HookChain)", reinterpret_cast<void*>(&Thunk110) },
     { "CCSPlayerController::GetHealth()", reinterpret_cast<void*>(&Thunk111) },
     { "CCSPlayerController::GetMaxHealth()", reinterpret_cast<void*>(&Thunk112) },
     { "CCSPlayerController::GetObserverPawn()", reinterpret_cast<void*>(&Thunk113) },

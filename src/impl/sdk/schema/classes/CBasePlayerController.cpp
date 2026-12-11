@@ -39,6 +39,7 @@
 #include "source2mod/ISource2ModApi.h"
 #include "source2mod/ISource2ModGameConfig.h"
 #include "source2mod/ISource2ModPlugin.h"
+#include "source2mod/sdk/schema/classes/CCSPlayerController.h"
 #include "source2mod/sdk/schema/classes/CCSPlayerPawn.h"
 #include "source2mod/sdk/schema/classes/CCSPlayerPawnBase.h"
 #include "source2mod/sdk/schema/classes/CPlayer_ObserverServices.h"
@@ -51,6 +52,76 @@ SOURCE2MOD_GLOBALVARS();
 #include "engine2/inetworkserverservice.h"
 #include "networksystem/inetworkmessages.h"
 #include "usermessages.pb.h"
+
+// The player-lookup factories: generic to any player controller (a slot, user id
+// or steam id maps to the controller regardless of game), so they live on the
+// base. In this CS2-only SDK they hand back the concrete CCSPlayerController, the
+// same way CBasePlayerController::GetPawn() returns a CCSPlayerPawn.
+CCSPlayerController *CBasePlayerController::FromPawn(CCSPlayerPawn* pPawn)
+{
+    return static_cast<CCSPlayerController*>(pPawn->m_hController().Get());
+}
+
+CCSPlayerController *CBasePlayerController::FromSlot(int iSlot)
+{
+    // Not bounded by maxClients: some servers report 0 there with players in
+    // game (a Windows DS started through metamod-launcher). The class check
+    // below is what keeps a slot past the players from handing out another
+    // entity as a controller.
+    if (iSlot < 0 || iSlot >= ABSOLUTE_PLAYER_LIMIT || !GameEntitySystem())
+        return nullptr;
+
+    CBaseEntity* entity = FromIndex(iSlot + 1);
+    const char* classname = entity ? entity->GetClassname() : nullptr;
+    if (!classname || V_strcmp(classname, "cs_player_controller") != 0)
+        return nullptr;
+
+    return static_cast<CCSPlayerController*>(entity);
+}
+
+CCSPlayerController *CBasePlayerController::FromSlot(CPlayerSlot slot)
+{
+    if (!slot.IsValid())
+        return nullptr;
+
+    return FromSlot(slot.Get());
+}
+
+CCSPlayerController *CBasePlayerController::FromUserId(int iUserId)
+{
+    for (int i = 0; i < g_pEngineServer->GetServerGlobals()->maxClients; ++i)
+    {
+        CCSPlayerController* controller = FromSlot(i);
+        if (!controller)
+            continue;
+
+        if (iUserId == g_pEngineServer->GetPlayerUserId(i).Get()) return controller;
+    }
+    return nullptr;
+}
+
+CCSPlayerController *CBasePlayerController::FromUserId(CPlayerUserId userId)
+{
+    return FromUserId(userId.Get());
+}
+
+CCSPlayerController *CBasePlayerController::FromSteamId(uint64 uSteamId)
+{
+    for (int i = 0; i < g_pEngineServer->GetServerGlobals()->maxClients; ++i)
+    {
+        CCSPlayerController* controller = FromSlot(i);
+        if (!controller)
+            continue;
+
+        if (uSteamId == controller->m_steamID()) return controller;
+    }
+    return nullptr;
+}
+
+CCSPlayerController *CBasePlayerController::FromSteamId(CSteamID steamId)
+{
+    return FromSteamId(steamId.ConvertToUint64());
+}
 
 void CBasePlayerController::SetPawn(CBasePlayerPawn* pPawn, HookChain eChain){
     SOURCE2MOD_CALL_FUNCTION(void(CBasePlayerController*, CBasePlayerPawn*, bool, bool, bool, bool), "CBasePlayerController::SetPawn", eChain,
@@ -119,12 +190,12 @@ CPlayerSlot CBasePlayerController::GetPlayerSlot()
 
 int CBasePlayerController::GetUserID()
 {
-    return GetEngineServer()->GetPlayerUserId(GetPlayerSlot()).Get();
+    return g_pEngineServer->GetPlayerUserId(GetPlayerSlot()).Get();
 }
 
 CPlayerUserId CBasePlayerController::GetPlayerUserID()
 {
-    return GetEngineServer()->GetPlayerUserId(GetPlayerSlot());
+    return g_pEngineServer->GetPlayerUserId(GetPlayerSlot());
 }
 
 uint64 CBasePlayerController::GetSteamID()

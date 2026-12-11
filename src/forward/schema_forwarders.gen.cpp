@@ -557,6 +557,90 @@ void CBasePlayerController::FireEventToClient(IGameEvent* pEvent)
     return s_fn(this, pEvent);
 }
 
+CCSPlayerController * CBasePlayerController::FromPawn(CCSPlayerPawn* pPawn)
+{
+    using Fn = CCSPlayerController * (*)(CCSPlayerPawn*);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromPawn(CCSPlayerPawn*)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(pPawn);
+}
+
+CCSPlayerController * CBasePlayerController::FromSlot(CPlayerSlot slot)
+{
+    using Fn = CCSPlayerController * (*)(CPlayerSlot);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromSlot(CPlayerSlot)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(slot);
+}
+
+CCSPlayerController * CBasePlayerController::FromSlot(int iSlot)
+{
+    using Fn = CCSPlayerController * (*)(int);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromSlot(int)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(iSlot);
+}
+
+CCSPlayerController * CBasePlayerController::FromSteamId(CSteamID steamId)
+{
+    using Fn = CCSPlayerController * (*)(CSteamID);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromSteamId(CSteamID)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(steamId);
+}
+
+CCSPlayerController * CBasePlayerController::FromSteamId(uint64 uSteamId)
+{
+    using Fn = CCSPlayerController * (*)(uint64);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromSteamId(uint64)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(uSteamId);
+}
+
+CCSPlayerController * CBasePlayerController::FromUserId(CPlayerUserId userId)
+{
+    using Fn = CCSPlayerController * (*)(CPlayerUserId);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromUserId(CPlayerUserId)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(userId);
+}
+
+CCSPlayerController * CBasePlayerController::FromUserId(int iUserId)
+{
+    using Fn = CCSPlayerController * (*)(int);
+    static Fn s_fn = nullptr;
+    static bool s_resolved = false;
+    if (!s_resolved)
+        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CBasePlayerController::FromUserId(int)", s_resolved));
+    if (!s_fn)
+        return Source2ModSchemaMissing<CCSPlayerController *>();
+    return s_fn(iUserId);
+}
+
 CUtlString CBasePlayerController::GetIpAddress()
 {
     using Fn = CUtlString (*)(CBasePlayerController*);
@@ -1299,90 +1383,6 @@ void CCSPlayerController::ChangeTeam(int iTeam, HookChain eChain)
     if (!s_fn)
         return Source2ModSchemaMissing<void>();
     return s_fn(this, iTeam, eChain);
-}
-
-CCSPlayerController * CCSPlayerController::FromPawn(CCSPlayerPawn* pPawn)
-{
-    using Fn = CCSPlayerController * (*)(CCSPlayerPawn*);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromPawn(CCSPlayerPawn*)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(pPawn);
-}
-
-CCSPlayerController * CCSPlayerController::FromSlot(CPlayerSlot slot)
-{
-    using Fn = CCSPlayerController * (*)(CPlayerSlot);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSlot(CPlayerSlot)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(slot);
-}
-
-CCSPlayerController * CCSPlayerController::FromSlot(int iSlot)
-{
-    using Fn = CCSPlayerController * (*)(int);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSlot(int)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(iSlot);
-}
-
-CCSPlayerController * CCSPlayerController::FromSteamId(CSteamID steamId)
-{
-    using Fn = CCSPlayerController * (*)(CSteamID);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSteamId(CSteamID)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(steamId);
-}
-
-CCSPlayerController * CCSPlayerController::FromSteamId(uint64 uSteamId)
-{
-    using Fn = CCSPlayerController * (*)(uint64);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromSteamId(uint64)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(uSteamId);
-}
-
-CCSPlayerController * CCSPlayerController::FromUserId(CPlayerUserId userId)
-{
-    using Fn = CCSPlayerController * (*)(CPlayerUserId);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromUserId(CPlayerUserId)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(userId);
-}
-
-CCSPlayerController * CCSPlayerController::FromUserId(int iUserId)
-{
-    using Fn = CCSPlayerController * (*)(int);
-    static Fn s_fn = nullptr;
-    static bool s_resolved = false;
-    if (!s_resolved)
-        s_fn = reinterpret_cast<Fn>(Source2ModSchemaMethod("CCSPlayerController::FromUserId(int)", s_resolved));
-    if (!s_fn)
-        return Source2ModSchemaMissing<CCSPlayerController *>();
-    return s_fn(iUserId);
 }
 
 int CCSPlayerController::GetHealth()

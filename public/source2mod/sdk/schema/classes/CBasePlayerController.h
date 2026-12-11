@@ -61,6 +61,7 @@
 #include <cstdint>
 
 class CBasePlayerPawn;
+class CCSPlayerController;
 class CCSPlayerPawn;
 class CServerSideClient;
 
@@ -96,6 +97,20 @@ public:
     SCHEMA_FIELD(uint32_t, m_iDesiredFOV);
 
 public:
+    /// <summary>Get controller from pawn.</summary>
+    static CCSPlayerController* FromPawn(CCSPlayerPawn* pPawn);
+    /// <summary>Get controller from slot.</summary>
+    static CCSPlayerController* FromSlot(int iSlot);
+    /// <summary>Get controller from slot.</summary>
+    static CCSPlayerController* FromSlot(CPlayerSlot slot);
+    /// <summary>Get controller from user id.</summary>
+    static CCSPlayerController* FromUserId(int iUserId);
+    /// <summary>Get controller from user id.</summary>
+    static CCSPlayerController* FromUserId(CPlayerUserId userId);
+    /// <summary>Get controller from steam id.</summary>
+    static CCSPlayerController* FromSteamId(uint64 uSteamId);
+    /// <summary>Get controller from steam id.</summary>
+    static CCSPlayerController* FromSteamId(CSteamID steamId);
     /// <summary>Set pawn for controller.</summary>
     void SetPawn(CBasePlayerPawn* pPawn, HookChain eChain = HookChain::Run);
     /// <summary>Get pawn.</summary>

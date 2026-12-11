@@ -67,7 +67,7 @@ void CBaseEntity::AcceptInput(const char* pszInput, CEntityInstance* pActivator,
 
 void CBaseEntity::AddEntityIOEvent(const char* pszInput, CEntityInstance* pActivator, CEntityInstance* pCaller, const char* pszValue, float flDelay, HookChain eChain)
 {
-    CGameEntitySystem* pEntitySystem = GetEntitySystem();
+    CGameEntitySystem* pEntitySystem = GameEntitySystem();
     if (!pEntitySystem)
         return;
 
@@ -238,16 +238,20 @@ void CBaseEntity::DispatchParticleEffect(const char* pszParticleName, ParticleAt
                              bResetAllParticlesOnEntity, -1, pFilter, static_cast<uint8>(0));
 }
 
+// A checked cast is exactly what these ask ("this, as a controller/pawn, else
+// null"), so they go through dynamic_cast -- the SDK's cast walks the object's
+// real RTTI, so it is right for any subclass and does not lean on the designer
+// name staying "cs_player_controller" / "player". CCSPlayerController has no
+// subclasses; CCSPlayerPawn stays narrower than CBasePlayerPawn, so observer
+// pawns read as not-a-player-pawn, same as the old name check.
 CCSPlayerController* CBaseEntity::IsPlayerController()
 {
-    const char* pszClassname = GetClassname();
-    return pszClassname && !V_strcmp(pszClassname, "cs_player_controller") ? reinterpret_cast<CCSPlayerController*>(this) : nullptr;
+    return dynamic_cast<CCSPlayerController*>(this);
 }
 
 CCSPlayerPawn* CBaseEntity::IsPlayerPawn()
 {
-    const char* pszClassname = GetClassname();
-    return pszClassname && !V_strcmp(pszClassname, "player") ? reinterpret_cast<CCSPlayerPawn*>(this) : nullptr;
+    return dynamic_cast<CCSPlayerPawn*>(this);
 }
 
 SharedTeams_t CBaseEntity::GetTeam()

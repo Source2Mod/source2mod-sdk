@@ -79,24 +79,16 @@
 #include <string_view>
 #include <type_traits>
 
-/* =========================
-Engine interface getters
-========================= */
-
-/**
-
-* @brief Global accessors for engine interfaces.
-  */
-IGameEventManager2* GetGameEventManager();
-CGlobalVars* GetGlobalVars();
-ICvar* GetCVar();
-ISource2Server* GetSource2Server();
-IVEngineServer2* GetEngineServer();
-IGameEventSystem* GetGameEventSystem();
-INetworkMessages* GetNetworkMessages();
-INetworkServerService* GetNetworkServerService();
-CGameEntitySystem* GetEntitySystem();
-CSchemaSystem* GetSchemaSystem();
+/*
+ * The engine interfaces are reached directly: the s2sdk globals a plugin's
+ * SOURCE2MOD_FILLGAMEVARS already fills (g_pEngineServer, g_pCVar,
+ * g_pSource2Server, g_pNetworkMessages, g_pNetworkServerService,
+ * g_pSchemaSystem), the s2sdk helper GameEntitySystem(), or the API itself
+ * (g_pSource2ModAPI->GetGlobalVars() / GetSchemaSystem() / GetGameEventManager()
+ * / GetGameEventSystem()). The old free-function accessors that used to live
+ * here were just one-line wrappers over the API and only cluttered every
+ * plugin's global namespace.
+ */
 
 /* =========================
 Schema core types

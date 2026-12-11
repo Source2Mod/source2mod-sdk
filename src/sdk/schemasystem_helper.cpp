@@ -34,62 +34,11 @@
  * Project: Source2Mod
  */
 
-// The engine interfaces the SDK's code reaches through the API. In every
-// binary (plugin and core): each is one call into the API, nothing to
-// forward.
+// The engine-interface free-function accessors that used to live here are gone:
+// SDK and plugin code reaches the engine through the s2sdk globals (g_pEngineServer,
+// g_pCVar, ...), the s2sdk helper GameEntitySystem(), or the API directly
+// (g_pSource2ModAPI->GetGlobalVars() / GetSchemaSystem() / GetGameEventManager() /
+// GetGameEventSystem()). This translation unit is intentionally empty; it stays only
+// so the source glob keeps a stable file list.
 
 #include "source2mod/sdk/schemasystem_helper.h"
-
-#include "source2mod/ISource2ModApi.h"
-#include "source2mod/ISource2ModPlugin.h"
-
-SOURCE2MOD_GLOBALVARS();
-
-IGameEventManager2* GetGameEventManager()
-{
-    return g_pSource2ModAPI->GetGameEventManager();
-}
-
-CGlobalVars* GetGlobalVars()
-{
-    return g_pSource2ModAPI->GetGlobalVars();
-}
-
-ICvar* GetCVar()
-{
-    return g_pSource2ModAPI->GetCVar();
-}
-
-ISource2Server* GetSource2Server()
-{
-    return g_pSource2ModAPI->GetSource2Server();
-}
-
-IVEngineServer2* GetEngineServer()
-{
-    return g_pSource2ModAPI->GetEngineServer();
-}
-
-IGameEventSystem* GetGameEventSystem()
-{
-    return g_pSource2ModAPI->GetGameEventSystem();
-}
-INetworkMessages* GetNetworkMessages()
-{
-    return g_pSource2ModAPI->GetNetworkMessages();
-}
-
-INetworkServerService* GetNetworkServerService()
-{
-    return g_pSource2ModAPI->GetNetworkServerService();
-}
-
-CGameEntitySystem* GetEntitySystem()
-{
-    return g_pSource2ModAPI->GetEntitySystem();
-}
-
-CSchemaSystem* GetSchemaSystem()
-{
-    return g_pSource2ModAPI->GetSchemaSystem();
-}
