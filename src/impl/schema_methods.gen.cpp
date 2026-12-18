@@ -1019,6 +1019,16 @@ extern const Source2ModSchemaMethodEntry g_Source2ModSchemaMethodTable[] = {
     { "schema::MissingFieldStorage(size_t)", reinterpret_cast<void*>(&Thunk157) },
     { "schema::NetworkVarStateChanged(uintptr_t,uint32_t)", reinterpret_cast<void*>(&Thunk158) },
     { "schema::SetStateChanged(CEntityInstance*,const char*,const char*)", reinterpret_cast<void*>(&Thunk159) },
+    // Keys of functions since renamed or moved (LEGACY_KEYS): plugins built before still ask for these.
+    { "CBaseModelEntity::GetBodygroupByName(const char*)", reinterpret_cast<void*>(&Thunk32) },
+    { "CBaseModelEntity::SetBodyGroup(const char*,int)", reinterpret_cast<void*>(&Thunk36) },
+    { "CCSPlayerController::FromPawn(CCSPlayerPawn*)", reinterpret_cast<void*>(&Thunk42) },
+    { "CCSPlayerController::FromSlot(CPlayerSlot)", reinterpret_cast<void*>(&Thunk43) },
+    { "CCSPlayerController::FromSlot(int)", reinterpret_cast<void*>(&Thunk44) },
+    { "CCSPlayerController::FromSteamId(CSteamID)", reinterpret_cast<void*>(&Thunk45) },
+    { "CCSPlayerController::FromSteamId(uint64)", reinterpret_cast<void*>(&Thunk46) },
+    { "CCSPlayerController::FromUserId(CPlayerUserId)", reinterpret_cast<void*>(&Thunk47) },
+    { "CCSPlayerController::FromUserId(int)", reinterpret_cast<void*>(&Thunk48) },
 };
 
 extern const size_t g_Source2ModSchemaMethodCount = sizeof(g_Source2ModSchemaMethodTable) / sizeof(g_Source2ModSchemaMethodTable[0]);

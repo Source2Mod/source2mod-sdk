@@ -54,6 +54,6 @@ void* Source2ModSchemaMethod(const char* key, bool& resolved)
     resolved = true;
     void* function = g_pSource2ModSchemaMethods->Find(key);
     if (!function)
-        SOURCE2MOD_SDK_WARNING("this core has no %s -- the plugin was built against a newer SDK; the call does nothing\n", key);
+        SOURCE2MOD_SDK_WARNING("this core has no %s -- the plugin and the core were built against different SDK versions (update the core, or rebuild the plugin); the call does nothing\n", key);
     return function;
 }
