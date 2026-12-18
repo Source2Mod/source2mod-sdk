@@ -209,7 +209,7 @@ public:
     template<typename T>
     static T* FromIndex(int iIndex)
     {    
-        return reinterpret_cast<T*>(GetEntitySystem()->GetEntityInstance(CEntityIndex(iIndex)));
+        return reinterpret_cast<T*>(GameEntitySystem()->GetEntityInstance(CEntityIndex(iIndex)));
     }
     /// <summary>Get entity by entity index.</summary>
     template<typename T>
